@@ -3,19 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestro Diciembre Juntos ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>31 Días Contigo ❤️🎄</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-night: #0b132b;
-            --bg-card: #1c2541;
-            --bg-card-locked: #131b31;
-            --accent-gold: #ffd166;
-            --accent-red: #ef476f;
-            --accent-green: #06d6a0;
-            --accent-blue: #118ab2;
-            --text-light: #f8f9fa;
-            --text-muted: #a8b2d1;
+            --rojo-principal: #d62828;
+            --rojo-oscuro: #9b111e;
+            --rojo-brillante: #ff4d4d;
+            --rojo-suave: #ffe8e8;
+            --blanco: #ffffff;
+            --crema: #fff9f9;
+            --texto: #2b2b2b;
         }
 
         * {
@@ -25,227 +23,262 @@
         }
 
         body {
-            background: radial-gradient(circle at top, #1b2a4a 0%, var(--bg-night) 100%);
-            color: var(--text-light);
-            font-family: 'Quicksand', sans-serif;
+            background-color: var(--blanco);
+            background-image: 
+                radial-gradient(var(--rojo-suave) 2px, transparent 2px),
+                linear-gradient(180deg, #ffffff 0%, #fff0f0 100%);
+            background-size: 30px 30px, 100% 100%;
+            font-family: 'Poppins', sans-serif;
+            color: var(--texto);
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
-            padding-bottom: 50px;
         }
 
-        /* Nieve animada */
-        #snow-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .snowflake {
-            position: absolute;
-            top: -10px;
-            color: white;
-            opacity: 0.7;
-            user-select: none;
-            animation: fall linear infinite;
-        }
-
-        @keyframes fall {
-            to {
-                transform: translateY(105vh);
-            }
-        }
-
-        /* Banner Modo Admin */
-        #admin-banner {
+        /* Banner discreto solo visible en Modo Admin (?admin=1) */
+        .admin-banner {
             display: none;
-            background: linear-gradient(90deg, #ef476f, #ffd166);
-            color: #0b132b;
+            background: var(--rojo-oscuro);
+            color: var(--blanco);
             text-align: center;
-            padding: 8px 12px;
+            padding: 6px 12px;
             font-size: 0.8rem;
-            font-weight: 700;
+            font-weight: 600;
             position: relative;
-            z-index: 20;
+            z-index: 60;
         }
 
-        /* Botón de Música */
         .music-btn {
             position: fixed;
-            top: 15px;
-            right: 15px;
-            z-index: 100;
-            background: rgba(28, 37, 65, 0.9);
-            border: 2px solid var(--accent-gold);
-            color: var(--accent-gold);
-            padding: 10px 14px;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            border: 3px solid var(--blanco);
+            padding: 10px 18px;
             border-radius: 50px;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 700;
-            font-size: 0.85rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 5px 15px rgba(214, 40, 40, 0.35);
             transition: transform 0.2s, background 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
 
         .music-btn:hover {
             transform: scale(1.05);
-            background: var(--accent-gold);
-            color: var(--bg-night);
+            background: var(--rojo-oscuro);
         }
 
-        /* Encabezado */
         header {
             text-align: center;
-            padding: 55px 20px 25px;
+            padding: 50px 20px 20px;
             position: relative;
             z-index: 2;
+        }
+
+        .header-tag {
+            display: inline-block;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(214, 40, 40, 0.2);
         }
 
         h1 {
-            font-family: 'Press Start 2P', cursive;
-            font-size: clamp(1.1rem, 3.5vw, 1.8rem);
-            color: var(--accent-gold);
-            text-shadow: 3px 3px 0px var(--accent-red);
-            line-height: 1.5;
-            margin-bottom: 12px;
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            color: var(--rojo-principal);
+            text-shadow: 3px 3px 0px var(--blanco), 0 6px 15px rgba(214, 40, 40, 0.2);
+            margin-bottom: 10px;
         }
 
         .subtitle {
-            color: var(--text-muted);
-            font-size: 1rem;
+            font-size: 1.05rem;
+            color: var(--rojo-oscuro);
             max-width: 600px;
-            margin: 0 auto 20px;
+            margin: 0 auto 25px;
+            background: var(--blanco);
+            padding: 10px 22px;
+            border-radius: 25px;
+            border: 2px dashed var(--rojo-principal);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
 
-        /* Barra de progreso y contador */
-        .stats-bar {
-            max-width: 700px;
-            margin: 0 auto 25px;
-            background: rgba(28, 37, 65, 0.85);
-            border: 1px solid rgba(255, 209, 102, 0.3);
-            border-radius: 16px;
+        .countdown-box {
+            background: var(--blanco);
+            border: 3px solid var(--rojo-principal);
+            border-radius: 22px;
+            max-width: 440px;
+            margin: 0 auto 15px;
             padding: 15px 20px;
+            box-shadow: 0 8px 20px rgba(214, 40, 40, 0.15);
+        }
+
+        .countdown-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--rojo-oscuro);
+            margin-bottom: 10px;
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .time-unit {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            padding: 8px 12px;
+            border-radius: 12px;
+            min-width: 68px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-unit span {
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .time-unit small {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            max-width: 500px;
+            margin: 15px auto 25px;
+            padding: 0 25px;
+            text-align: center;
             position: relative;
             z-index: 2;
         }
 
-        .countdown-text {
+        #progress-text {
             font-size: 0.9rem;
-            color: var(--accent-gold);
-            font-weight: 700;
-            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--rojo-oscuro);
+            display: block;
+            margin-bottom: 6px;
         }
 
-        .progress-container {
+        .progress-bar {
             width: 100%;
-            height: 12px;
-            background: #0b132b;
-            border-radius: 10px;
+            height: 14px;
+            background: var(--blanco);
+            border: 2px solid var(--rojo-principal);
+            border-radius: 20px;
             overflow: hidden;
-            margin-bottom: 6px;
         }
 
         .progress-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, var(--accent-red), var(--accent-gold), var(--accent-green));
+            background: linear-gradient(90deg, var(--rojo-brillante), var(--rojo-principal));
             transition: width 0.5s ease;
         }
 
-        .progress-label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        /* Cuadrícula de días */
         .calendar-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-            gap: 14px;
-            max-width: 900px;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 20px;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 10px 25px 40px;
             position: relative;
             z-index: 2;
         }
 
         .day-card {
-            background: var(--bg-card);
-            border: 2px solid rgba(255, 209, 102, 0.4);
-            border-radius: 14px;
-            aspect-ratio: 1 / 1;
+            background: var(--blanco);
+            border: 3px solid var(--rojo-principal);
+            border-radius: 22px;
+            height: 155px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             position: relative;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
-            user-select: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 16px rgba(214, 40, 40, 0.12);
         }
 
-        .day-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-gold);
-            box-shadow: 0 10px 20px rgba(255, 209, 102, 0.25);
+        .day-card:hover:not(.locked) {
+            transform: translateY(-8px) rotate(2deg);
+            box-shadow: 0 14px 24px rgba(214, 40, 40, 0.25);
         }
 
-        .day-card.locked {
-            background: var(--bg-card-locked);
-            border-color: rgba(168, 178, 209, 0.15);
-            opacity: 0.75;
+        .day-card:nth-child(even) {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            border-color: var(--blanco);
+            outline: 3px solid var(--rojo-principal);
         }
 
-        .day-card.locked:hover {
-            transform: scale(1.02);
-            border-color: var(--accent-red);
-        }
-
-        .day-card.opened {
-            border-color: var(--accent-green);
-            background: linear-gradient(145deg, #1c2541, #16323a);
-        }
-
-        .day-card.special-31 {
-            grid-column: span 2;
-            aspect-ratio: auto;
-            min-height: 110px;
-            border-color: var(--accent-red);
-            background: linear-gradient(135deg, #2b193d, #1c2541);
+        .day-card:nth-child(even) .day-number {
+            color: var(--blanco);
         }
 
         .day-number {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 1.3rem;
-            color: var(--accent-gold);
-            margin-bottom: 8px;
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2.9rem;
+            font-weight: bold;
+            color: var(--rojo-principal);
+            line-height: 1;
         }
 
-        .day-card.locked .day-number {
-            color: var(--text-muted);
+        .card-sticker {
+            font-size: 1.9rem;
+            margin-top: 8px;
+            background: var(--blanco);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            border: 2px solid var(--rojo-suave);
         }
 
-        .day-icon {
-            font-size: 1.4rem;
+        .day-card.locked {
+            opacity: 0.65;
+            cursor: pointer;
+            filter: grayscale(35%);
         }
 
-        .opened-badge {
+        .day-card.opened {
+            border-style: dashed;
+            background: var(--crema);
+            outline: none;
+        }
+
+        .day-card.opened .day-number {
+            color: var(--rojo-principal);
+        }
+
+        .day-card.opened::after {
+            content: "✓";
             position: absolute;
-            top: 8px;
-            right: 8px;
-            background: var(--accent-green);
-            color: var(--bg-night);
-            font-size: 0.7rem;
-            font-weight: 700;
+            top: 10px;
+            right: 12px;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            font-size: 0.75rem;
+            font-weight: bold;
             width: 20px;
             height: 20px;
             border-radius: 50%;
@@ -254,260 +287,312 @@
             justify-content: center;
         }
 
-        /* Modal */
-        .modal-overlay {
+        .sticker-badge {
+            position: fixed;
+            font-size: 2.4rem;
+            background: var(--blanco);
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(214, 40, 40, 0.18);
+            border: 3px solid var(--rojo-suave);
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .s1 { top: 8%; left: 3%; transform: rotate(-15deg); }
+        .s2 { top: 20%; right: 4%; transform: rotate(15deg); animation-delay: 1s; }
+        .s3 { bottom: 12%; left: 4%; transform: rotate(10deg); animation-delay: 2s; }
+        .s4 { bottom: 15%; right: 3%; transform: rotate(-12deg); animation-delay: 3s; }
+        .s5 { top: 48%; left: 1.5%; width: 52px; height: 52px; font-size: 1.8rem; }
+        .s6 { top: 52%; right: 2%; width: 55px; height: 55px; font-size: 2rem; animation-delay: 1.5s; }
+        .s7 { top: 78%; left: 10%; width: 50px; height: 50px; font-size: 1.8rem; }
+        .s8 { top: 10%; left: 20%; width: 48px; height: 48px; font-size: 1.7rem; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(6deg); }
+        }
+
+        /* Ventana emergente (Modal) */
+        .modal {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(6, 10, 24, 0.85);
-            backdrop-filter: blur(6px);
-            display: none;
+            background: rgba(155, 17, 30, 0.65);
+            backdrop-filter: blur(5px);
+            display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 1000;
-            padding: 15px;
+            z-index: 100;
+            padding: 20px;
         }
 
-        .modal-overlay.active {
-            display: flex;
-            animation: fadeIn 0.3s ease;
+        .modal.hidden {
+            display: none;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .modal-box {
-            background: var(--bg-card);
-            border: 2px solid var(--accent-gold);
-            border-radius: 20px;
-            max-width: 520px;
+        .modal-content {
+            background: var(--blanco);
+            border: 4px solid var(--rojo-principal);
+            border-radius: 28px;
+            max-width: 540px;
             width: 100%;
             max-height: 90vh;
             overflow-y: auto;
-            padding: 25px;
-            position: relative;
+            padding: 32px 24px;
             text-align: center;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .close-modal {
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
             position: absolute;
-            top: 14px;
-            right: 16px;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 1.6rem;
+            top: 12px;
+            right: 18px;
+            font-size: 2rem;
+            color: var(--rojo-principal);
             cursor: pointer;
+            font-weight: bold;
             line-height: 1;
         }
 
-        .close-modal:hover {
-            color: var(--accent-red);
+        .modal-sticker-badge {
+            font-size: 3.2rem;
+            background: var(--rojo-suave);
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            border: 3px solid var(--rojo-principal);
         }
 
-        .modal-title {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 1rem;
-            color: var(--accent-gold);
-            margin-bottom: 16px;
-            line-height: 1.4;
+        #modal-title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2.3rem;
+            color: var(--rojo-principal);
+            margin-bottom: 12px;
         }
 
         .modal-body {
             font-size: 1rem;
             line-height: 1.6;
-            color: var(--text-light);
+            color: var(--texto);
         }
 
-        /* Estilos Día 12: Velitas */
-        .velitas-stage {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin: 20px 0;
+        .modal-body img {
+            max-width: 100%;
+            border-radius: 16px;
+            margin-top: 15px;
+            border: 3px solid var(--rojo-principal);
         }
 
-        .candle-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            transition: transform 0.2s;
+        .modal-body a {
+            display: inline-block;
+            margin-top: 15px;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
         }
 
-        .candle-wrapper:hover {
-            transform: scale(1.08);
+        /* =========================================
+           ESTILOS PIXEL ART PARA LAS VELITAS (DÍA 12)
+           ========================================= */
+        .velitas-wrapper {
+            margin-top: 18px;
+            background: var(--crema);
+            border: 2px dashed var(--rojo-principal);
+            border-radius: 20px;
+            padding: 16px 12px;
         }
 
-        .pixel-candle {
-            width: 28px;
-            height: 60px;
-            background: #f8f9fa;
-            border: 3px solid #cbd5e1;
-            border-radius: 4px;
-            position: relative;
-            margin-top: 22px;
-            box-shadow: inset -5px 0 0 #e2e8f0;
-        }
-
-        .pixel-candle.c1 { background: #ffd166; border-color: #f4a261; }
-        .pixel-candle.c2 { background: #118ab2; border-color: #073b4c; }
-        .pixel-candle.c3 { background: #ef476f; border-color: #b5179e; }
-
-        .wick {
-            width: 4px;
-            height: 8px;
-            background: #333;
-            position: absolute;
-            top: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .flame {
-            width: 14px;
-            height: 20px;
-            background: #ff9f1c;
-            border-radius: 50% 50% 20% 20%;
-            position: absolute;
-            top: -28px;
-            left: 50%;
-            transform: translateX(-50%);
-            box-shadow: 0 0 15px #ffbf69, 0 0 30px #ff9f1c;
-            display: none;
-            animation: flicker 0.4s infinite alternate;
-        }
-
-        .candle-wrapper.lit .flame {
+        .velitas-label {
+            font-weight: 700;
+            color: var(--rojo-principal);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
             display: block;
         }
 
-        @keyframes flicker {
-            0% { transform: translateX(-50%) scale(1); }
-            100% { transform: translateX(-50%) scale(1.12) rotate(3deg); }
+        .velitas-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
-        .candle-label {
-            font-size: 0.75rem;
-            margin-top: 8px;
-            color: var(--accent-gold);
-            font-weight: 700;
-        }
-
-        .wish-box {
-            background: rgba(11, 19, 43, 0.7);
-            border-left: 4px solid var(--accent-gold);
-            padding: 12px;
-            margin-top: 12px;
-            border-radius: 8px;
-            text-align: left;
-            font-size: 0.92rem;
-        }
-
-        .her-wish-input {
-            width: 100%;
-            margin-top: 10px;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid var(--accent-gold);
-            background: #0b132b;
-            color: white;
-            font-family: 'Quicksand', sans-serif;
-        }
-
-        .btn-action {
-            margin-top: 12px;
-            background: var(--accent-green);
-            color: var(--bg-night);
-            border: none;
-            padding: 10px 18px;
-            border-radius: 10px;
-            font-weight: 700;
+        .pixel-candle-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             cursor: pointer;
-            font-family: 'Quicksand', sans-serif;
-            transition: transform 0.2s;
+            padding: 10px 8px;
+            border-radius: 14px;
+            background: var(--blanco);
+            border: 2px solid var(--rojo-suave);
+            transition: transform 0.2s, border-color 0.2s;
+            width: 135px;
         }
 
-        .btn-action:hover {
-            transform: scale(1.04);
+        .pixel-candle-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--rojo-principal);
         }
 
-        /* Estilos Día 13: Árbol Pixel Art y Nudos */
-        .tree-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 15px 0;
-            padding: 15px;
-            background: rgba(11, 19, 43, 0.65);
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .pixel-tree {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-        }
-
-        .tree-tier {
-            position: relative;
-            background: #1b6b3a;
-            border-bottom: 4px solid #124d29;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            transition: box-shadow 0.5s ease;
-        }
-
-        .tier-1 { width: 44px; height: 28px; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
-        .tier-2 { width: 84px; height: 34px; margin-top: -6px; clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%); }
-        .tier-3 { width: 124px; height: 38px; margin-top: -6px; clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%); }
-        .tier-4 { width: 164px; height: 42px; margin-top: -6px; clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%); }
-
-        .tree-trunk {
-            width: 32px;
-            height: 26px;
-            background: #6f4e37;
-            border: 2px solid #4a3222;
-        }
-
-        .tree-pot {
+        .pixel-candle-svg {
             width: 56px;
-            height: 22px;
-            background: #d62828;
-            border-top: 4px solid #f77f00;
-            border-radius: 0 0 6px 6px;
+            height: 84px;
+            image-rendering: pixelated;
         }
 
-        /* Luces en el árbol */
-        .bulb {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #334155;
-            transition: all 0.4s ease;
+        .pixel-flame {
+            animation: pixelFlicker 0.6s infinite alternate;
+            transform-origin: center bottom;
         }
 
-        .tree-lit .bulb.y { background: #ffd166; box-shadow: 0 0 10px #ffd166, 0 0 18px #ffd166; animation: blink 1s infinite alternate; }
-        .tree-lit .bulb.b { background: #38bdf8; box-shadow: 0 0 10px #38bdf8, 0 0 18px #38bdf8; animation: blink 1.2s infinite alternate-reverse; }
-        .tree-lit .bulb.r { background: #ef476f; box-shadow: 0 0 10px #ef476f, 0 0 18px #ef476f; animation: blink 0.9s infinite alternate; }
-
-        @keyframes blink {
-            0% { opacity: 0.65; transform: scale(0.95); }
-            100% { opacity: 1; transform: scale(1.15); }
+        @keyframes pixelFlicker {
+            0% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+            50% { transform: scaleY(1.08) scaleX(0.92); opacity: 1; }
+            100% { transform: scaleY(0.95) scaleX(1.05); opacity: 0.9; }
         }
 
-        /* Nudos interactivos */
-        .knots-area {
-            margin-top: 15px;
+        .candle-status {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--rojo-oscuro);
+            margin-top: 6px;
+        }
+
+        .candle-wish-preview {
+            font-size: 0.74rem;
+            color: #333;
+            margin-top: 6px;
+            background: var(--rojo-suave);
+            padding: 6px 8px;
+            border-radius: 8px;
             width: 100%;
+            word-wrap: break-word;
+            line-height: 1.35;
+        }
+
+        /* Mini ventana de ingreso de deseo */
+        .wish-input-box {
+            margin-top: 15px;
+            background: var(--blanco);
+            border: 3px solid var(--rojo-principal);
+            border-radius: 16px;
+            padding: 14px;
+            animation: popIn 0.25s ease;
+        }
+
+        .wish-input-box p {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--rojo-principal);
+            margin-bottom: 8px;
+        }
+
+        .wish-input-box textarea {
+            width: 100%;
+            height: 70px;
+            border: 2px solid var(--rojo-suave);
+            border-radius: 10px;
+            padding: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            resize: none;
+            outline: none;
+        }
+
+        .wish-input-box textarea:focus {
+            border-color: var(--rojo-principal);
+        }
+
+        .wish-btn {
+            margin-top: 8px;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .wish-btn:hover {
+            background: var(--rojo-oscuro);
+        }
+
+        .alexis-section {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 2px dashed var(--rojo-principal);
+            animation: popIn 0.4s ease;
+        }
+
+        .alexis-title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.9rem;
+            color: var(--rojo-principal);
+            margin-bottom: 6px;
+        }
+
+        /* =========================================
+           ESTILOS PIXEL ART PARA EL ÁRBOL Y NUDOS (DÍA 13)
+           ========================================= */
+        .tree-wrapper {
+            margin-top: 18px;
+            background: var(--crema);
+            border: 2px dashed var(--rojo-principal);
+            border-radius: 20px;
+            padding: 16px 14px;
+        }
+
+        .pixel-tree-stage {
+            background: var(--blanco);
+            border: 2px solid var(--rojo-suave);
+            border-radius: 16px;
+            padding: 14px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pixel-tree-svg {
+            width: 130px;
+            height: 155px;
+            image-rendering: pixelated;
+        }
+
+        .tree-light-glow {
+            animation: lightBlink 0.9s infinite alternate;
+        }
+
+        @keyframes lightBlink {
+            0% { opacity: 0.65; }
+            100% { opacity: 1; }
         }
 
         .knots-wire {
@@ -515,7 +600,7 @@
             justify-content: space-between;
             align-items: center;
             position: relative;
-            padding: 10px 15px;
+            padding: 8px 12px;
             margin: 10px 0;
         }
 
@@ -523,10 +608,11 @@
             content: '';
             position: absolute;
             top: 50%;
-            left: 20px;
-            right: 20px;
+            left: 24px;
+            right: 24px;
             height: 4px;
-            background: #475569;
+            background: var(--rojo-suave);
+            border-radius: 4px;
             z-index: 1;
             transform: translateY(-50%);
         }
@@ -534,405 +620,637 @@
         .knot-btn {
             position: relative;
             z-index: 2;
-            width: 44px;
-            height: 44px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            border: 3px solid var(--accent-gold);
-            background: #1e293b;
-            color: white;
-            font-size: 1.2rem;
+            background: var(--blanco);
+            border: 3px solid var(--rojo-principal);
+            font-size: 1.35rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 10px rgba(214, 40, 40, 0.18);
+            transition: transform 0.2s, background 0.2s;
         }
 
         .knot-btn:hover:not(.untied) {
-            transform: scale(1.12) rotate(12deg);
-            border-color: var(--accent-red);
+            transform: scale(1.12) rotate(10deg);
+            background: var(--rojo-suave);
         }
 
         .knot-btn.untied {
-            background: var(--accent-green);
-            border-color: #ffffff;
-            color: var(--bg-night);
+            background: var(--rojo-principal);
+            border-color: var(--rojo-oscuro);
+            color: var(--blanco);
             transform: scale(0.95);
-            box-shadow: 0 0 14px var(--accent-green);
         }
 
         .knot-messages-list {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-top: 12px;
-        }
-
-        .knot-msg-card {
-            background: rgba(28, 37, 65, 0.95);
-            border-left: 4px solid var(--accent-green);
-            padding: 10px 12px;
-            border-radius: 8px;
+            margin-top: 10px;
             text-align: left;
-            font-size: 0.88rem;
-            animation: fadeIn 0.4s ease;
         }
 
-        /* Shake para día bloqueado */
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            75% { transform: translateX(6px); }
+        .knot-msg-item {
+            background: var(--blanco);
+            border-left: 4px solid var(--rojo-principal);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 0.85rem;
+            line-height: 1.45;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            animation: popIn 0.25s ease;
         }
-        .shake {
-            animation: shake 0.35s ease;
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--rojo-oscuro);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -15px;
+            color: var(--rojo-principal);
+            opacity: 0.35;
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .sticker-badge { display: none; }
+            .calendar-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 10px 15px 30px; }
+            .day-card { height: 125px; }
+            .day-number { font-size: 2.2rem; }
+            .pixel-candle-card { width: 100%; }
         }
     </style>
 </head>
 <body>
-
-    <div id="admin-banner">
-        🛠️ MODO VISTA PREVIA (ADMIN): Todos los días están desbloqueados solo para ti.
+    <div id="admin-banner" class="admin-banner">
+        🛠️ Modo Vista Previa (Admin): Todos los regalos están desbloqueados solo para ti.
     </div>
 
     <div id="snow-container"></div>
 
-    <button class="music-btn" id="music-toggle">
-        <span id="music-icon">🎵</span>
-        <span id="music-text">Música</span>
+    <button id="music-btn" class="music-btn" title="Activar/Pausar música">
+        🎵 <span id="music-text">Música: OFF</span>
     </button>
     <audio id="bg-music" loop>
         <source src="Cancion.mp3" type="audio/mpeg">
     </audio>
 
-    <header>
-        <h1>Nuestro Diciembre Juntos</h1>
-        <p class="subtitle">Cada día a las 9:11 AM se abre un pedacito de lo que siento por ti, desde Ecuador hasta Colombia ❤️</p>
+    <div class="sticker-badge s1">🎄</div>
+    <div class="sticker-badge s2">💌</div>
+    <div class="sticker-badge s3">🎅</div>
+    <div class="sticker-badge s4">🧸</div>
+    <div class="sticker-badge s5">❄️</div>
+    <div class="sticker-badge s6">❤️</div>
+    <div class="sticker-badge s7">🎁</div>
+    <div class="sticker-badge s8">🥂</div>
 
-        <div class="stats-bar">
-            <div class="countdown-text" id="countdown-display">Calculando próximo regalo...</div>
-            <div class="progress-container">
-                <div class="progress-fill" id="progress-fill"></div>
+    <header>
+        <div class="header-tag">✨ Calendario edicion unica y especial M + A ✨</div>
+        <h1>Nuestro Diciembre Juntos</h1>
+        <p class="subtitle">Aunque estemos lejos cada dia a las 9:11 AM en honor a nuestro aniversario se desbloquea un regalito de mi para ti ❤️</p>
+
+        <div class="countdown-box">
+            <p class="countdown-title">⏳ Tiempo para tu próximo regalo:</p>
+            <div class="countdown-timer" id="countdown">
+                <div class="time-unit"><span id="days">00</span><small>Días</small></div>
+                <div class="time-unit"><span id="hours">00</span><small>Horas</small></div>
+                <div class="time-unit"><span id="minutes">00</span><small>Min</small></div>
+                <div class="time-unit"><span id="seconds">00</span><small>Seg</small></div>
             </div>
-            <div class="progress-label" id="progress-label">0 de 31 sorpresas abiertas</div>
         </div>
     </header>
 
-    <main class="calendar-grid" id="calendar-grid"></main>
+    <main>
+        <div class="progress-container">
+            <span id="progress-text">Regalos abiertos: 0 / 31</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
 
-    <!-- Modal -->
-    <div class="modal-overlay" id="modal-overlay">
-        <div class="modal-box">
-            <button class="close-modal" id="close-modal">×</button>
-            <h2 class="modal-title" id="modal-title"></h2>
+        <div class="calendar-grid" id="calendar-grid"></div>
+    </main>
+
+    <footer>
+        <p>Hecho con todo mi ❤️ para la mejor novia del mundo</p>
+    </footer>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal">×</span>
+            <div class="modal-sticker-badge" id="modal-sticker">🎁</div>
+            <h2 id="modal-title">Día 1</h2>
             <div class="modal-body" id="modal-body"></div>
         </div>
     </div>
 
     <script>
-        // Verificar Modo Admin (?admin=1)
-        const urlParams = new URLSearchParams(window.location.search);
-        const isAdmin = urlParams.get('admin') === '1';
-        if (isAdmin) {
+        const ANIO_CALENDARIO = 2026;
+        const HORA_APERTURA = 9;
+        const MINUTO_APERTURA = 11;
+        const DIA_INICIO_ACTIVO = 12;
+
+        // Modo Admin (?admin=1 en la URL) para previsualizar regalos antes de tiempo
+        const MODO_PRUEBA = new URLSearchParams(window.location.search).get('admin') === '1';
+        if (MODO_PRUEBA) {
             document.getElementById('admin-banner').style.display = 'block';
         }
 
-        // Generar nieve
-        const snowContainer = document.getElementById('snow-container');
-        for (let i = 0; i < 40; i++) {
-            const flake = document.createElement('div');
-            flake.className = 'snowflake';
-            flake.textContent = '❄';
-            flake.style.left = Math.random() * 100 + 'vw';
-            flake.style.fontSize = (Math.random() * 12 + 8) + 'px';
-            flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
-            flake.style.animationDelay = (Math.random() * 5) + 's';
-            snowContainer.appendChild(flake);
-        }
+        // ========================================================
+        // TUS 3 DESEOS DE ALEXIS PARA LAS VELITAS DEL DÍA 12
+        // ========================================================
+        const DESEOS_ALEXIS = [
+            "Por este año juntos: por nosotros que el 24 de noviembre nos conocimos y por todo este tiempo juntos, por amarnos aun sin saberlo que desde el principio ya eramos el uno para el otro ❤️",
+            "Por nuestro presente: por nuestro amor que nos tenemos hoy en dia por como cada dia crece y crece cada vez mas, apesar de los problemas salimos adelante, nos escojemos y amamos cada dia 😍",
+            "Por futuro: para que a ambos nos vaya bien para que logremos todo lo que soñamos, para lograr formar esa familia juntos con nuestra pequeña Aitana que tanto soñamos y para que nuestro amor sea fuerte y duremos juntos el resto de nuestras vidas 💕"
+        ];
 
-        // Control de música
-        const musicBtn = document.getElementById('music-toggle');
+        // ========================================================
+        // MENSAJES DE LOS 4 NUDOS DEL DÍA 13
+        // ========================================================
+        const MENSAJES_NUDOS = [
+            "<b>Nudo 1 (La distancia):</b> Primer nudo suelto ✨ Ni los kilómetros ni las fronteras pueden enredar lo que sentimos el uno por el otro.",
+            "<b>Nudo 2 (Tu tierra, Colombia 🇨🇴):</b> Segundo nudo fuera 💛💙❤️ Me encanta cada detalle de ti, tu acento, tu forma de ser y todo lo bonito que traes desde Colombia.",
+            "<b>Nudo 3 (Mi tierra, Ecuador 🇪🇨):</b> Tercer nudo listo 🇪🇨 Aquí en Ecuador ya tienes un lugar esperándote con los brazos abiertos para enseñarte mi mundo.",
+            "<b>Nudo 4 (Nuestra Navidad y futuro):</b> ¡Último nudo desenredado! 🎄 Ya tenemos las luces listas para encender nuestro arbolito y todos los diciembres que nos esperan juntos."
+        ];
+
+        const diasDiciembre = [
+            { dia: 1, sticker: "💌", titulo: "Día 1: Empieza la magia", mensaje: "¡Feliz inicio de diciembre, mi amor! Hice este calendario para que cada día a las 9:11 AM sientas que estoy cerquita de ti a pesar de los kilómetros. ❤️" },
+            { dia: 2, sticker: "☕", titulo: "Día 2: Cafecito virtual", mensaje: "Hoy te debo un café o chocolate caliente por videollamada. Dime a qué hora te conectas y charlamos un rato." },
+            { dia: 3, sticker: "🎶", titulo: "Día 3: Nuestra canción", mensaje: "Cada vez que escucho esta canción pienso en ti y sonrío solo. <br><a href='https://open.spotify.com' target='_blank'>Escuchar canción 🎵</a>" },
+            { dia: 4, sticker: "🧸", titulo: "Día 4: Abrazo de oso", mensaje: "Si pudiera teletransportarme ahora mismo, te daría el abrazo más largo y apretado del mundo." },
+            { dia: 5, sticker: "🎬", titulo: "Día 5: Noche de cine", mensaje: "🎟️ <b>CUPÓN VÁLIDO POR:</b> Una noche de película navideña juntos por llamada. ¡Tú eliges cuál vemos!" },
+            { dia: 6, sticker: "✨", titulo: "Día 6: Lo que más amo", mensaje: "Amo tu sonrisa, tu voz y la paz que me das incluso cuando estamos a kilómetros de distancia." },
+            { dia: 7, sticker: "🍪", titulo: "Día 7: Antojo dulce", mensaje: "Hoy tienes permiso oficial de comerte tu postre o dulce favorito en mi nombre. ¡Mándame foto!" },
+            { dia: 8, sticker: "🕯️", titulo: "Día 8: Un deseo", mensaje: "Si hoy prendes una velita, recuerda que mi mayor deseo siempre es verte feliz." },
+            { dia: 9, sticker: "📸", titulo: "Día 9: Misión selfie", mensaje: "Mándame una selfie tuya ahora mismo por WhatsApp, ¡extraño muchísimo ver tu carita!" },
+            { dia: 10, sticker: "❄️", titulo: "Día 10: Cuenta regresiva", mensaje: "Un día menos en el calendario para volver a tenerte frente a frente y no soltarte." },
+            { dia: 11, sticker: "💋", titulo: "Día 11: Lluvia de besos", mensaje: "Te mando mil besos virtuales para que te acompañen durante todo el día de hoy." },
+            { 
+                dia: 12, 
+                sticker: "🕯️", 
+                titulo: "Día 12: Día de Velitas ✨", 
+                mensaje: "Llevamos 1 año en realidad jeje tú sabes que hoy mismo lo descubrimos, entonces hoy será día de velitas, algo que hacen en tu país y lo haremos juntos ❤️",
+                esDiaVelitas: true
+            },
+            { 
+                dia: 13, 
+                sticker: "🎄", 
+                titulo: "Día 13: Nuestro Arbolito (Paso 1)", 
+                mensaje: "Vamos a armar nuestro árbol de Navidad juntos poco a poco. Hoy toca <b>desenredar las luces</b>: toca los 4 nudos para soltarlos y encenderlo ✨",
+                esDiaArbol: true
+            },
+            { dia: 14, sticker: "🧣", titulo: "Día 14: Cuídate mucho", mensaje: "Abrígate bien y cuídate mucho hoy, quiero que estés sana y radiante siempre." },
+            { dia: 15, sticker: "❤️", titulo: "Día 15: Mitad de mes", mensaje: "Llegamos a la mitad de diciembre y cada día estoy más enamorado de ti." },
+            { dia: 16, sticker: "🎅", titulo: "Día 16: Mi carta a Santa", mensaje: "Este año no necesito pedirle nada a Santa Claus porque mi mejor regalo ya eres tú." },
+            { dia: 17, sticker: "📖", titulo: "Día 17: Nuestro recuerdo", mensaje: "Hoy estuve pensando en la última vez que estuvimos juntos. Qué felicidad tan grande." },
+            { dia: 18, sticker: "🍕", titulo: "Día 18: Cena romántica", mensaje: "Pidamos lo mismo de cenar hoy y comamos juntos frente a la cámara como si estuviéramos en el mismo restaurante." },
+            { dia: 19, sticker: "🦌", titulo: "Día 19: Ya casi es Navidad", mensaje: "Faltan muy pocos días para Navidad y mi corazón entero está contigo." },
+            { dia: 20, sticker: "🎁", titulo: "Día 20: Vale VIP", mensaje: "🎟️ <b>CUPÓN VÁLIDO POR:</b> Un masaje relajante de 30 minutos sin quejas cuando nos veamos." },
+            { dia: 21, sticker: "🌙", titulo: "Día 21: Bajo el mismo cielo", mensaje: "Cuando mires la luna esta noche, recuerda que yo estoy mirando exactamente la misma pensando en ti." },
+            { dia: 22, sticker: "🔔", titulo: "Día 22: Espíritu navideño", mensaje: "Te amo hoy, mañana y todas las Navidades que nos quedan por construir juntos." },
+            { dia: 23, sticker: "🥂", titulo: "Día 23: Víspera", mensaje: "Mañana ya es Nochebuena. Gracias por hacer este año tan inolvidable para mí." },
+            { dia: 24, sticker: "🎄", titulo: "Día 24: ¡Nochebuena!", mensaje: "¡Feliz Nochebuena, mi vida! Brindo por ti, por nosotros y por el hermoso futuro que nos espera." },
+            { dia: 25, sticker: "🎅❤️", titulo: "Día 25: ¡Feliz Navidad!", mensaje: "¡FELIZ NAVIDAD AMOR! Eres mi mayor bendición hoy y siempre. Te amo con todo mi corazón." },
+            { dia: 26, sticker: "🧸", titulo: "Día 26: Día de descanso", mensaje: "Espero que hayas disfrutado mucho ayer. Hoy toca descansar y dejarte consentir." },
+            { dia: 27, sticker: "✈️", titulo: "Día 27: Nuestros viajes", mensaje: "Pronto tachemos un destino más de nuestra lista de lugares por conocer juntos." },
+            { dia: 28, sticker: "😂", titulo: "Día 28: Día de los Inocentes", mensaje: "¡Inocente palomita! Hoy no hay broma, solo recordarte lo mucho que me encantas." },
+            { dia: 29, sticker: "📝", titulo: "Día 29: Lo mejor del año", mensaje: "Si hago un resumen de todo mi año, mis momentos favoritos tienen tu nombre y tu sonrisa." },
+            { dia: 30, sticker: "✨", titulo: "Día 30: Casi se acaba el año", mensaje: "Gracias por estar a mi lado en las buenas y en las difíciles durante todo este año." },
+            { dia: 31, sticker: "🎆", titulo: "Día 31: ¡Feliz Año Nuevo!", mensaje: "¡Feliz Año Nuevo, mi amor! Que este nuevo año nos regale miles de momentos juntos y cero distancia. ¡Te amo infinito!" }
+        ];
+
+        const grid = document.getElementById('calendar-grid');
+        const modal = document.getElementById('modal');
+        const closeModal = document.getElementById('close-modal');
+        const musicBtn = document.getElementById('music-btn');
         const bgMusic = document.getElementById('bg-music');
-        const musicIcon = document.getElementById('music-icon');
         const musicText = document.getElementById('music-text');
+
+        let openedDays = JSON.parse(localStorage.getItem('openedDays')) || [];
+        let herWishes = JSON.parse(localStorage.getItem('herVelitasWishes')) || ["", "", ""];
+        let untiedKnots = JSON.parse(localStorage.getItem('untiedKnots')) || [false, false, false, false];
+        let activeCandleIndex = null;
         let isPlaying = false;
+        bgMusic.volume = 0.5;
 
         musicBtn.addEventListener('click', () => {
             if (isPlaying) {
                 bgMusic.pause();
-                musicIcon.textContent = '🎵';
-                musicText.textContent = 'Música';
+                musicText.textContent = "Música: OFF";
             } else {
-                bgMusic.play().catch(() => {});
-                musicIcon.textContent = '⏸️';
-                musicText.textContent = 'Pausar';
+                bgMusic.play();
+                musicText.textContent = "Música: ON 🎶";
             }
             isPlaying = !isPlaying;
         });
 
-        // Estado guardado en localStorage
-        let openedDays = JSON.parse(localStorage.getItem('openedDays')) || [];
-        let litCandles = JSON.parse(localStorage.getItem('litCandles')) || [false, false, false];
-        let herVelitasWishes = localStorage.getItem('herVelitasWishes') || '';
-        let untiedKnots = JSON.parse(localStorage.getItem('untiedKnots')) || [false, false, false, false];
-
-        // Fecha de desbloqueo de cada día (Diciembre 2026, 9:11 AM hora local)
-        // Días 1 al 11 desbloquean el 31 de diciembre a las 9:11 AM
-        function getUnlockDate(day) {
-            if (day >= 1 && day <= 11) {
-                return new Date(2026, 11, 31, 9, 11, 0);
-            }
-            return new Date(2026, 11, day, 9, 11, 0);
-        }
-
-        function isDayUnlocked(day) {
-            if (isAdmin) return true;
+        function getNextGiftDate() {
             const now = new Date();
-            return now >= getUnlockDate(day);
-        }
-
-        // Contenido de los días
-        const knotMessages = [
-            "<strong>Nudo 1 (La distancia):</strong> Primer nudo suelto ✨ Ni los kilómetros ni las fronteras pueden enredar lo que sentimos el uno por el otro.",
-            "<strong>Nudo 2 (Tu tierra, Colombia 🇨🇴):</strong> Segundo nudo fuera 💛💙❤️ Me encanta cada detalle de ti, tu acento, tu forma de ser y todo lo bonito que traes desde Colombia.",
-            "<strong>Nudo 3 (Mi tierra, Ecuador 🇪🇨):</strong> Tercer nudo listo 🇪🇨 Aquí en Ecuador ya tienes un lugar esperándote con los brazos abiertos para enseñarte mi mundo.",
-            "<strong>Nudo 4 (Nuestra Navidad y futuro):</strong> ¡Último nudo desenredado! 🎄 Ya tenemos las luces listas para encender nuestro arbolito y todos los diciembres que nos esperan juntos."
-        ];
-
-        function renderCalendar() {
-            const grid = document.getElementById('calendar-grid');
-            grid.innerHTML = '';
-
-            for (let day = 1; day <= 31; day++) {
-                const unlocked = isDayUnlocked(day);
-                const opened = openedDays.includes(day);
-
-                const card = document.createElement('div');
-                card.className = 'day-card';
-                if (!unlocked) card.classList.add('locked');
-                if (opened) card.classList.add('opened');
-                if (day === 31) card.classList.add('special-31');
-
-                let icon = '🎁';
-                if (!unlocked) icon = '🔒';
-                else if (day === 12) icon = '🕯️';
-                else if (day === 13) icon = '🎄';
-                else if (day === 24 || day === 25) icon = '🎅';
-                else if (day === 31) icon = '🎆';
-
-                card.innerHTML = `
-                    ${opened ? '<div class="opened-badge">✓</div>' : ''}
-                    <div class="day-number">${day}</div>
-                    <div class="day-icon">${icon}</div>
-                `;
-
-                card.addEventListener('click', () => handleDayClick(day, card));
-                grid.appendChild(card);
+            for (let dia = DIA_INICIO_ACTIVO; dia <= 31; dia++) {
+                const unlockDate = new Date(ANIO_CALENDARIO, 11, dia, HORA_APERTURA, MINUTO_APERTURA, 0);
+                if (unlockDate > now) {
+                    return unlockDate;
+                }
             }
-
-            updateProgress();
-        }
-
-        function updateProgress() {
-            const count = openedDays.length;
-            const pct = Math.round((count / 31) * 100);
-            document.getElementById('progress-fill').style.width = pct + '%';
-            document.getElementById('progress-label').textContent = `${count} de 31 sorpresas abiertas (${pct}%)`;
+            return null;
         }
 
         function updateCountdown() {
-            const now = new Date();
-            let nextUnlock = null;
-            let nextDay = null;
-
-            for (let d = 12; d <= 31; d++) {
-                const uDate = getUnlockDate(d);
-                if (now < uDate) {
-                    nextUnlock = uDate;
-                    nextDay = d;
-                    break;
-                }
-            }
-
-            const display = document.getElementById('countdown-display');
-            if (!nextUnlock) {
-                display.textContent = '✨ ¡Todas las sorpresas de diciembre están disponibles! ✨';
+            const targetDate = getNextGiftDate();
+            if (!targetDate) {
+                document.getElementById('countdown').innerHTML = "<strong>¡Todos los regalos desbloqueados! ❤️🎉</strong>";
                 return;
             }
 
-            const diff = nextUnlock - now;
-            const hours = Math.floor(diff / (1000 * 60 * 60));
-            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+            const now = new Date().getTime();
+            const diff = targetDate.getTime() - now;
 
-            display.textContent = `⏳ Próximo regalo (Día ${nextDay}) en: ${hours}h ${mins}m ${secs}s`;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(d).padStart(2, '0');
+            document.getElementById('hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(s).padStart(2, '0');
         }
 
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // Abrir modal de día
-        const modalOverlay = document.getElementById('modal-overlay');
-        const modalTitle = document.getElementById('modal-title');
-        const modalBody = document.getElementById('modal-body');
-
-        document.getElementById('close-modal').addEventListener('click', () => {
-            modalOverlay.classList.remove('active');
-        });
-
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) modalOverlay.classList.remove('active');
-        });
-
-        function handleDayClick(day, cardElement) {
-            if (!isDayUnlocked(day)) {
-                cardElement.classList.remove('shake');
-                void cardElement.offsetWidth;
-                cardElement.classList.add('shake');
-
-                const unlockDate = getUnlockDate(day);
-                const dateStr = unlockDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
-                modalTitle.textContent = `🔒 Día ${day} Bloqueado`;
-                modalBody.innerHTML = `
-                    <p>¡Aún no es hora, mi amor! ❤️</p>
-                    <p style="margin-top:10px; color: var(--accent-gold);">
-                        Esta sorpresa se desbloqueará el <strong>${dateStr} a las 9:11 AM</strong>.
-                    </p>
-                `;
-                modalOverlay.classList.add('active');
-                return;
-            }
-
-            // Registrar día como abierto
-            if (!openedDays.includes(day)) {
-                openedDays.push(day);
-                localStorage.setItem('openedDays', JSON.stringify(openedDays));
-                renderCalendar();
-            }
-
-            if (day === 12) {
-                openDay12Modal();
-            } else if (day === 13) {
-                openDay13Modal();
-            } else {
-                modalTitle.textContent = `🎁 Día ${day} de Diciembre`;
-                modalBody.innerHTML = `
-                    <p>¡Feliz día ${day}, mi vida! ❤️ Muy pronto este espacio tendrá una sorpresa especial preparada solo para ti.</p>
-                `;
-                modalOverlay.classList.add('active');
-            }
+        function updateProgress() {
+            const total = diasDiciembre.length;
+            const count = openedDays.length;
+            const percentage = (count / total) * 100;
+            document.getElementById('progress-text').textContent = `Regalos abiertos: ${count} / ${total}`;
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
         }
 
-        // DÍA 12: 3 Velitas
-        function openDay12Modal() {
-            modalTitle.textContent = '🕯️ Día 12: Nuestras 3 Velitas';
-            const wishesTexts = [
-                '<strong>Pasado:</strong> Gracias por cada risa, cada charla hasta tarde y por llegar a iluminar mi vida.',
-                '<strong>Presente:</strong> Hoy enciendo esta luz por nosotros, porque aunque estemos lejos, te siento cerquita de mi corazón.',
-                '<strong>Futuro:</strong> Por todos los sueños que vamos a cumplir juntos, nuestra familia y nuestra pequeña Aitana.'
-            ];
+        function getDayStatus(dia) {
+            if (MODO_PRUEBA) return 'unlocked';
+            const now = new Date();
+            const fullUnlockDate = new Date(ANIO_CALENDARIO, 11, 31, HORA_APERTURA, MINUTO_APERTURA, 0);
 
-            let html = `
-                <p>Toca cada velita para encenderla y descubrir un deseo por nosotros ✨</p>
-                <div class="velitas-stage">
-                    ${[0, 1, 2].map(i => `
-                        <div class="candle-wrapper ${litCandles[i] ? 'lit' : ''}" onclick="toggleCandle(${i})">
-                            <div class="pixel-candle c${i + 1}">
-                                <div class="wick"></div>
-                                <div class="flame"></div>
-                            </div>
-                            <span class="candle-label">${i === 0 ? 'Pasado' : i === 1 ? 'Presente' : 'Futuro'}</span>
-                        </div>
-                    `).join('')}
-                </div>
+            if (now >= fullUnlockDate) {
+                return 'unlocked';
+            }
+
+            if (dia < DIA_INICIO_ACTIVO) {
+                return 'past-locked';
+            }
+
+            const unlockDate = new Date(ANIO_CALENDARIO, 11, dia, HORA_APERTURA, MINUTO_APERTURA, 0);
+            if (now >= unlockDate) {
+                return 'unlocked';
+            }
+
+            return 'future-locked';
+        }
+
+        function showLockedModal(title, message) {
+            document.getElementById('modal-sticker').textContent = "🔒";
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = message;
+            modal.classList.remove('hidden');
+        }
+
+        function createPixelCandleSVG(isLit, colorType) {
+            const bodyColors = {
+                red: { main: "#d62828", shade: "#9b111e", light: "#ff6b6b" },
+                pink: { main: "#ff5c8a", shade: "#c9184a", light: "#ff9ebb" },
+                gold: { main: "#f4a261", shade: "#e76f51", light: "#ffd166" }
+            };
+            const c = bodyColors[colorType] || bodyColors.red;
+
+            const flameSVG = isLit ? `
+                <g class="pixel-flame">
+                    <rect x="6" y="1" width="4" height="1" fill="#fff3b0" opacity="0.7"/>
+                    <rect x="5" y="2" width="6" height="4" fill="#fff3b0" opacity="0.6"/>
+                    <rect x="7" y="1" width="2" height="1" fill="#ff9f1c"/>
+                    <rect x="6" y="2" width="4" height="4" fill="#ff9f1c"/>
+                    <rect x="7" y="6" width="2" height="1" fill="#ff9f1c"/>
+                    <rect x="7" y="3" width="2" height="3" fill="#ffec59"/>
+                    <rect x="7" y="4" width="1" height="2" fill="#ffffff"/>
+                </g>
+            ` : `
+                <rect x="7" y="4" width="1" height="1" fill="#cccccc"/>
+                <rect x="8" y="3" width="1" height="1" fill="#e0e0e0"/>
             `;
 
-            litCandles.forEach((isLit, i) => {
-                if (isLit) {
-                    html += `<div class="wish-box">${wishesTexts[i]}</div>`;
-                }
-            });
+            return `
+                <svg class="pixel-candle-svg" viewBox="0 0 16 24" xmlns="http://www.w3.org/2000/svg">
+                    ${flameSVG}
+                    <rect x="7" y="7" width="2" height="2" fill="#333333"/>
+                    <rect x="4" y="9" width="8" height="2" fill="#fff8f0"/>
+                    <rect x="4" y="11" width="2" height="2" fill="#fff8f0"/>
+                    <rect x="9" y="11" width="2" height="3" fill="#fff8f0"/>
+                    <rect x="4" y="11" width="8" height="10" fill="${c.main}"/>
+                    <rect x="5" y="11" width="1" height="10" fill="${c.light}"/>
+                    <rect x="10" y="11" width="2" height="10" fill="${c.shade}"/>
+                    <rect x="4" y="11" width="2" height="2" fill="#fff8f0"/>
+                    <rect x="9" y="11" width="2" height="3" fill="#fff8f0"/>
+                    <rect x="2" y="21" width="12" height="2" fill="#f4a261"/>
+                    <rect x="3" y="21" width="10" height="1" fill="#ffd166"/>
+                    <rect x="4" y="23" width="8" height="1" fill="#e76f51"/>
+                </svg>
+            `;
+        }
 
-            if (litCandles.every(Boolean)) {
-                html += `
-                    <div style="margin-top:16px; text-align:left;">
-                        <label style="font-size:0.85rem; color:var(--accent-gold); font-weight:700;">
-                            ✨ Ahora pide tú tus deseos para nosotros (se quedan guardados aquí):
-                        </label>
-                        <textarea id="her-wish-text" class="her-wish-input" rows="3" placeholder="Escribe aquí tus deseos...">${herVelitasWishes}</textarea>
-                        <button class="btn-action" onclick="saveHerWishes()">Guardar mis deseos ❤️ </button>
+        function renderVelitasUI(baseMessage) {
+            const colors = ["red", "pink", "gold"];
+            const allLit = herWishes.every(w => w.trim().length > 0);
+
+            let herCandlesHTML = colors.map((col, idx) => {
+                const wishText = herWishes[idx].trim();
+                const isLit = wishText.length > 0;
+                return `
+                    <div class="pixel-candle-card" onclick="selectHerCandle(${idx})">
+                        ${createPixelCandleSVG(isLit, col)}
+                        <span class="candle-status">${isLit ? `Velita ${idx + 1} 🔥` : `Tocar Velita ${idx + 1}`}</span>
+                        ${isLit ? `<div class="candle-wish-preview">"${wishText}"</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            let inputHTML = '';
+            if (activeCandleIndex !== null) {
+                inputHTML = `
+                    <div class="wish-input-box">
+                        <p>🕯️ Ingresar texto para tu Velita #${activeCandleIndex + 1}:</p>
+                        <textarea id="wish-textarea" placeholder="Escribe aquí tu deseo (si lo dejas vacío se apaga)...">${herWishes[activeCandleIndex]}</textarea>
+                        <br>
+                        <button class="wish-btn" onclick="saveHerWish()">Guardar ✨</button>
                     </div>
                 `;
             }
 
-            modalBody.innerHTML = html;
-            modalOverlay.classList.add('active');
+            let alexisHTML = '';
+            if (allLit) {
+                const alexisCandles = colors.map((col, idx) => `
+                    <div class="pixel-candle-card">
+                        ${createPixelCandleSVG(true, col)}
+                        <span class="candle-status">Velita ${idx + 1} ❤️</span>
+                        <div class="candle-wish-preview">"${DESEOS_ALEXIS[idx]}"</div>
+                    </div>
+                `).join('');
+
+                alexisHTML = `
+                    <div class="alexis-section">
+                        <h3 class="alexis-title">🕯️ Alexis ❤️</h3>
+                        <p style="font-size: 0.88rem; color: #555; margin-bottom: 12px;">Ahora prendo mis 3 velitas contigo, mi amor:</p>
+                        <div class="velitas-row">
+                            ${alexisCandles}
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="velitas-wrapper">
+                    <span class="velitas-label">✨ Toca cada una de tus 3 velitas para encenderlas y pedir tu deseo:</span>
+                    <div class="velitas-row">
+                        ${herCandlesHTML}
+                    </div>
+                    ${inputHTML}
+                    ${alexisHTML}
+                </div>
+            `;
         }
 
-        window.toggleCandle = function(index) {
-            litCandles[index] = true;
-            localStorage.setItem('litCandles', JSON.stringify(litCandles));
-            openDay12Modal();
+        window.selectHerCandle = function(index) {
+            activeCandleIndex = index;
+            const dia12 = diasDiciembre.find(d => d.dia === 12);
+            renderVelitasUI(dia12.mensaje);
+            setTimeout(() => {
+                const textarea = document.getElementById('wish-textarea');
+                if (textarea) textarea.focus();
+            }, 50);
         };
 
-        window.saveHerWishes = function() {
-            const val = document.getElementById('her-wish-text').value;
-            herVelitasWishes = val;
-            localStorage.setItem('herVelitasWishes', val);
-            alert('¡Tus deseos quedaron guardados en nuestras velitas! ✨❤️');
+        window.saveHerWish = function() {
+            const textarea = document.getElementById('wish-textarea');
+            if (!textarea) return;
+            const text = textarea.value.trim();
+
+            herWishes[activeCandleIndex] = text;
+            localStorage.setItem('herVelitasWishes', JSON.stringify(herWishes));
+            activeCandleIndex = null;
+            const dia12 = diasDiciembre.find(d => d.dia === 12);
+            renderVelitasUI(dia12.mensaje);
         };
 
-        // DÍA 13: Armar el árbol (Paso 1: Desenredar las luces)
-        function openDay13Modal() {
-            modalTitle.textContent = '🎄 Día 13: Nuestro Arbolito (Paso 1)';
+        // ========================================================
+        // DÍA 13: ÁRBOL EN PIXEL ART Y 4 NUDOS DE LUCES
+        // ========================================================
+        function createPixelTreeSVG(isLit) {
+            const lightsSVG = isLit ? `
+                <g class="tree-light-glow">
+                    <rect x="11" y="6" width="2" height="2" fill="#ffd166"/>
+                    <rect x="9" y="10" width="2" height="2" fill="#118ab2"/>
+                    <rect x="13" y="10" width="2" height="2" fill="#ef476f"/>
+                    <rect x="7" y="14" width="2" height="2" fill="#ffd166"/>
+                    <rect x="11" y="14" width="2" height="2" fill="#118ab2"/>
+                    <rect x="15" y="14" width="2" height="2" fill="#ef476f"/>
+                    <rect x="6" y="18" width="2" height="2" fill="#ef476f"/>
+                    <rect x="10" y="18" width="2" height="2" fill="#ffd166"/>
+                    <rect x="14" y="18" width="2" height="2" fill="#118ab2"/>
+                    <rect x="17" y="18" width="2" height="2" fill="#ffd166"/>
+                </g>
+            ` : `
+                <g opacity="0.35">
+                    <rect x="11" y="6" width="2" height="2" fill="#555"/>
+                    <rect x="9" y="10" width="2" height="2" fill="#555"/>
+                    <rect x="13" y="10" width="2" height="2" fill="#555"/>
+                    <rect x="7" y="14" width="2" height="2" fill="#555"/>
+                    <rect x="11" y="14" width="2" height="2" fill="#555"/>
+                    <rect x="15" y="14" width="2" height="2" fill="#555"/>
+                    <rect x="6" y="18" width="2" height="2" fill="#555"/>
+                    <rect x="10" y="18" width="2" height="2" fill="#555"/>
+                    <rect x="14" y="18" width="2" height="2" fill="#555"/>
+                    <rect x="17" y="18" width="2" height="2" fill="#555"/>
+                </g>
+            `;
+
+            return `
+                <svg class="pixel-tree-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Copa del pino -->
+                    <rect x="11" y="3" width="2" height="2" fill="#2b9348"/>
+                    <rect x="10" y="5" width="4" height="2" fill="#2b9348"/>
+                    <rect x="9" y="7" width="6" height="2" fill="#2b9348"/>
+                    <rect x="8" y="9" width="8" height="2" fill="#2b9348"/>
+                    <rect x="7" y="11" width="10" height="2" fill="#1b6b3a"/>
+                    <rect x="6" y="13" width="12" height="2" fill="#2b9348"/>
+                    <rect x="5" y="15" width="14" height="2" fill="#2b9348"/>
+                    <rect x="4" y="17" width="16" height="2" fill="#1b6b3a"/>
+                    <rect x="3" y="19" width="18" height="2" fill="#2b9348"/>
+                    <!-- Tronco -->
+                    <rect x="10" y="21" width="4" height="3" fill="#6f4e37"/>
+                    <!-- Maceta roja navideña -->
+                    <rect x="8" y="24" width="8" height="3" fill="#d62828"/>
+                    <rect x="7" y="24" width="10" height="1" fill="#ffd166"/>
+                    ${lightsSVG}
+                </svg>
+            `;
+        }
+
+        function renderArbolUI(baseMessage) {
             const allUntied = untiedKnots.every(Boolean);
 
-            let html = `
-                <p>Vamos a armar nuestro árbol de Navidad juntos poco a poco. Hoy toca <strong>desenredar las luces</strong>: toca los 4 nudos para soltarlos ✨</p>
-                
-                <div class="tree-container">
-                    <div class="pixel-tree ${allUntied ? 'tree-lit' : ''}">
-                        <div class="tree-tier tier-1"><span class="bulb y"></span></div>
-                        <div class="tree-tier tier-2"><span class="bulb b"></span><span class="bulb r"></span></div>
-                        <div class="tree-tier tier-3"><span class="bulb y"></span><span class="bulb b"></span><span class="bulb r"></span></div>
-                        <div class="tree-tier tier-4"><span class="bulb r"></span><span class="bulb y"></span><span class="bulb b"></span><span class="bulb y"></span></div>
-                        <div class="tree-trunk"></div>
-                        <div class="tree-pot"></div>
-                    </div>
-                    <p style="font-size:0.78rem; color: var(--text-muted); margin-top:10px;">
-                        ${allUntied ? '✨ ¡Luces encendidas! En los próximos días seguiremos decorándolo.' : '💡 Desata los 4 nudos de abajo para encender el árbol'}
-                    </p>
-                </div>
+            const knotsButtons = untiedKnots.map((untied, idx) => `
+                <button class="knot-btn ${untied ? 'untied' : ''}" onclick="untieKnot(${idx})" title="Nudo ${idx + 1}">
+                    ${untied ? '💡' : '🪢'}
+                </button>
+            `).join('');
 
-                <div class="knots-area">
+            const messagesHTML = untiedKnots.map((untied, idx) => 
+                untied ? `<div class="knot-msg-item">${MENSAJES_NUDOS[idx]}</div>` : ''
+            ).join('');
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="tree-wrapper">
+                    <div class="pixel-tree-stage">
+                        ${createPixelTreeSVG(allUntied)}
+                        <span style="font-size:0.8rem; font-weight:600; color: var(--rojo-oscuro); margin-top:6px;">
+                            ${allUntied ? '✨ ¡Luces encendidas! En los próximos días seguiremos decorándolo ❤️' : '💡 Desata los 4 nudos para encender las luces'}
+                        </span>
+                    </div>
+
                     <div class="knots-wire">
-                        ${untiedKnots.map((untied, idx) => `
-                            <button class="knot-btn ${untied ? 'untied' : ''}" onclick="untieKnot(${idx})" title="Nudo ${idx + 1}">
-                                ${untied ? '💡' : '🪢'}
-                            </button>
-                        `).join('')}
+                        ${knotsButtons}
                     </div>
 
                     <div class="knot-messages-list">
-                        ${untiedKnots.map((untied, idx) => untied ? `<div class="knot-msg-card">${knotMessages[idx]}</div>` : '').join('')}
+                        ${messagesHTML}
                     </div>
                 </div>
             `;
-
-            modalBody.innerHTML = html;
-            modalOverlay.classList.add('active');
         }
 
         window.untieKnot = function(index) {
             if (!untiedKnots[index]) {
                 untiedKnots[index] = true;
                 localStorage.setItem('untiedKnots', JSON.stringify(untiedKnots));
-                openDay13Modal();
+                const dia13 = diasDiciembre.find(d => d.dia === 13);
+                renderArbolUI(dia13.mensaje);
             }
         };
 
-        // Inicializar
+        function renderCalendar() {
+            grid.innerHTML = '';
+
+            diasDiciembre.forEach(item => {
+                const card = document.createElement('div');
+                card.classList.add('day-card');
+
+                const status = getDayStatus(item.dia);
+                const unlocked = status === 'unlocked';
+
+                if (!unlocked) {
+                    card.classList.add('locked');
+                }
+
+                if (openedDays.includes(item.dia) && unlocked) {
+                    card.classList.add('opened');
+                }
+
+                card.innerHTML = `
+                    <span class="day-number">${item.dia}</span>
+                    <div class="card-sticker">${unlocked ? item.sticker : '🔒'}</div>
+                `;
+
+                card.addEventListener('click', () => {
+                    const currentStatus = getDayStatus(item.dia);
+
+                    if (currentStatus === 'past-locked') {
+                        showLockedModal(
+                            "Regalo Bloqueado 🔒",
+                            "Ups mi reina hermosa no lo alcanzo a ver...... <br><br>Espera al <b>31</b> para desbloquear el calendario completamente y volver a tener los regalos disponibles jejeje ❤️"
+                        );
+                        return;
+                    }
+
+                    if (currentStatus === 'future-locked') {
+                        showLockedModal(
+                            "¡Todavía no, curiosa! 🤫",
+                            `Este regalo se desbloquea el <b>${item.dia} de diciembre a las 9:11 AM</b>. ❤️`
+                        );
+                        return;
+                    }
+
+                    openDay(item, card);
+                });
+
+                grid.appendChild(card);
+            });
+
+            updateProgress();
+        }
+
+        function openDay(item, cardElement) {
+            document.getElementById('modal-sticker').textContent = item.sticker;
+            document.getElementById('modal-title').textContent = item.titulo;
+            activeCandleIndex = null;
+
+            if (item.esDiaVelitas) {
+                renderVelitasUI(item.mensaje);
+            } else if (item.esDiaArbol) {
+                renderArbolUI(item.mensaje);
+            } else {
+                document.getElementById('modal-body').innerHTML = item.mensaje;
+            }
+
+            modal.classList.remove('hidden');
+
+            if (!openedDays.includes(item.dia)) {
+                openedDays.push(item.dia);
+                localStorage.setItem('openedDays', JSON.stringify(openedDays));
+                cardElement.classList.add('opened');
+                updateProgress();
+            }
+        }
+
+        closeModal.addEventListener('click', () => modal.classList.add('hidden'));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.add('hidden');
+        });
+
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            snow.textContent = ['❄', '❅', '❤️', '✨'][Math.floor(Math.random() * 4)];
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            snow.style.fontSize = (Math.random() * 12 + 12) + 'px';
+            document.getElementById('snow-container').appendChild(snow);
+
+            setTimeout(() => snow.remove(), 11000);
+        }
+
+        setInterval(createSnowflake, 450);
+        setInterval(renderCalendar, 15000);
         renderCalendar();
     </script>
 </body>
