@@ -580,8 +580,8 @@
         }
 
         .pixel-tree-svg {
-            width: 130px;
-            height: 155px;
+            width: 165px;
+            height: 190px;
             image-rendering: pixelated;
         }
 
@@ -1061,51 +1061,119 @@
         };
 
         // ========================================================
-        // DÍA 13: ÁRBOL EN PIXEL ART Y 4 NUDOS DE LUCES
+        // DÍA 13: ÁRBOL EN PIXEL ART (ALTA RESOLUCIÓN 48x56) Y NUDOS
         // ========================================================
         function createPixelTreeSVG(isLit) {
             const lightsSVG = isLit ? `
                 <g class="tree-light-glow">
-                    <rect x="11" y="6" width="2" height="2" fill="#ffd166"/>
-                    <rect x="9" y="10" width="2" height="2" fill="#118ab2"/>
-                    <rect x="13" y="10" width="2" height="2" fill="#ef476f"/>
-                    <rect x="7" y="14" width="2" height="2" fill="#ffd166"/>
-                    <rect x="11" y="14" width="2" height="2" fill="#118ab2"/>
-                    <rect x="15" y="14" width="2" height="2" fill="#ef476f"/>
-                    <rect x="6" y="18" width="2" height="2" fill="#ef476f"/>
-                    <rect x="10" y="18" width="2" height="2" fill="#ffd166"/>
-                    <rect x="14" y="18" width="2" height="2" fill="#118ab2"/>
-                    <rect x="17" y="18" width="2" height="2" fill="#ffd166"/>
+                    <!-- Luz superior -->
+                    <rect x="23" y="10" width="2" height="2" fill="#ffd166"/>
+                    <rect x="22" y="10" width="4" height="2" fill="#ffd166" opacity="0.45"/>
+
+                    <!-- Fila 2 -->
+                    <rect x="19" y="16" width="2" height="2" fill="#118ab2"/>
+                    <rect x="18" y="16" width="4" height="2" fill="#38bdf8" opacity="0.4"/>
+                    <rect x="26" y="17" width="2" height="2" fill="#ef476f"/>
+                    <rect x="25" y="17" width="4" height="2" fill="#ff758f" opacity="0.4"/>
+
+                    <!-- Fila 3 -->
+                    <rect x="16" y="23" width="2" height="2" fill="#ffd166"/>
+                    <rect x="15" y="23" width="4" height="2" fill="#ffd166" opacity="0.4"/>
+                    <rect x="23" y="24" width="2" height="2" fill="#ef476f"/>
+                    <rect x="22" y="24" width="4" height="2" fill="#ff758f" opacity="0.4"/>
+                    <rect x="30" y="23" width="2" height="2" fill="#118ab2"/>
+                    <rect x="29" y="23" width="4" height="2" fill="#38bdf8" opacity="0.4"/>
+
+                    <!-- Fila 4 -->
+                    <rect x="13" y="30" width="2" height="2" fill="#ef476f"/>
+                    <rect x="12" y="30" width="4" height="2" fill="#ff758f" opacity="0.4"/>
+                    <rect x="20" y="31" width="2" height="2" fill="#ffd166"/>
+                    <rect x="19" y="31" width="4" height="2" fill="#ffd166" opacity="0.4"/>
+                    <rect x="27" y="31" width="2" height="2" fill="#118ab2"/>
+                    <rect x="26" y="31" width="4" height="2" fill="#38bdf8" opacity="0.4"/>
+                    <rect x="34" y="30" width="2" height="2" fill="#ffd166"/>
+                    <rect x="33" y="30" width="4" height="2" fill="#ffd166" opacity="0.4"/>
+
+                    <!-- Fila 5 inferior -->
+                    <rect x="10" y="37" width="2" height="2" fill="#118ab2"/>
+                    <rect x="9" y="37" width="4" height="2" fill="#38bdf8" opacity="0.4"/>
+                    <rect x="17" y="38" width="2" height="2" fill="#ef476f"/>
+                    <rect x="16" y="38" width="4" height="2" fill="#ff758f" opacity="0.4"/>
+                    <rect x="23" y="37" width="2" height="2" fill="#ffd166"/>
+                    <rect x="22" y="37" width="4" height="2" fill="#ffd166" opacity="0.4"/>
+                    <rect x="29" y="38" width="2" height="2" fill="#ef476f"/>
+                    <rect x="28" y="38" width="4" height="2" fill="#ff758f" opacity="0.4"/>
+                    <rect x="36" y="37" width="2" height="2" fill="#118ab2"/>
+                    <rect x="35" y="37" width="4" height="2" fill="#38bdf8" opacity="0.4"/>
                 </g>
             ` : `
                 <g opacity="0.35">
-                    <rect x="11" y="6" width="2" height="2" fill="#555"/>
-                    <rect x="9" y="10" width="2" height="2" fill="#555"/>
-                    <rect x="13" y="10" width="2" height="2" fill="#555"/>
-                    <rect x="7" y="14" width="2" height="2" fill="#555"/>
-                    <rect x="11" y="14" width="2" height="2" fill="#555"/>
-                    <rect x="15" y="14" width="2" height="2" fill="#555"/>
-                    <rect x="6" y="18" width="2" height="2" fill="#555"/>
-                    <rect x="10" y="18" width="2" height="2" fill="#555"/>
-                    <rect x="14" y="18" width="2" height="2" fill="#555"/>
-                    <rect x="17" y="18" width="2" height="2" fill="#555"/>
+                    <rect x="23" y="10" width="2" height="2" fill="#333"/>
+                    <rect x="19" y="16" width="2" height="2" fill="#333"/>
+                    <rect x="26" y="17" width="2" height="2" fill="#333"/>
+                    <rect x="16" y="23" width="2" height="2" fill="#333"/>
+                    <rect x="23" y="24" width="2" height="2" fill="#333"/>
+                    <rect x="30" y="23" width="2" height="2" fill="#333"/>
+                    <rect x="13" y="30" width="2" height="2" fill="#333"/>
+                    <rect x="20" y="31" width="2" height="2" fill="#333"/>
+                    <rect x="27" y="31" width="2" height="2" fill="#333"/>
+                    <rect x="34" y="30" width="2" height="2" fill="#333"/>
+                    <rect x="10" y="37" width="2" height="2" fill="#333"/>
+                    <rect x="17" y="38" width="2" height="2" fill="#333"/>
+                    <rect x="23" y="37" width="2" height="2" fill="#333"/>
+                    <rect x="29" y="38" width="2" height="2" fill="#333"/>
+                    <rect x="36" y="37" width="2" height="2" fill="#333"/>
                 </g>
             `;
 
             return `
-                <svg class="pixel-tree-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="11" y="3" width="2" height="2" fill="#2b9348"/>
-                    <rect x="10" y="5" width="4" height="2" fill="#2b9348"/>
-                    <rect x="9" y="7" width="6" height="2" fill="#2b9348"/>
-                    <rect x="8" y="9" width="8" height="2" fill="#2b9348"/>
-                    <rect x="7" y="11" width="10" height="2" fill="#1b6b3a"/>
-                    <rect x="6" y="13" width="12" height="2" fill="#2b9348"/>
-                    <rect x="5" y="15" width="14" height="2" fill="#2b9348"/>
-                    <rect x="4" y="17" width="16" height="2" fill="#1b6b3a"/>
-                    <rect x="3" y="19" width="18" height="2" fill="#2b9348"/>
-                    <rect x="10" y="21" width="4" height="3" fill="#6f4e37"/>
-                    <rect x="8" y="24" width="8" height="3" fill="#d62828"/>
-                    <rect x="7" y="24" width="10" height="1" fill="#ffd166"/>
+                <svg class="pixel-tree-svg" viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Punta del árbol -->
+                    <rect x="23" y="4" width="2" height="2" fill="#38b000"/>
+                    <rect x="22" y="6" width="4" height="2" fill="#38b000"/>
+                    <rect x="21" y="8" width="6" height="2" fill="#2b9348"/>
+                    <rect x="20" y="10" width="8" height="2" fill="#2b9348"/>
+                    <rect x="19" y="12" width="10" height="2" fill="#1b6b3a"/>
+
+                    <!-- Segundo nivel de ramas -->
+                    <rect x="20" y="14" width="8" height="2" fill="#38b000"/>
+                    <rect x="18" y="16" width="12" height="2" fill="#2b9348"/>
+                    <rect x="16" y="18" width="16" height="2" fill="#2b9348"/>
+                    <rect x="15" y="20" width="18" height="2" fill="#1b6b3a"/>
+
+                    <!-- Tercer nivel de ramas -->
+                    <rect x="17" y="22" width="14" height="2" fill="#38b000"/>
+                    <rect x="15" y="24" width="18" height="2" fill="#2b9348"/>
+                    <rect x="13" y="26" width="22" height="2" fill="#2b9348"/>
+                    <rect x="11" y="28" width="26" height="2" fill="#1b6b3a"/>
+
+                    <!-- Cuarto nivel de ramas -->
+                    <rect x="14" y="30" width="20" height="2" fill="#38b000"/>
+                    <rect x="12" y="32" width="24" height="2" fill="#2b9348"/>
+                    <rect x="10" y="34" width="28" height="2" fill="#2b9348"/>
+                    <rect x="8" y="36" width="32" height="2" fill="#1b6b3a"/>
+
+                    <!-- Base frondosa -->
+                    <rect x="10" y="38" width="28" height="2" fill="#2b9348"/>
+                    <rect x="7" y="40" width="34" height="2" fill="#1b6b3a"/>
+                    <rect x="9" y="42" width="30" height="1" fill="#134e2a"/>
+
+                    <!-- Sombras internas para dar volumen -->
+                    <rect x="25" y="8" width="2" height="4" fill="#1b6b3a"/>
+                    <rect x="27" y="16" width="3" height="4" fill="#1b6b3a"/>
+                    <rect x="30" y="24" width="4" height="4" fill="#1b6b3a"/>
+                    <rect x="33" y="32" width="5" height="4" fill="#1b6b3a"/>
+
+                    <!-- Tronco con textura -->
+                    <rect x="21" y="43" width="6" height="4" fill="#7f5539"/>
+                    <rect x="25" y="43" width="2" height="4" fill="#582f0e"/>
+
+                    <!-- Maceta navideña detallada -->
+                    <rect x="16" y="47" width="16" height="2" fill="#ffd166"/>
+                    <rect x="17" y="49" width="14" height="4" fill="#d62828"/>
+                    <rect x="28" y="49" width="3" height="4" fill="#9b111e"/>
+                    <rect x="18" y="53" width="12" height="2" fill="#9b111e"/>
+
                     ${lightsSVG}
                 </svg>
             `;
