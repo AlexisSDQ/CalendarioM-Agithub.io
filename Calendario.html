@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>31 Días Contigo ❤️🎄</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rojo-principal: #d62828;
+            --rojo-oscuro: #9b111e;
+            --rojo-brillante: #ff4d4d;
+            --rojo-suave: #ffe8e8;
+            --blanco: #ffffff;
+            --crema: #fff9f9;
+            --texto: #2b2b2b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--blanco);
+            background-image: 
+                radial-gradient(var(--rojo-suave) 2px, transparent 2px),
+                linear-gradient(180deg, #ffffff 0%, #fff0f0 100%);
+            background-size: 30px 30px, 100% 100%;
+            font-family: 'Poppins', sans-serif;
+            color: var(--texto);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            border: 3px solid var(--blanco);
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(214, 40, 40, 0.35);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.05);
+            background: var(--rojo-oscuro);
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-tag {
+            display: inline-block;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(214, 40, 40, 0.2);
+        }
+
+        h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            color: var(--rojo-principal);
+            text-shadow: 3px 3px 0px var(--blanco), 0 6px 15px rgba(214, 40, 40, 0.2);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--rojo-oscuro);
+            max-width: 600px;
+            margin: 0 auto 25px;
+            background: var(--blanco);
+            padding: 10px 22px;
+            border-radius: 25px;
+            border: 2px dashed var(--rojo-principal);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .countdown-box {
+            background: var(--blanco);
+            border: 3px solid var(--rojo-principal);
+            border-radius: 22px;
+            max-width: 440px;
+            margin: 0 auto 15px;
+            padding: 15px 20px;
+            box-shadow: 0 8px 20px rgba(214, 40, 40, 0.15);
+        }
+
+        .countdown-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--rojo-oscuro);
+            margin-bottom: 10px;
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .time-unit {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            padding: 8px 12px;
+            border-radius: 12px;
+            min-width: 68px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-unit span {
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .time-unit small {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            max-width: 500px;
+            margin: 15px auto 25px;
+            padding: 0 25px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        #progress-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--rojo-oscuro);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 14px;
+            background: var(--blanco);
+            border: 2px solid var(--rojo-principal);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--rojo-brillante), var(--rojo-principal));
+            transition: width 0.5s ease;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 20px;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 10px 25px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .day-card {
+            background: var(--blanco);
+            border: 3px solid var(--rojo-principal);
+            border-radius: 22px;
+            height: 155px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 16px rgba(214, 40, 40, 0.12);
+        }
+
+        .day-card:hover:not(.locked) {
+            transform: translateY(-8px) rotate(2deg);
+            box-shadow: 0 14px 24px rgba(214, 40, 40, 0.25);
+        }
+
+        .day-card:nth-child(even) {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            border-color: var(--blanco);
+            outline: 3px solid var(--rojo-principal);
+        }
+
+        .day-card:nth-child(even) .day-number {
+            color: var(--blanco);
+        }
+
+        .day-number {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2.9rem;
+            font-weight: bold;
+            color: var(--rojo-principal);
+            line-height: 1;
+        }
+
+        .card-sticker {
+            font-size: 1.9rem;
+            margin-top: 8px;
+            background: var(--blanco);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            border: 2px solid var(--rojo-suave);
+        }
+
+        .day-card.locked {
+            opacity: 0.65;
+            cursor: pointer;
+            filter: grayscale(35%);
+        }
+
+        .day-card.opened {
+            border-style: dashed;
+            background: var(--crema);
+            outline: none;
+        }
+
+        .day-card.opened .day-number {
+            color: var(--rojo-principal);
+        }
+
+        .day-card.opened::after {
+            content: "✓";
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            font-size: 0.75rem;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sticker-badge {
+            position: fixed;
+            font-size: 2.4rem;
+            background: var(--blanco);
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(214, 40, 40, 0.18);
+            border: 3px solid var(--rojo-suave);
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .s1 { top: 8%; left: 3%; transform: rotate(-15deg); }
+        .s2 { top: 20%; right: 4%; transform: rotate(15deg); animation-delay: 1s; }
+        .s3 { bottom: 12%; left: 4%; transform: rotate(10deg); animation-delay: 2s; }
+        .s4 { bottom: 15%; right: 3%; transform: rotate(-12deg); animation-delay: 3s; }
+        .s5 { top: 48%; left: 1.5%; width: 52px; height: 52px; font-size: 1.8rem; }
+        .s6 { top: 52%; right: 2%; width: 55px; height: 55px; font-size: 2rem; animation-delay: 1.5s; }
+        .s7 { top: 78%; left: 10%; width: 50px; height: 50px; font-size: 1.8rem; }
+        .s8 { top: 10%; left: 20%; width: 48px; height: 48px; font-size: 1.7rem; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(6deg); }
+        }
+
+        /* Ventana emergente (Modal) */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(155, 17, 30, 0.65);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal.hidden {
+            display: none;
+        }
+
+        .modal-content {
+            background: var(--blanco);
+            border: 4px solid var(--rojo-principal);
+            border-radius: 28px;
+            max-width: 540px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px 24px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 2rem;
+            color: var(--rojo-principal);
+            cursor: pointer;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .modal-sticker-badge {
+            font-size: 3.2rem;
+            background: var(--rojo-suave);
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            border: 3px solid var(--rojo-principal);
+        }
+
+        #modal-title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2.3rem;
+            color: var(--rojo-principal);
+            margin-bottom: 12px;
+        }
+
+        .modal-body {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--texto);
+        }
+
+        .modal-body img {
+            max-width: 100%;
+            border-radius: 16px;
+            margin-top: 15px;
+            border: 3px solid var(--rojo-principal);
+        }
+
+        .modal-body a {
+            display: inline-block;
+            margin-top: 15px;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           ESTILOS PIXEL ART PARA LAS VELITAS (DÍA 12)
+           ========================================= */
+        .velitas-wrapper {
+            margin-top: 18px;
+            background: var(--crema);
+            border: 2px dashed var(--rojo-principal);
+            border-radius: 20px;
+            padding: 16px 12px;
+        }
+
+        .velitas-label {
+            font-weight: 700;
+            color: var(--rojo-principal);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .velitas-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .pixel-candle-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px 8px;
+            border-radius: 14px;
+            background: var(--blanco);
+            border: 2px solid var(--rojo-suave);
+            transition: transform 0.2s, border-color 0.2s;
+            width: 135px;
+        }
+
+        .pixel-candle-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--rojo-principal);
+        }
+
+        .pixel-candle-svg {
+            width: 56px;
+            height: 84px;
+            image-rendering: pixelated;
+        }
+
+        .pixel-flame {
+            animation: pixelFlicker 0.6s infinite alternate;
+            transform-origin: center bottom;
+        }
+
+        @keyframes pixelFlicker {
+            0% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+            50% { transform: scaleY(1.08) scaleX(0.92); opacity: 1; }
+            100% { transform: scaleY(0.95) scaleX(1.05); opacity: 0.9; }
+        }
+
+        .candle-status {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--rojo-oscuro);
+            margin-top: 6px;
+        }
+
+        .candle-wish-preview {
+            font-size: 0.74rem;
+            color: #333;
+            margin-top: 6px;
+            background: var(--rojo-suave);
+            padding: 6px 8px;
+            border-radius: 8px;
+            width: 100%;
+            word-wrap: break-word;
+            line-height: 1.35;
+        }
+
+        /* Mini ventana de ingreso de deseo */
+        .wish-input-box {
+            margin-top: 15px;
+            background: var(--blanco);
+            border: 3px solid var(--rojo-principal);
+            border-radius: 16px;
+            padding: 14px;
+            animation: popIn 0.25s ease;
+        }
+
+        .wish-input-box p {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--rojo-principal);
+            margin-bottom: 8px;
+        }
+
+        .wish-input-box textarea {
+            width: 100%;
+            height: 70px;
+            border: 2px solid var(--rojo-suave);
+            border-radius: 10px;
+            padding: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            resize: none;
+            outline: none;
+        }
+
+        .wish-input-box textarea:focus {
+            border-color: var(--rojo-principal);
+        }
+
+        .wish-btn {
+            margin-top: 8px;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .wish-btn:hover {
+            background: var(--rojo-oscuro);
+        }
+
+        .alexis-section {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 2px dashed var(--rojo-principal);
+            animation: popIn 0.4s ease;
+        }
+
+        .alexis-title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.9rem;
+            color: var(--rojo-principal);
+            margin-bottom: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--rojo-oscuro);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -15px;
+            color: var(--rojo-principal);
+            opacity: 0.35;
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .sticker-badge { display: none; }
+            .calendar-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 10px 15px 30px; }
+            .day-card { height: 125px; }
+            .day-number { font-size: 2.2rem; }
+            .pixel-candle-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div id="snow-container"></div>
+
+    <button id="music-btn" class="music-btn" title="Activar/Pausar música">
+        🎵 <span id="music-text">Música: OFF</span>
+    </button>
+    <audio id="bg-music" loop>
+        <source src="Cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="sticker-badge s1">🎄</div>
+    <div class="sticker-badge s2">💌</div>
+    <div class="sticker-badge s3">🎅</div>
+    <div class="sticker-badge s4">🧸</div>
+    <div class="sticker-badge s5">❄️</div>
+    <div class="sticker-badge s6">❤️</div>
+    <div class="sticker-badge s7">🎁</div>
+    <div class="sticker-badge s8">🥂</div>
+
+    <header>
+        <div class="header-tag">✨ Calendario edicion unica y especial M + A ✨</div>
+        <h1>Nuestro Diciembre Juntos</h1>
+        <p class="subtitle">Aunque estemos lejos cada dia a las 9:11 AM en honor a nuestro aniversario se desbloquea un regalito de mi para ti ❤️</p>
+
+        <div class="countdown-box">
+            <p class="countdown-title">⏳ Tiempo para tu próximo regalo:</p>
+            <div class="countdown-timer" id="countdown">
+                <div class="time-unit"><span id="days">00</span><small>Días</small></div>
+                <div class="time-unit"><span id="hours">00</span><small>Horas</small></div>
+                <div class="time-unit"><span id="minutes">00</span><small>Min</small></div>
+                <div class="time-unit"><span id="seconds">00</span><small>Seg</small></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="progress-container">
+            <span id="progress-text">Regalos abiertos: 0 / 31</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+    </main>
+
+    <footer>
+        <p>Hecho con todo mi ❤️ para la mejor novia del mundo</p>
+    </footer>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal">×</span>
+            <div class="modal-sticker-badge" id="modal-sticker">🎁</div>
+            <h2 id="modal-title">Día 1</h2>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const ANIO_CALENDARIO = 2026;
+        const HORA_APERTURA = 9;
+        const MINUTO_APERTURA = 11;
+        const DIA_INICIO_ACTIVO = 12;
+        const MODO_PRUEBA = false;
+
+        // ========================================================
+        // TUS 3 DESEOS DE ALEXIS PARA LAS VELITAS DEL DÍA 12
+        // ========================================================
+        const DESEOS_ALEXIS = [
+            "Por este año juntos: por nosotros que el 24 de noviembre nos conocimos y por todo este tiempo juntos, por amarnos aun sin saberlo que desde el principio ya eramos el uno para el otro ❤️",
+            "Por nuestro presente: por nuestro amor que nos tenemos hoy en dia por como cada dia crece y crece cada vez mas, apesar de los problemas salimos adelante, nos escojemos y amamos cada dia 😍",
+            "Por futuro: para que a ambos nos vaya bien para que logremos todo lo que soñamos, para lograr formar esa familia juntos con nuestra pequeña Aitana que tanto soñamos y para que nuestro amor sea fuerte y duremos juntos el resto de nuestras vidas 💕"
+        ];
+
+        const diasDiciembre = [
+            { dia: 1, sticker: "💌", titulo: "Día 1: Empieza la magia", mensaje: "¡Feliz inicio de diciembre, mi amor! Hice este calendario para que cada día a las 9:11 AM sientas que estoy cerquita de ti a pesar de los kilómetros. ❤️" },
+            { dia: 2, sticker: "☕", titulo: "Día 2: Cafecito virtual", mensaje: "Hoy te debo un café o chocolate caliente por videollamada. Dime a qué hora te conectas y charlamos un rato." },
+            { dia: 3, sticker: "🎶", titulo: "Día 3: Nuestra canción", mensaje: "Cada vez que escucho esta canción pienso en ti y sonrío solo. <br><a href='https://open.spotify.com' target='_blank'>Escuchar canción 🎵</a>" },
+            { dia: 4, sticker: "🧸", titulo: "Día 4: Abrazo de oso", mensaje: "Si pudiera teletransportarme ahora mismo, te daría el abrazo más largo y apretado del mundo." },
+            { dia: 5, sticker: "🎬", titulo: "Día 5: Noche de cine", mensaje: "🎟️ <b>CUPÓN VÁLIDO POR:</b> Una noche de película navideña juntos por llamada. ¡Tú eliges cuál vemos!" },
+            { dia: 6, sticker: "✨", titulo: "Día 6: Lo que más amo", mensaje: "Amo tu sonrisa, tu voz y la paz que me das incluso cuando estamos a kilómetros de distancia." },
+            { dia: 7, sticker: "🍪", titulo: "Día 7: Antojo dulce", mensaje: "Hoy tienes permiso oficial de comerte tu postre o dulce favorito en mi nombre. ¡Mándame foto!" },
+            { dia: 8, sticker: "🕯️", titulo: "Día 8: Un deseo", mensaje: "Si hoy prendes una velita, recuerda que mi mayor deseo siempre es verte feliz." },
+            { dia: 9, sticker: "📸", titulo: "Día 9: Misión selfie", mensaje: "Mándame una selfie tuya ahora mismo por WhatsApp, ¡extraño muchísimo ver tu carita!" },
+            { dia: 10, sticker: "❄️", titulo: "Día 10: Cuenta regresiva", mensaje: "Un día menos en el calendario para volver a tenerte frente a frente y no soltarte." },
+            { dia: 11, sticker: "💋", titulo: "Día 11: Lluvia de besos", mensaje: "Te mando mil besos virtuales para que te acompañen durante todo el día de hoy." },
+            { 
+                dia: 12, 
+                sticker: "🕯️", 
+                titulo: "Día 12: Día de Velitas ✨", 
+                mensaje: "Llevamos 1 año en realidad jeje tú sabes que hoy mismo lo descubrimos, entonces hoy será día de velitas, algo que hacen en tu país y lo haremos juntos ❤️",
+                esDiaVelitas: true
+            },
+            { dia: 13, sticker: "🎮", titulo: "Día 13: Tarde de juegos", mensaje: "Hoy jugamos algo online juntos; el que pierda le debe un favor al otro cuando nos veamos." },
+            { dia: 14, sticker: "🧣", titulo: "Día 14: Cuídate mucho", mensaje: "Abrígate bien y cuídate mucho hoy, quiero que estés sana y radiante siempre." },
+            { dia: 15, sticker: "❤️", titulo: "Día 15: Mitad de mes", mensaje: "Llegamos a la mitad de diciembre y cada día estoy más enamorado de ti." },
+            { dia: 16, sticker: "🎅", titulo: "Día 16: Mi carta a Santa", mensaje: "Este año no necesito pedirle nada a Santa Claus porque mi mejor regalo ya eres tú." },
+            { dia: 17, sticker: "📖", titulo: "Día 17: Nuestro recuerdo", mensaje: "Hoy estuve pensando en la última vez que estuvimos juntos. Qué felicidad tan grande." },
+            { dia: 18, sticker: "🍕", titulo: "Día 18: Cena romántica", mensaje: "Pidamos lo mismo de cenar hoy y comamos juntos frente a la cámara como si estuviéramos en el mismo restaurante." },
+            { dia: 19, sticker: "🦌", titulo: "Día 19: Ya casi es Navidad", mensaje: "Faltan muy pocos días para Navidad y mi corazón entero está contigo." },
+            { dia: 20, sticker: "🎁", titulo: "Día 20: Vale VIP", mensaje: "🎟️ <b>CUPÓN VÁLIDO POR:</b> Un masaje relajante de 30 minutos sin quejas cuando nos veamos." },
+            { dia: 21, sticker: "🌙", titulo: "Día 21: Bajo el mismo cielo", mensaje: "Cuando mires la luna esta noche, recuerda que yo estoy mirando exactamente la misma pensando en ti." },
+            { dia: 22, sticker: "🔔", titulo: "Día 22: Espíritu navideño", mensaje: "Te amo hoy, mañana y todas las Navidades que nos quedan por construir juntos." },
+            { dia: 23, sticker: "🥂", titulo: "Día 23: Víspera", mensaje: "Mañana ya es Nochebuena. Gracias por hacer este año tan inolvidable para mí." },
+            { dia: 24, sticker: "🎄", titulo: "Día 24: ¡Nochebuena!", mensaje: "¡Feliz Nochebuena, mi vida! Brindo por ti, por nosotros y por el hermoso futuro que nos espera." },
+            { dia: 25, sticker: "🎅❤️", titulo: "Día 25: ¡Feliz Navidad!", mensaje: "¡FELIZ NAVIDAD AMOR! Eres mi mayor bendición hoy y siempre. Te amo con todo mi corazón." },
+            { dia: 26, sticker: "🧸", titulo: "Día 26: Día de descanso", mensaje: "Espero que hayas disfrutado mucho ayer. Hoy toca descansar y dejarte consentir." },
+            { dia: 27, sticker: "✈️", titulo: "Día 27: Nuestros viajes", mensaje: "Pronto tachemos un destino más de nuestra lista de lugares por conocer juntos." },
+            { dia: 28, sticker: "😂", titulo: "Día 28: Día de los Inocentes", mensaje: "¡Inocente palomita! Hoy no hay broma, solo recordarte lo mucho que me encantas." },
+            { dia: 29, sticker: "📝", titulo: "Día 29: Lo mejor del año", mensaje: "Si hago un resumen de todo mi año, mis momentos favoritos tienen tu nombre y tu sonrisa." },
+            { dia: 30, sticker: "✨", titulo: "Día 30: Casi se acaba el año", mensaje: "Gracias por estar a mi lado en las buenas y en las difíciles durante todo este año." },
+            { dia: 31, sticker: "🎆", titulo: "Día 31: ¡Feliz Año Nuevo!", mensaje: "¡Feliz Año Nuevo, mi amor! Que este nuevo año nos regale miles de momentos juntos y cero distancia. ¡Te amo infinito!" }
+        ];
+
+        const grid = document.getElementById('calendar-grid');
+        const modal = document.getElementById('modal');
+        const closeModal = document.getElementById('close-modal');
+        const musicBtn = document.getElementById('music-btn');
+        const bgMusic = document.getElementById('bg-music');
+        const musicText = document.getElementById('music-text');
+
+        let openedDays = JSON.parse(localStorage.getItem('openedDays')) || [];
+        let herWishes = JSON.parse(localStorage.getItem('herVelitasWishes')) || ["", "", ""];
+        let activeCandleIndex = null;
+        let isPlaying = false;
+        bgMusic.volume = 0.5;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicText.textContent = "Música: OFF";
+            } else {
+                bgMusic.play();
+                musicText.textContent = "Música: ON 🎶";
+            }
+            isPlaying = !isPlaying;
+        });
+
+        function getNextGiftDate() {
+            const now = new Date();
+            for (let dia = DIA_INICIO_ACTIVO; dia <= 31; dia++) {
+                const unlockDate = new Date(ANIO_CALENDARIO, 11, dia, HORA_APERTURA, MINUTO_APERTURA, 0);
+                if (unlockDate > now) {
+                    return unlockDate;
+                }
+            }
+            return null;
+        }
+
+        function updateCountdown() {
+            const targetDate = getNextGiftDate();
+            if (!targetDate) {
+                document.getElementById('countdown').innerHTML = "<strong>¡Todos los regalos desbloqueados! ❤️🎉</strong>";
+                return;
+            }
+
+            const now = new Date().getTime();
+            const diff = targetDate.getTime() - now;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(d).padStart(2, '0');
+            document.getElementById('hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function updateProgress() {
+            const total = diasDiciembre.length;
+            const count = openedDays.length;
+            const percentage = (count / total) * 100;
+            document.getElementById('progress-text').textContent = `Regalos abiertos: ${count} / ${total}`;
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
+        }
+
+        function getDayStatus(dia) {
+            if (MODO_PRUEBA) return 'unlocked';
+            const now = new Date();
+            const fullUnlockDate = new Date(ANIO_CALENDARIO, 11, 31, HORA_APERTURA, MINUTO_APERTURA, 0);
+
+            if (now >= fullUnlockDate) {
+                return 'unlocked';
+            }
+
+            if (dia < DIA_INICIO_ACTIVO) {
+                return 'past-locked';
+            }
+
+            const unlockDate = new Date(ANIO_CALENDARIO, 11, dia, HORA_APERTURA, MINUTO_APERTURA, 0);
+            if (now >= unlockDate) {
+                return 'unlocked';
+            }
+
+            return 'future-locked';
+        }
+
+        function showLockedModal(title, message) {
+            document.getElementById('modal-sticker').textContent = "🔒";
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = message;
+            modal.classList.remove('hidden');
+        }
+
+        function createPixelCandleSVG(isLit, colorType) {
+            const bodyColors = {
+                red: { main: "#d62828", shade: "#9b111e", light: "#ff6b6b" },
+                pink: { main: "#ff5c8a", shade: "#c9184a", light: "#ff9ebb" },
+                gold: { main: "#f4a261", shade: "#e76f51", light: "#ffd166" }
+            };
+            const c = bodyColors[colorType] || bodyColors.red;
+
+            const flameSVG = isLit ? `
+                <g class="pixel-flame">
+                    <rect x="6" y="1" width="4" height="1" fill="#fff3b0" opacity="0.7"/>
+                    <rect x="5" y="2" width="6" height="4" fill="#fff3b0" opacity="0.6"/>
+                    <rect x="7" y="1" width="2" height="1" fill="#ff9f1c"/>
+                    <rect x="6" y="2" width="4" height="4" fill="#ff9f1c"/>
+                    <rect x="7" y="6" width="2" height="1" fill="#ff9f1c"/>
+                    <rect x="7" y="3" width="2" height="3" fill="#ffec59"/>
+                    <rect x="7" y="4" width="1" height="2" fill="#ffffff"/>
+                </g>
+            ` : `
+                <rect x="7" y="4" width="1" height="1" fill="#cccccc"/>
+                <rect x="8" y="3" width="1" height="1" fill="#e0e0e0"/>
+            `;
+
+            return `
+                <svg class="pixel-candle-svg" viewBox="0 0 16 24" xmlns="http://www.w3.org/2000/svg">
+                    ${flameSVG}
+                    <rect x="7" y="7" width="2" height="2" fill="#333333"/>
+                    <rect x="4" y="9" width="8" height="2" fill="#fff8f0"/>
+                    <rect x="4" y="11" width="2" height="2" fill="#fff8f0"/>
+                    <rect x="9" y="11" width="2" height="3" fill="#fff8f0"/>
+                    <rect x="4" y="11" width="8" height="10" fill="${c.main}"/>
+                    <rect x="5" y="11" width="1" height="10" fill="${c.light}"/>
+                    <rect x="10" y="11" width="2" height="10" fill="${c.shade}"/>
+                    <rect x="4" y="11" width="2" height="2" fill="#fff8f0"/>
+                    <rect x="9" y="11" width="2" height="3" fill="#fff8f0"/>
+                    <rect x="2" y="21" width="12" height="2" fill="#f4a261"/>
+                    <rect x="3" y="21" width="10" height="1" fill="#ffd166"/>
+                    <rect x="4" y="23" width="8" height="1" fill="#e76f51"/>
+                </svg>
+            `;
+        }
+
+        function renderVelitasUI(baseMessage) {
+            const colors = ["red", "pink", "gold"];
+            const allLit = herWishes.every(w => w.trim().length > 0);
+
+            let herCandlesHTML = colors.map((col, idx) => {
+                const wishText = herWishes[idx].trim();
+                const isLit = wishText.length > 0;
+                return `
+                    <div class="pixel-candle-card" onclick="selectHerCandle(${idx})">
+                        ${createPixelCandleSVG(isLit, col)}
+                        <span class="candle-status">${isLit ? `Velita ${idx + 1} 🔥` : `Tocar Velita ${idx + 1}`}</span>
+                        ${isLit ? `<div class="candle-wish-preview">"${wishText}"</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            let inputHTML = '';
+            if (activeCandleIndex !== null) {
+                inputHTML = `
+                    <div class="wish-input-box">
+                        <p>🕯️ Ingresar texto para tu Velita #${activeCandleIndex + 1}:</p>
+                        <textarea id="wish-textarea" placeholder="Escribe aquí tu deseo (si lo dejas vacío se apaga)...">${herWishes[activeCandleIndex]}</textarea>
+                        <br>
+                        <button class="wish-btn" onclick="saveHerWish()">Guardar ✨</button>
+                    </div>
+                `;
+            }
+
+            let alexisHTML = '';
+            if (allLit) {
+                const alexisCandles = colors.map((col, idx) => `
+                    <div class="pixel-candle-card">
+                        ${createPixelCandleSVG(true, col)}
+                        <span class="candle-status">Velita ${idx + 1} ❤️</span>
+                        <div class="candle-wish-preview">"${DESEOS_ALEXIS[idx]}"</div>
+                    </div>
+                `).join('');
+
+                alexisHTML = `
+                    <div class="alexis-section">
+                        <h3 class="alexis-title">🕯️ Alexis ❤️</h3>
+                        <p style="font-size: 0.88rem; color: #555; margin-bottom: 12px;">Ahora prendo mis 3 velitas contigo, mi amor:</p>
+                        <div class="velitas-row">
+                            ${alexisCandles}
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="velitas-wrapper">
+                    <span class="velitas-label">✨ Toca cada una de tus 3 velitas para encenderlas y pedir tu deseo:</span>
+                    <div class="velitas-row">
+                        ${herCandlesHTML}
+                    </div>
+                    ${inputHTML}
+                    ${alexisHTML}
+                </div>
+            `;
+        }
+
+        window.selectHerCandle = function(index) {
+            activeCandleIndex = index;
+            const dia12 = diasDiciembre.find(d => d.dia === 12);
+            renderVelitasUI(dia12.mensaje);
+            setTimeout(() => {
+                const textarea = document.getElementById('wish-textarea');
+                if (textarea) textarea.focus();
+            }, 50);
+        };
+
+        window.saveHerWish = function() {
+            const textarea = document.getElementById('wish-textarea');
+            if (!textarea) return;
+            const text = textarea.value.trim();
+
+            herWishes[activeCandleIndex] = text;
+            localStorage.setItem('herVelitasWishes', JSON.stringify(herWishes));
+            activeCandleIndex = null;
+            const dia12 = diasDiciembre.find(d => d.dia === 12);
+            renderVelitasUI(dia12.mensaje);
+        };
+
+        function renderCalendar() {
+            grid.innerHTML = '';
+
+            diasDiciembre.forEach(item => {
+                const card = document.createElement('div');
+                card.classList.add('day-card');
+
+                const status = getDayStatus(item.dia);
+                const unlocked = status === 'unlocked';
+
+                if (!unlocked) {
+                    card.classList.add('locked');
+                }
+
+                if (openedDays.includes(item.dia) && unlocked) {
+                    card.classList.add('opened');
+                }
+
+                card.innerHTML = `
+                    <span class="day-number">${item.dia}</span>
+                    <div class="card-sticker">${unlocked ? item.sticker : '🔒'}</div>
+                `;
+
+                card.addEventListener('click', () => {
+                    const currentStatus = getDayStatus(item.dia);
+
+                    if (currentStatus === 'past-locked') {
+                        showLockedModal(
+                            "Regalo Bloqueado 🔒",
+                            "Ups mi reina hermosa no lo alcanzo a ver...... <br><br>Espera al <b>31</b> para desbloquear el calendario completamente y volver a tener los regalos disponibles jejeje ❤️"
+                        );
+                        return;
+                    }
+
+                    if (currentStatus === 'future-locked') {
+                        showLockedModal(
+                            "¡Todavia no se puede, curiosita jejeje! 🤫",
+                            `Este regalo se desbloquea el <b>${item.dia} de diciembre a las 9:11 AM</b>. ❤️`
+                        );
+                        return;
+                    }
+
+                    openDay(item, card);
+                });
+
+                grid.appendChild(card);
+            });
+
+            updateProgress();
+        }
+
+        function openDay(item, cardElement) {
+            document.getElementById('modal-sticker').textContent = item.sticker;
+            document.getElementById('modal-title').textContent = item.titulo;
+            activeCandleIndex = null;
+
+            if (item.esDiaVelitas) {
+                renderVelitasUI(item.mensaje);
+            } else {
+                document.getElementById('modal-body').innerHTML = item.mensaje;
+            }
+
+            modal.classList.remove('hidden');
+
+            if (!openedDays.includes(item.dia)) {
+                openedDays.push(item.dia);
+                localStorage.setItem('openedDays', JSON.stringify(openedDays));
+                cardElement.classList.add('opened');
+                updateProgress();
+            }
+        }
+
+        closeModal.addEventListener('click', () => modal.classList.add('hidden'));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.add('hidden');
+        });
+
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            snow.textContent = ['❄', '❅', '❤️', '✨'][Math.floor(Math.random() * 4)];
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            snow.style.fontSize = (Math.random() * 12 + 12) + 'px';
+            document.getElementById('snow-container').appendChild(snow);
+
+            setTimeout(() => snow.remove(), 11000);
+        }
+
+        setInterval(createSnowflake, 450);
+        setInterval(renderCalendar, 15000);
+        renderCalendar();
+    </script>
+</body>
+</html>
