@@ -493,7 +493,6 @@
             line-height: 1.35;
         }
 
-        /* Mini ventana de ingreso de deseo */
         .wish-input-box {
             margin-top: 15px;
             background: var(--blanco);
@@ -558,7 +557,7 @@
         }
 
         /* =========================================
-           ESTILOS PIXEL ART PARA EL ÁRBOL Y NUDOS (DÍA 13)
+           ESTILOS ÁRBOL, NUDOS (DÍA 13) Y ESFERAS (DÍA 14)
            ========================================= */
         .tree-wrapper {
             margin-top: 18px;
@@ -579,9 +578,18 @@
             align-items: center;
         }
 
+        .tree-canvas-box {
+            position: relative;
+            width: 190px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .pixel-tree-svg {
-            width: 165px;
-            height: 190px;
+            width: 190px;
+            height: 220px;
             image-rendering: pixelated;
         }
 
@@ -592,6 +600,61 @@
         @keyframes lightBlink {
             0% { opacity: 0.65; }
             100% { opacity: 1; }
+        }
+
+        /* Adornos colgados encima del árbol en Día 14 */
+        .tree-ornament-pin {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2.5px solid #ffd166;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+            overflow: hidden;
+            cursor: pointer;
+            animation: popIn 0.35s ease;
+            transition: transform 0.2s;
+            background: var(--rojo-principal);
+        }
+
+        .tree-ornament-pin:hover {
+            transform: scale(1.22);
+            z-index: 10;
+        }
+
+        .tree-ornament-pin img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            margin: 0 !important;
+            border: none !important;
+            border-radius: 50% !important;
+        }
+
+        .tree-star-pin {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 3px solid #ffb703;
+            box-shadow: 0 0 16px #ffd166, 0 0 28px #ffb703;
+            overflow: hidden;
+            cursor: pointer;
+            animation: popIn 0.45s ease;
+            background: #ffd166;
+            z-index: 12;
+        }
+
+        .tree-star-pin img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            margin: 0 !important;
+            border: none !important;
+            border-radius: 50% !important;
         }
 
         .knots-wire {
@@ -662,6 +725,94 @@
             line-height: 1.45;
             box-shadow: 0 2px 6px rgba(0,0,0,0.05);
             animation: popIn 0.25s ease;
+        }
+
+        /* Botones de esferas y tarjeta Polaroid (Día 14) */
+        .ornaments-buttons-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .ornament-action-btn {
+            background: var(--blanco);
+            border: 2.5px solid var(--rojo-principal);
+            color: var(--rojo-principal);
+            padding: 8px 10px;
+            border-radius: 18px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 3px 8px rgba(214, 40, 40, 0.12);
+        }
+
+        .ornament-action-btn:hover {
+            transform: translateY(-2px);
+            background: var(--rojo-suave);
+        }
+
+        .ornament-action-btn.hung {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+        }
+
+        .star-action-btn {
+            background: linear-gradient(135deg, #ffb703, #fb8500);
+            border: 2.5px solid #fff3b0;
+            color: var(--blanco);
+            padding: 10px 18px;
+            border-radius: 22px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            margin-top: 6px;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(255, 183, 3, 0.45);
+            animation: popIn 0.35s ease;
+        }
+
+        .star-action-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .polaroid-card {
+            background: var(--blanco);
+            border: 3px solid var(--rojo-principal);
+            border-radius: 18px;
+            padding: 12px 12px 16px;
+            margin-top: 14px;
+            box-shadow: 0 10px 22px rgba(214, 40, 40, 0.18);
+            animation: popIn 0.3s ease;
+        }
+
+        .polaroid-card.star-special {
+            border-color: #ffb703;
+            background: linear-gradient(180deg, #fffdf5 0%, #fff6d6 100%);
+            box-shadow: 0 10px 26px rgba(255, 183, 3, 0.35);
+        }
+
+        .polaroid-card img {
+            width: 100%;
+            max-height: 290px;
+            object-fit: cover;
+            border-radius: 12px !important;
+            margin-top: 0 !important;
+            border: 2px solid var(--rojo-suave) !important;
+        }
+
+        .polaroid-card.star-special img {
+            border-color: #ffb703 !important;
+        }
+
+        .polaroid-caption {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            color: var(--texto);
+            line-height: 1.5;
         }
 
         footer {
@@ -786,11 +937,59 @@
         // MENSAJES DE LOS 4 NUDOS DEL DÍA 13
         // ========================================================
         const MENSAJES_NUDOS = [
-            "<b>Nudo 1 (La distancia):</b> Primer nudo suelto, ni los kilometros ni las fronteras pueden enredar lo que sentimos el uno por el otro",
-            "<b>Nudo 2 (El amor):</b> Segundo nudo fuera, Me encanta cada detalle de ti, tu acento, tu forma de ser y todas las maneras bonitas como muestra de cariño que me das",
-            "<b>Nudo 3 (Mi corazon):</b> Tercer nudo listo, Aqui en mi corazon siempre tendras un lugar esperandote con los brazos abiertos para enseñarte mi mundo y recordarte nuestro amor en el futuro",
-            "<b>Nudo 4 (Nuestra Navidad y futuro):</b> Ultimo nudo desenredado, Ya tenemos las luces listas para encender nuestro arbolito en un futuro lo decoraremos juntos, con tu creatividad tan hermosa y con mi ayuda cada navidad sera un dia magico que lo viviremos siempre en nuestros corazones"
+            "<b>Nudo 1 (La distancia):</b> Primer nudo suelto ✨ Ni los kilómetros ni las fronteras pueden enredar lo que sentimos el uno por el otro.",
+            "<b>Nudo 2 (El amor):</b> Segundo nudo fuera ❤️ Me encanta cada detalle de ti, tu acento, tu forma de ser y todas las maneras bonitas de mostrarme tu cariño.",
+            "<b>Nudo 3 (Mi corazón):</b> Tercer nudo listo 💫 Aquí en mi corazón siempre tendrás un lugar esperándote con los brazos abiertos para enseñarte mi mundo y recordarte nuestro amor en el futuro.",
+            "<b>Nudo 4 (Nuestra Navidad y futuro):</b> ¡Último nudo desenredado! 🎄 Ya tenemos las luces listas para encender nuestro arbolito; en un futuro lo decoraremos juntos, con tu creatividad tan hermosa y con mi ayuda cada Navidad será un día mágico que lo viviremos siempre en nuestros corazones."
         ];
+
+        // ========================================================
+        // DATOS DE LAS 4 ESFERAS + LA ESTRELLA (DÍA 14)
+        // ========================================================
+        const ADORNOS_ARBOL = [
+            {
+                id: 0,
+                nombre: "Esfera 1 🔴",
+                img: "foto1.jpeg",
+                top: "30%",
+                left: "37%",
+                titulo: "Esfera 1: El que te ama con locura",
+                texto: "Esta esferita lleva una foto mía pensando en ti, recordándote que sin importar la distancia siempre tienes mi corazón entero."
+            },
+            {
+                id: 1,
+                nombre: "Esfera 2 🟡",
+                img: "foto2.jpeg",
+                top: "45%",
+                left: "54%",
+                titulo: "Esfera 2: La niña más hermosa del mundo",
+                texto: "Mi parte favorita de cada día es ver tu carita y tu sonrisa tan linda. Eres lo más bonito que me ha pasado."
+            },
+            {
+                id: 2,
+                nombre: "Esfera 3 🔵",
+                img: "foto3.jpeg",
+                top: "56%",
+                left: "26%",
+                titulo: "Esfera 3: Nosotros dos juntos ❤️",
+                texto: "Abrazarte así es mi lugar seguro en el mundo. Cada momento contigo vale oro y cuento los días para volver a tenerte así de cerquita."
+            },
+            {
+                id: 3,
+                nombre: "Esfera 4 🎀",
+                img: "foto4.jpeg",
+                top: "68%",
+                left: "56%",
+                titulo: "Esfera 4: Nuestra princesa Aitana 👶💕",
+                texto: "La princesita que tanto soñamos tener algún día. Cada que veo esta foto me lleno de ilusión por todo lo hermoso que nos espera."
+            }
+        ];
+
+        const ESTRELLA_AITANA = {
+            img: "aitana.jpeg",
+            titulo: "⭐ La Estrella de Nuestro Árbol: Nuestra Familia Juntos ⭐",
+            texto: "En la punta más alta de nuestro arbolito va nuestro mayor sueño hecho realidad: nosotros dos abrazando a nuestra pequeña Aitana. Todo lo que construimos hoy es para llegar a este momento tan mágico ❤️👨‍👩‍👧"
+        };
 
         const diasDiciembre = [
             { dia: 1, sticker: "💌", titulo: "Día 1: Empieza la magia", mensaje: "¡Feliz inicio de diciembre, mi amor! Hice este calendario para que cada día a las 9:11 AM sientas que estoy cerquita de ti a pesar de los kilómetros. ❤️" },
@@ -814,11 +1013,17 @@
             { 
                 dia: 13, 
                 sticker: "🎄", 
-                titulo: "Día 13: Nuestro Arbolito", 
+                titulo: "Día 13: Nuestro Arbolito (Paso 1)", 
                 mensaje: "Vamos a armar nuestro árbol de Navidad juntos poco a poco. Hoy toca <b>desenredar las luces</b>: toca los 4 nudos para soltarlos y encenderlo ✨",
                 esDiaArbol: true
             },
-            { dia: 14, sticker: "🧣", titulo: "Día 14: Cuídate mucho", mensaje: "Abrígate bien y cuídate mucho hoy, quiero que estés sana y radiante siempre." },
+            { 
+                dia: 14, 
+                sticker: "🌟", 
+                titulo: "Día 14: Decorando Nuestro Árbol (Paso 2)", 
+                mensaje: "Ya tenemos las luces encendidas ✨ Ahora toca colgar <b>nuestras 4 esferitas especiales</b> en las ramas y poner la <b>Estrella de nuestra familia</b> en la punta ❤️",
+                esDiaEsferas: true
+            },
             { dia: 15, sticker: "❤️", titulo: "Día 15: Mitad de mes", mensaje: "Llegamos a la mitad de diciembre y cada día estoy más enamorado de ti." },
             { dia: 16, sticker: "🎅", titulo: "Día 16: Mi carta a Santa", mensaje: "Este año no necesito pedirle nada a Santa Claus porque mi mejor regalo ya eres tú." },
             { dia: 17, sticker: "📖", titulo: "Día 17: Nuestro recuerdo", mensaje: "Hoy estuve pensando en la última vez que estuvimos juntos. Qué felicidad tan grande." },
@@ -848,6 +1053,10 @@
         let openedDays = JSON.parse(localStorage.getItem('openedDays')) || [];
         let herWishes = JSON.parse(localStorage.getItem('herVelitasWishes')) || ["", "", ""];
         let untiedKnots = JSON.parse(localStorage.getItem('untiedKnots')) || [false, false, false, false];
+        let hungOrnaments = JSON.parse(localStorage.getItem('hungOrnaments')) || [false, false, false, false];
+        if (hungOrnaments.length < 4) hungOrnaments = [false, false, false, false];
+        let starPlaced = JSON.parse(localStorage.getItem('starPlaced')) || false;
+        let selectedOrnamentsView = null;
         let activeCandleIndex = null;
         let isPlaying = false;
         bgMusic.volume = 0.5;
@@ -1061,22 +1270,19 @@
         };
 
         // ========================================================
-        // DÍA 13: ÁRBOL EN PIXEL ART (ALTA RESOLUCIÓN 48x56) Y NUDOS
+        // ÁRBOL EN PIXEL ART (48x56) COMPARTIDO POR DÍA 13 Y DÍA 14
         // ========================================================
         function createPixelTreeSVG(isLit) {
             const lightsSVG = isLit ? `
                 <g class="tree-light-glow">
-                    <!-- Luz superior -->
                     <rect x="23" y="10" width="2" height="2" fill="#ffd166"/>
                     <rect x="22" y="10" width="4" height="2" fill="#ffd166" opacity="0.45"/>
 
-                    <!-- Fila 2 -->
                     <rect x="19" y="16" width="2" height="2" fill="#118ab2"/>
                     <rect x="18" y="16" width="4" height="2" fill="#38bdf8" opacity="0.4"/>
                     <rect x="26" y="17" width="2" height="2" fill="#ef476f"/>
                     <rect x="25" y="17" width="4" height="2" fill="#ff758f" opacity="0.4"/>
 
-                    <!-- Fila 3 -->
                     <rect x="16" y="23" width="2" height="2" fill="#ffd166"/>
                     <rect x="15" y="23" width="4" height="2" fill="#ffd166" opacity="0.4"/>
                     <rect x="23" y="24" width="2" height="2" fill="#ef476f"/>
@@ -1084,7 +1290,6 @@
                     <rect x="30" y="23" width="2" height="2" fill="#118ab2"/>
                     <rect x="29" y="23" width="4" height="2" fill="#38bdf8" opacity="0.4"/>
 
-                    <!-- Fila 4 -->
                     <rect x="13" y="30" width="2" height="2" fill="#ef476f"/>
                     <rect x="12" y="30" width="4" height="2" fill="#ff758f" opacity="0.4"/>
                     <rect x="20" y="31" width="2" height="2" fill="#ffd166"/>
@@ -1094,7 +1299,6 @@
                     <rect x="34" y="30" width="2" height="2" fill="#ffd166"/>
                     <rect x="33" y="30" width="4" height="2" fill="#ffd166" opacity="0.4"/>
 
-                    <!-- Fila 5 inferior -->
                     <rect x="10" y="37" width="2" height="2" fill="#118ab2"/>
                     <rect x="9" y="37" width="4" height="2" fill="#38bdf8" opacity="0.4"/>
                     <rect x="17" y="38" width="2" height="2" fill="#ef476f"/>
@@ -1128,47 +1332,39 @@
 
             return `
                 <svg class="pixel-tree-svg" viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Punta del árbol -->
                     <rect x="23" y="4" width="2" height="2" fill="#38b000"/>
                     <rect x="22" y="6" width="4" height="2" fill="#38b000"/>
                     <rect x="21" y="8" width="6" height="2" fill="#2b9348"/>
                     <rect x="20" y="10" width="8" height="2" fill="#2b9348"/>
                     <rect x="19" y="12" width="10" height="2" fill="#1b6b3a"/>
 
-                    <!-- Segundo nivel de ramas -->
                     <rect x="20" y="14" width="8" height="2" fill="#38b000"/>
                     <rect x="18" y="16" width="12" height="2" fill="#2b9348"/>
                     <rect x="16" y="18" width="16" height="2" fill="#2b9348"/>
                     <rect x="15" y="20" width="18" height="2" fill="#1b6b3a"/>
 
-                    <!-- Tercer nivel de ramas -->
                     <rect x="17" y="22" width="14" height="2" fill="#38b000"/>
                     <rect x="15" y="24" width="18" height="2" fill="#2b9348"/>
                     <rect x="13" y="26" width="22" height="2" fill="#2b9348"/>
                     <rect x="11" y="28" width="26" height="2" fill="#1b6b3a"/>
 
-                    <!-- Cuarto nivel de ramas -->
                     <rect x="14" y="30" width="20" height="2" fill="#38b000"/>
                     <rect x="12" y="32" width="24" height="2" fill="#2b9348"/>
                     <rect x="10" y="34" width="28" height="2" fill="#2b9348"/>
                     <rect x="8" y="36" width="32" height="2" fill="#1b6b3a"/>
 
-                    <!-- Base frondosa -->
                     <rect x="10" y="38" width="28" height="2" fill="#2b9348"/>
                     <rect x="7" y="40" width="34" height="2" fill="#1b6b3a"/>
                     <rect x="9" y="42" width="30" height="1" fill="#134e2a"/>
 
-                    <!-- Sombras internas para dar volumen -->
                     <rect x="25" y="8" width="2" height="4" fill="#1b6b3a"/>
                     <rect x="27" y="16" width="3" height="4" fill="#1b6b3a"/>
                     <rect x="30" y="24" width="4" height="4" fill="#1b6b3a"/>
                     <rect x="33" y="32" width="5" height="4" fill="#1b6b3a"/>
 
-                    <!-- Tronco con textura -->
                     <rect x="21" y="43" width="6" height="4" fill="#7f5539"/>
                     <rect x="25" y="43" width="2" height="4" fill="#582f0e"/>
 
-                    <!-- Maceta navideña detallada -->
                     <rect x="16" y="47" width="16" height="2" fill="#ffd166"/>
                     <rect x="17" y="49" width="14" height="4" fill="#d62828"/>
                     <rect x="28" y="49" width="3" height="4" fill="#9b111e"/>
@@ -1220,6 +1416,112 @@
                 const dia13 = diasDiciembre.find(d => d.dia === 13);
                 renderArbolUI(dia13.mensaje);
             }
+        };
+
+        // ========================================================
+        // DÍA 14: COLGAR LAS 4 ESFERAS CON FOTOS + ESTRELLA AITANA
+        // ========================================================
+        function renderEsferasUI(baseMessage) {
+            const allOrnamentsHung = hungOrnaments.every(Boolean);
+
+            const pinsOnTree = ADORNOS_ARBOL.map((orn, idx) => {
+                if (!hungOrnaments[idx]) return '';
+                return `
+                    <div class="tree-ornament-pin" style="top:${orn.top}; left:${orn.left};" onclick="viewOrnament(${idx})" title="Ver ${orn.nombre}">
+                        <img src="${orn.img}" alt="${orn.nombre}">
+                    </div>
+                `;
+            }).join('');
+
+            const starPinOnTree = starPlaced ? `
+                <div class="tree-star-pin" onclick="viewStar()" title="Nuestra Estrella ⭐">
+                    <img src="${ESTRELLA_AITANA.img}" alt="Nuestra Familia">
+                </div>
+            ` : '';
+
+            const buttonsHTML = ADORNOS_ARBOL.map((orn, idx) => `
+                <button class="ornament-action-btn ${hungOrnaments[idx] ? 'hung' : ''}" onclick="hangOrViewOrnament(${idx})">
+                    ${hungOrnaments[idx] ? `✓ ${orn.nombre}` : `Colgar ${orn.nombre}`}
+                </button>
+            `).join('');
+
+            const starButtonHTML = allOrnamentsHung ? `
+                <div>
+                    <button class="star-action-btn" onclick="hangOrViewStar()">
+                        ${starPlaced ? '⭐ Ver Nuestra Estrella Familiar ⭐' : '⭐ Colocar la Estrella Especial en la punta ⭐'}
+                    </button>
+                </div>
+            ` : '';
+
+            let polaroidHTML = '';
+            if (selectedOrnamentsView === 'star') {
+                polaroidHTML = `
+                    <div class="polaroid-card star-special">
+                        <img src="${ESTRELLA_AITANA.img}" alt="Aitana y nosotros">
+                        <h4 style="color:#d97706; margin-top:10px; font-size:1rem;">${ESTRELLA_AITANA.titulo}</h4>
+                        <p class="polaroid-caption">${ESTRELLA_AITANA.texto}</p>
+                    </div>
+                `;
+            } else if (typeof selectedOrnamentsView === 'number') {
+                const item = ADORNOS_ARBOL[selectedOrnamentsView];
+                polaroidHTML = `
+                    <div class="polaroid-card">
+                        <img src="${item.img}" alt="${item.nombre}">
+                        <h4 style="color:var(--rojo-principal); margin-top:10px; font-size:1rem;">${item.titulo}</h4>
+                        <p class="polaroid-caption">${item.texto}</p>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="tree-wrapper">
+                    <div class="pixel-tree-stage">
+                        <div class="tree-canvas-box">
+                            ${createPixelTreeSVG(true)}
+                            ${pinsOnTree}
+                            ${starPinOnTree}
+                        </div>
+                        <span style="font-size:0.8rem; font-weight:600; color: var(--rojo-oscuro); margin-top:6px;">
+                            ${starPlaced ? '🌟 ¡Nuestro arbolito ya tiene sus 4 esferas y su estrella! ❤️' : (allOrnamentsHung ? '✨ ¡Ya colgaste las 4 esferas! Ahora pon la Estrella en la punta ⭐' : '🎄 Toca cada esfera para colgarla en el árbol y ver su foto')}
+                        </span>
+                    </div>
+
+                    <div class="ornaments-buttons-row">
+                        ${buttonsHTML}
+                    </div>
+                    ${starButtonHTML}
+                    ${polaroidHTML}
+                </div>
+            `;
+        }
+
+        window.hangOrViewOrnament = function(index) {
+            hungOrnaments[index] = true;
+            localStorage.setItem('hungOrnaments', JSON.stringify(hungOrnaments));
+            selectedOrnamentsView = index;
+            const dia14 = diasDiciembre.find(d => d.dia === 14);
+            renderEsferasUI(dia14.mensaje);
+        };
+
+        window.viewOrnament = function(index) {
+            selectedOrnamentsView = index;
+            const dia14 = diasDiciembre.find(d => d.dia === 14);
+            renderEsferasUI(dia14.mensaje);
+        };
+
+        window.hangOrViewStar = function() {
+            starPlaced = true;
+            localStorage.setItem('starPlaced', JSON.stringify(true));
+            selectedOrnamentsView = 'star';
+            const dia14 = diasDiciembre.find(d => d.dia === 14);
+            renderEsferasUI(dia14.mensaje);
+        };
+
+        window.viewStar = function() {
+            selectedOrnamentsView = 'star';
+            const dia14 = diasDiciembre.find(d => d.dia === 14);
+            renderEsferasUI(dia14.mensaje);
         };
 
         function renderCalendar() {
@@ -1282,6 +1584,8 @@
                 renderVelitasUI(item.mensaje);
             } else if (item.esDiaArbol) {
                 renderArbolUI(item.mensaje);
+            } else if (item.esDiaEsferas) {
+                renderEsferasUI(item.mensaje);
             } else {
                 document.getElementById('modal-body').innerHTML = item.mensaje;
             }
