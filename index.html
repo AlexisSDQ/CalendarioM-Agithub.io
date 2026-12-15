@@ -557,7 +557,7 @@
         }
 
         /* =========================================
-           ESTILOS ÁRBOL, NUDOS (DÍA 13) Y ESFERAS (DÍA 14)
+           ESTILOS ÁRBOL, NUDOS (DÍA 13) Y ESFERAS (DÍA 14 / 25)
            ========================================= */
         .tree-wrapper {
             margin-top: 18px;
@@ -826,7 +826,7 @@
         }
 
         /* =========================================
-           ESTILOS CHIMENEA, MEDIAS Y ROSAS (DÍA 15)
+           ESTILOS CHIMENEA, MEDIAS (DÍA 15) Y REGALOS (DÍA 25)
            ========================================= */
         .fireplace-svg {
             width: 240px;
@@ -905,6 +905,46 @@
             border-top: 2px dashed var(--rojo-principal);
         }
 
+        .peek-buttons-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .peek-btn {
+            background: var(--blanco);
+            border: 2.5px solid var(--rojo-principal);
+            color: var(--rojo-principal);
+            padding: 8px 24px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 3px 8px rgba(214, 40, 40, 0.12);
+        }
+
+        .peek-btn:hover, .peek-btn.active {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            transform: translateY(-2px);
+        }
+
+        .gift-locked-notice {
+            background: var(--blanco);
+            border: 2.5px dashed var(--rojo-principal);
+            border-radius: 16px;
+            padding: 13px;
+            margin-top: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--rojo-oscuro);
+            box-shadow: 0 4px 12px rgba(214, 40, 40, 0.12);
+            animation: popIn 0.25s ease;
+        }
+
         .gifts-row {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -942,24 +982,6 @@
 
         .gift-box-btn.purple-btn:hover {
             background: #f3e8ff;
-        }
-
-        .gift-box-btn.locked-gift {
-            opacity: 0.82;
-            border-style: dashed;
-        }
-
-        .gift-locked-notice {
-            background: var(--blanco);
-            border: 2.5px dashed var(--rojo-principal);
-            border-radius: 16px;
-            padding: 14px;
-            margin-top: 12px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--rojo-oscuro);
-            box-shadow: 0 4px 12px rgba(214, 40, 40, 0.12);
-            animation: popIn 0.25s ease;
         }
 
         .purple-roses-svg {
@@ -1118,7 +1140,7 @@
         ];
 
         // ========================================================
-        // DATOS DE LAS 4 ESFERAS + LA ESTRELLA (DÍA 14)
+        // DATOS DE LAS 4 ESFERAS + LA ESTRELLA (DÍA 14 Y DÍA 25)
         // ========================================================
         const ADORNOS_ARBOL = [
             {
@@ -1208,7 +1230,7 @@
                 dia: 15, 
                 sticker: "🧦", 
                 titulo: "Día 15: Un día en el futuro 🏠🎄", 
-                mensaje: "Imaginemos nuestra Navidad en nuestra propia casita frente a la chimenea Mi amor escribe una cartita en la media de <b>Alexis</b> y otra en la de <b>Aitana</b>, y luego abre la media de <b>María</b> y los regalitos de abajo ❤️",
+                mensaje: "Imaginemos nuestra Navidad en nuestra propia casita frente a la chimenea Mi amor escribe una cartita en la media de <b>Alexis</b> y otra en la de <b>Aitana</b>, y luego abre la media de <b>María</b> ❤️",
                 esDiaChimenea: true
             },
             { dia: 16, sticker: "🎅", titulo: "Día 16: Mi carta a Santa", mensaje: "Este año no necesito pedirle nada a Santa Claus porque mi mejor regalo ya eres tú." },
@@ -1220,7 +1242,13 @@
             { dia: 22, sticker: "🔔", titulo: "Día 22: Espíritu navideño", mensaje: "Te amo hoy, mañana y todas las Navidades que nos quedan por construir juntos." },
             { dia: 23, sticker: "🥂", titulo: "Día 23: Víspera", mensaje: "Mañana ya es Nochebuena. Gracias por hacer este año tan inolvidable para mí." },
             { dia: 24, sticker: "🎄", titulo: "Día 24: ¡Nochebuena!", mensaje: "¡Feliz Nochebuena, mi vida! Brindo por ti, por nosotros y por el hermoso futuro que nos espera." },
-            { dia: 25, sticker: "🎅❤️", titulo: "Día 25: ¡Feliz Navidad!", mensaje: "¡FELIZ NAVIDAD AMOR! Eres mi mayor bendición hoy y siempre. Te amo con todo mi corazón." },
+            { 
+                dia: 25, 
+                sticker: "🎅❤️", 
+                titulo: "Día 25: ¡Feliz Navidad!", 
+                mensaje: "¡FELIZ NAVIDAD AMOR! Eres mi mayor bendición hoy y siempre. Mira nuestro arbolito decorado y abre tus regalitos de abajo ❤️",
+                esDiaNavidad: true
+            },
             { dia: 26, sticker: "🧸", titulo: "Día 26: Día de descanso", mensaje: "Espero que hayas disfrutado mucho ayer. Hoy toca descansar y dejarte consentir." },
             { dia: 27, sticker: "✈️", titulo: "Día 27: Nuestros viajes", mensaje: "Pronto tachemos un destino más de nuestra lista de lugares por conocer juntos." },
             { dia: 28, sticker: "😂", titulo: "Día 28: Día de los Inocentes", mensaje: "¡Inocente palomita! Hoy no hay broma, solo recordarte lo mucho que me encantas." },
@@ -1245,10 +1273,13 @@
         let selectedOrnamentsView = null;
         let activeCandleIndex = null;
 
-        // Estados del Día 15 (Chimenea, Medias y Rosas)
+        // Estados del Día 15 (Chimenea y Medias)
         let chimeneaCartas = JSON.parse(localStorage.getItem('chimeneaCartas')) || { alexis: "", aitana: "" };
         let activeStockingView = null;
-        let activeChimeneaGift = null;
+        let chimeneaPeekChoice = null; // 'si' | 'no' | null
+
+        // Estados del Día 25 (Arbolito decorado + Regalitos)
+        let activeNavidadGift = null;
         let purpleRosesCount = JSON.parse(localStorage.getItem('purpleRosesCount')) || 1;
 
         let isPlaying = false;
@@ -1463,7 +1494,7 @@
         };
 
         // ========================================================
-        // ÁRBOL EN PIXEL ART (48x56) COMPARTIDO POR DÍA 13 Y DÍA 14
+        // ÁRBOL EN PIXEL ART (48x56) COMPARTIDO POR DÍA 13, 14 Y 25
         // ========================================================
         function createPixelTreeSVG(isLit) {
             const lightsSVG = isLit ? `
@@ -1718,15 +1749,8 @@
         };
 
         // ========================================================
-        // DÍA 15: CHIMENEA FAMILIAR, 3 MEDIAS Y REGALITOS (25 DIC)
+        // DÍA 15: CHIMENEA FAMILIAR, 3 MEDIAS Y AVISO SI / NO
         // ========================================================
-        function areChimeneaGiftsUnlocked() {
-            if (MODO_PRUEBA) return true;
-            const now = new Date();
-            const christmasUnlock = new Date(ANIO_CALENDARIO, 11, 25, HORA_APERTURA, MINUTO_APERTURA, 0);
-            return now >= christmasUnlock;
-        }
-
         function createFireplaceSVG() {
             return `
                 <svg class="fireplace-svg" viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg">
@@ -1790,6 +1814,134 @@
             `;
         }
 
+        function renderChimeneaUI(baseMessage) {
+            const alexisDone = chimeneaCartas.alexis.trim().length > 0;
+            const aitanaDone = chimeneaCartas.aitana.trim().length > 0;
+
+            let stockingContentHTML = '';
+            if (activeStockingView === 'alexis') {
+                stockingContentHTML = `
+                    <div class="wish-input-box">
+                        <p>🧦 Cartita de María para Alexis:</p>
+                        <textarea id="chimenea-textarea" placeholder="Escribe aqui tu cartita navideña para tu esposito...">${chimeneaCartas.alexis}</textarea>
+                        <br>
+                        <button class="wish-btn" onclick="saveChimeneaCarta('alexis')">Guardar en la media de Alexis 💌</button>
+                    </div>
+                `;
+            } else if (activeStockingView === 'aitana') {
+                stockingContentHTML = `
+                    <div class="wish-input-box">
+                        <p>🧦 Cartita de María para nuestra pequeña Aitana:</p>
+                        <textarea id="chimenea-textarea" placeholder="Escribe aquí tu cartita navideña para nuestra princesita...">${chimeneaCartas.aitana}</textarea>
+                        <br>
+                        <button class="wish-btn" onclick="saveChimeneaCarta('aitana')">Guardar en la media de Aitana 👶💕</button>
+                    </div>
+                `;
+            } else if (activeStockingView === 'maria') {
+                stockingContentHTML = `
+                    <div class="letter-paper">
+                        <h4>💌 De Alexis para María:</h4>
+                        <p>${CARTA_ALEXIS_A_MARIA}</p>
+                    </div>
+                    <div class="letter-paper" style="border-color: #ff5c8a; margin-top: 10px;">
+                        <h4 style="color: #d62828;">👶💕 De Aitana para Mamá:</h4>
+                        <p>${CARTA_AITANA_A_MAMA}</p>
+                    </div>
+                `;
+            }
+
+            let peekResponseHTML = '';
+            if (chimeneaPeekChoice === 'si') {
+                peekResponseHTML = `
+                    <div class="gift-locked-notice">
+                        Son regalitos para ti, pero tendras que esperar hasta el 25 para descubirlos 🎄❤️
+                    </div>
+                `;
+            } else if (chimeneaPeekChoice === 'no') {
+                peekResponseHTML = `
+                    <div class="gift-locked-notice">
+                        Es mejor esperar pacientemente jejeje 🤫❤️
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="tree-wrapper">
+                    <div class="pixel-tree-stage">
+                        ${createFireplaceSVG()}
+                        <span style="font-size:0.78rem; font-weight:600; color: var(--rojo-oscuro); margin-top:4px;">
+                            🔥 Nuestra chimenea encendida en familia 🔥
+                        </span>
+                    </div>
+
+                    <div class="stockings-grid">
+                        <button class="stocking-btn ${alexisDone ? 'done' : ''}" onclick="openStocking('alexis')">
+                            <span style="font-size:1.5rem;">🧦</span>
+                            <strong style="font-size:0.82rem;">Alexis</strong>
+                            <small style="font-size:0.68rem;">${alexisDone ? '✓ Lista' : 'Escribir'}</small>
+                        </button>
+
+                        <button class="stocking-btn maria-special ${activeStockingView === 'maria' ? 'done' : ''}" onclick="openStocking('maria')">
+                            <span style="font-size:1.5rem;">🧦✨</span>
+                            <strong style="font-size:0.82rem;">María</strong>
+                            <small style="font-size:0.68rem;">Abrir 2 cartas</small>
+                        </button>
+
+                        <button class="stocking-btn ${aitanaDone ? 'done' : ''}" onclick="openStocking('aitana')">
+                            <span style="font-size:1.5rem;">🧦</span>
+                            <strong style="font-size:0.82rem;">Aitana</strong>
+                            <small style="font-size:0.68rem;">${aitanaDone ? '✓ Lista' : 'Escribir'}</small>
+                        </button>
+                    </div>
+
+                    ${stockingContentHTML}
+
+                    <div class="gifts-under-mantel">
+                        <p style="font-size:0.88rem; color: var(--texto); line-height:1.5;">
+                            🎁 Hay unos regalitos bajo el Arbol que dice: <b>Para mi Esposita</b>, <b>Para Mamá</b> ¿quieres hechar un vistazo?
+                        </p>
+                        <div class="peek-buttons-row">
+                            <button class="peek-btn ${chimeneaPeekChoice === 'si' ? 'active' : ''}" onclick="chooseChimeneaPeek('si')">SI</button>
+                            <button class="peek-btn ${chimeneaPeekChoice === 'no' ? 'active' : ''}" onclick="chooseChimeneaPeek('no')">NO</button>
+                        </div>
+                        ${peekResponseHTML}
+                    </div>
+                </div>
+            `;
+        }
+
+        window.openStocking = function(who) {
+            activeStockingView = who;
+            const dia15 = diasDiciembre.find(d => d.dia === 15);
+            renderChimeneaUI(dia15.mensaje);
+            if (who === 'alexis' || who === 'aitana') {
+                setTimeout(() => {
+                    const textarea = document.getElementById('chimenea-textarea');
+                    if (textarea) textarea.focus();
+                }, 50);
+            }
+        };
+
+        window.saveChimeneaCarta = function(who) {
+            const textarea = document.getElementById('chimenea-textarea');
+            if (!textarea) return;
+            chimeneaCartas[who] = textarea.value.trim();
+            localStorage.setItem('chimeneaCartas', JSON.stringify(chimeneaCartas));
+            activeStockingView = null;
+            const dia15 = diasDiciembre.find(d => d.dia === 15);
+            renderChimeneaUI(dia15.mensaje);
+        };
+
+        window.chooseChimeneaPeek = function(choice) {
+            chimeneaPeekChoice = choice;
+            const dia15 = diasDiciembre.find(d => d.dia === 15);
+            renderChimeneaUI(dia15.mensaje);
+        };
+
+        // ========================================================
+        // DÍA 25: EL ARBOLITO QUE DECORAMOS + REGALITOS DE ABAJO
+        // ========================================================
         function createPurpleRosesSVG(count) {
             const roses = [
                 { cx: 32, cy: 18 },
@@ -1832,68 +1984,38 @@
             `;
         }
 
-        function renderChimeneaUI(baseMessage) {
-            const alexisDone = chimeneaCartas.alexis.trim().length > 0;
-            const aitanaDone = chimeneaCartas.aitana.trim().length > 0;
-            const giftsUnlocked = areChimeneaGiftsUnlocked();
+        function renderNavidadUI(baseMessage) {
+            const allPinsOnTree = ADORNOS_ARBOL.map((orn) => `
+                <div class="tree-ornament-pin" style="top:${orn.top}; left:${orn.left}; cursor:default;" title="${orn.nombre}">
+                    <img src="${orn.img}" alt="${orn.nombre}">
+                </div>
+            `).join('');
 
-            let stockingContentHTML = '';
-            if (activeStockingView === 'alexis') {
-                stockingContentHTML = `
-                    <div class="wish-input-box">
-                        <p>🧦 Cartita de María para Alexis:</p>
-                        <textarea id="chimenea-textarea" placeholder="Escribe aqui tu cartita navideña para tu esposito...">${chimeneaCartas.alexis}</textarea>
-                        <br>
-                        <button class="wish-btn" onclick="saveChimeneaCarta('alexis')">Guardar en la media de Alexis 💌</button>
-                    </div>
-                `;
-            } else if (activeStockingView === 'aitana') {
-                stockingContentHTML = `
-                    <div class="wish-input-box">
-                        <p>🧦 Cartita de María para nuestra pequeña Aitana:</p>
-                        <textarea id="chimenea-textarea" placeholder="Escribe aquí tu cartita navideña para nuestra princesita...">${chimeneaCartas.aitana}</textarea>
-                        <br>
-                        <button class="wish-btn" onclick="saveChimeneaCarta('aitana')">Guardar en la media de Aitana 👶💕</button>
-                    </div>
-                `;
-            } else if (activeStockingView === 'maria') {
-                stockingContentHTML = `
-                    <div class="letter-paper">
-                        <h4>💌 De Alexis para María:</h4>
-                        <p>${CARTA_ALEXIS_A_MARIA}</p>
-                    </div>
-                    <div class="letter-paper" style="border-color: #ff5c8a; margin-top: 10px;">
-                        <h4 style="color: #d62828;">👶💕 De Aitana para Mamá:</h4>
-                        <p>${CARTA_AITANA_A_MAMA}</p>
-                    </div>
-                `;
-            }
+            const starPin = `
+                <div class="tree-star-pin" style="cursor:default;" title="Nuestra Estrella ⭐">
+                    <img src="${ESTRELLA_AITANA.img}" alt="Nuestra Familia">
+                </div>
+            `;
 
             let giftContentHTML = '';
-            if (activeChimeneaGift === 'locked') {
-                giftContentHTML = `
-                    <div class="gift-locked-notice">
-                        🤫 Curiosita jejeje espera hasta el 25 y podras abrir los regalos 🎄❤️
-                    </div>
-                `;
-            } else if (activeChimeneaGift === 'aitana' && giftsUnlocked) {
+            if (activeNavidadGift === 'aitana') {
                 giftContentHTML = `
                     <div class="polaroid-card">
                         <img src="regalo_aitana.jpeg" alt="Feliz Navidad Mami">
-                        <h4 style="color:var(--rojo-principal); margin-top:10px; font-size:1rem;">🎁 Regalo de Aitana para Mamá ❤️</h4>
+                        <h4 style="color:var(--rojo-principal); margin-top:10px; font-size:1rem;">🎁 Para Mamá (De Aitana) ❤️</h4>
                         <p class="polaroid-caption">¡Feliz Navidad Mami! Este es mi primer regalito para ti, te amo muchísimo 👶🎄</p>
                     </div>
                 `;
-            } else if (activeChimeneaGift === 'alexis' && giftsUnlocked) {
+            } else if (activeNavidadGift === 'alexis') {
                 const isFullBouquet = purpleRosesCount >= 7;
                 giftContentHTML = `
                     <div class="polaroid-card purple-roses">
-                        <h4 style="color:#7b2cbf; font-size:1rem;">🪻 Ramo de Rosas Moradas Claras de Alexis 💜</h4>
+                        <h4 style="color:#7b2cbf; font-size:1rem;">🪻 Para mi Esposita (De Alexis) 💜</h4>
                         ${createPurpleRosesSVG(purpleRosesCount)}
                         <p style="font-size:0.8rem; font-weight:600; color:#7b2cbf;">
                             Rosas florecidas: ${purpleRosesCount} / 7
                         </p>
-                        ${!isFullBouquet ? `<button class="bloom-btn" onclick="bloomMoreRoses()">✨ Hacer florecer más rosas 💜</button>` : ''}
+                        ${!isFullBouquet ? `<button class="bloom-btn" onclick="bloomNavidadRoses()">✨ Hacer florecer más rosas 💜</button>` : ''}
                         <p class="polaroid-caption" style="margin-top:10px;">
                             Un ramo de rosas moradas claras que nunca se marchitan, tan únicas y hermosas como tú, mi amor. Gracias por ser la mujer de mi vida y la mamá de nuestra Aitana 💜
                         </p>
@@ -1905,46 +2027,28 @@
                 <p>${baseMessage}</p>
                 <div class="tree-wrapper">
                     <div class="pixel-tree-stage">
-                        ${createFireplaceSVG()}
-                        <span style="font-size:0.78rem; font-weight:600; color: var(--rojo-oscuro); margin-top:4px;">
-                            🔥 Nuestra chimenea encendida en familia 🔥
+                        <div class="tree-canvas-box">
+                            ${createPixelTreeSVG(true)}
+                            ${allPinsOnTree}
+                            ${starPin}
+                        </div>
+                        <span style="font-size:0.8rem; font-weight:600; color: var(--rojo-oscuro); margin-top:6px;">
+                            🎄 Nuestro arbolito navideño en familia 🌟
                         </span>
                     </div>
 
-                    <div class="stockings-grid">
-                        <button class="stocking-btn ${alexisDone ? 'done' : ''}" onclick="openStocking('alexis')">
-                            <span style="font-size:1.5rem;">🧦</span>
-                            <strong style="font-size:0.82rem;">Alexis</strong>
-                            <small style="font-size:0.68rem;">${alexisDone ? '✓ Lista' : 'Escribir'}</small>
-                        </button>
-
-                        <button class="stocking-btn maria-special ${activeStockingView === 'maria' ? 'done' : ''}" onclick="openStocking('maria')">
-                            <span style="font-size:1.5rem;">🧦✨</span>
-                            <strong style="font-size:0.82rem;">María</strong>
-                            <small style="font-size:0.68rem;">Abrir 2 cartas</small>
-                        </button>
-
-                        <button class="stocking-btn ${aitanaDone ? 'done' : ''}" onclick="openStocking('aitana')">
-                            <span style="font-size:1.5rem;">🧦</span>
-                            <strong style="font-size:0.82rem;">Aitana</strong>
-                            <small style="font-size:0.68rem;">${aitanaDone ? '✓ Lista' : 'Escribir'}</small>
-                        </button>
-                    </div>
-
-                    ${stockingContentHTML}
-
-                    <div class="gifts-under-mantel">
+                    <div class="gifts-under-mantel" style="margin-top:8px; padding-top:10px;">
                         <span style="font-weight:700; color:var(--rojo-principal); font-size:0.9rem;">
-                            🎁 Regalitos debajo de la chimenea:
+                            🎁 Regalitos debajo del árbol:
                         </span>
                         <div class="gifts-row">
-                            <button class="gift-box-btn ${!giftsUnlocked ? 'locked-gift' : ''}" onclick="openChimeneaGift('aitana')">
-                                <span style="font-size:1.8rem;">${giftsUnlocked ? '🎁' : '🔒🎁'}</span>
-                                <span>De Aitana para Mamá</span>
+                            <button class="gift-box-btn" onclick="openNavidadGift('aitana')">
+                                <span style="font-size:1.8rem;">🎁</span>
+                                <span>Para Mamá</span>
                             </button>
-                            <button class="gift-box-btn purple-btn ${!giftsUnlocked ? 'locked-gift' : ''}" onclick="openChimeneaGift('alexis')">
-                                <span style="font-size:1.8rem;">${giftsUnlocked ? '🪻' : '🔒🪻'}</span>
-                                <span>De Alexis para María</span>
+                            <button class="gift-box-btn purple-btn" onclick="openNavidadGift('alexis')">
+                                <span style="font-size:1.8rem;">🎁</span>
+                                <span>Para mi Esposita</span>
                             </button>
                         </div>
                         ${giftContentHTML}
@@ -1953,44 +2057,18 @@
             `;
         }
 
-        window.openStocking = function(who) {
-            activeStockingView = who;
-            const dia15 = diasDiciembre.find(d => d.dia === 15);
-            renderChimeneaUI(dia15.mensaje);
-            if (who === 'alexis' || who === 'aitana') {
-                setTimeout(() => {
-                    const textarea = document.getElementById('chimenea-textarea');
-                    if (textarea) textarea.focus();
-                }, 50);
-            }
+        window.openNavidadGift = function(giftType) {
+            activeNavidadGift = giftType;
+            const dia25 = diasDiciembre.find(d => d.dia === 25);
+            renderNavidadUI(dia25.mensaje);
         };
 
-        window.saveChimeneaCarta = function(who) {
-            const textarea = document.getElementById('chimenea-textarea');
-            if (!textarea) return;
-            chimeneaCartas[who] = textarea.value.trim();
-            localStorage.setItem('chimeneaCartas', JSON.stringify(chimeneaCartas));
-            activeStockingView = null;
-            const dia15 = diasDiciembre.find(d => d.dia === 15);
-            renderChimeneaUI(dia15.mensaje);
-        };
-
-        window.openChimeneaGift = function(giftType) {
-            if (!areChimeneaGiftsUnlocked()) {
-                activeChimeneaGift = 'locked';
-            } else {
-                activeChimeneaGift = giftType;
-            }
-            const dia15 = diasDiciembre.find(d => d.dia === 15);
-            renderChimeneaUI(dia15.mensaje);
-        };
-
-        window.bloomMoreRoses = function() {
+        window.bloomNavidadRoses = function() {
             if (purpleRosesCount < 7) {
                 purpleRosesCount++;
                 localStorage.setItem('purpleRosesCount', JSON.stringify(purpleRosesCount));
-                const dia15 = diasDiciembre.find(d => d.dia === 15);
-                renderChimeneaUI(dia15.mensaje);
+                const dia25 = diasDiciembre.find(d => d.dia === 25);
+                renderNavidadUI(dia25.mensaje);
             }
         };
 
@@ -2058,6 +2136,8 @@
                 renderEsferasUI(item.mensaje);
             } else if (item.esDiaChimenea) {
                 renderChimeneaUI(item.mensaje);
+            } else if (item.esDiaNavidad) {
+                renderNavidadUI(item.mensaje);
             } else {
                 document.getElementById('modal-body').innerHTML = item.mensaje;
             }
