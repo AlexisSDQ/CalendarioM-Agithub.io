@@ -944,6 +944,24 @@
             background: #f3e8ff;
         }
 
+        .gift-box-btn.locked-gift {
+            opacity: 0.82;
+            border-style: dashed;
+        }
+
+        .gift-locked-notice {
+            background: var(--blanco);
+            border: 2.5px dashed var(--rojo-principal);
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--rojo-oscuro);
+            box-shadow: 0 4px 12px rgba(214, 40, 40, 0.12);
+            animation: popIn 0.25s ease;
+        }
+
         .purple-roses-svg {
             width: 170px;
             height: 170px;
@@ -1700,17 +1718,22 @@
         };
 
         // ========================================================
-        // DÍA 15: CHIMENEA FAMILIAR, 3 MEDIAS Y REGALITOS
+        // DÍA 15: CHIMENEA FAMILIAR, 3 MEDIAS Y REGALITOS (25 DIC)
         // ========================================================
+        function areChimeneaGiftsUnlocked() {
+            if (MODO_PRUEBA) return true;
+            const now = new Date();
+            const christmasUnlock = new Date(ANIO_CALENDARIO, 11, 25, HORA_APERTURA, MINUTO_APERTURA, 0);
+            return now >= christmasUnlock;
+        }
+
         function createFireplaceSVG() {
             return `
                 <svg class="fireplace-svg" viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Repisa superior blanca/dorada -->
                     <rect x="4" y="6" width="56" height="3" fill="#fff8f0"/>
                     <rect x="4" y="9" width="56" height="2" fill="#e6ccb2"/>
                     <rect x="6" y="4" width="52" height="2" fill="#ffd166"/>
 
-                    <!-- Guirnalda verde sobre la repisa -->
                     <rect x="8" y="11" width="48" height="2" fill="#2b9348"/>
                     <rect x="12" y="13" width="6" height="2" fill="#38b000"/>
                     <rect x="26" y="13" width="12" height="2" fill="#38b000"/>
@@ -1719,9 +1742,7 @@
                     <rect x="31" y="12" width="2" height="2" fill="#ef476f"/>
                     <rect x="48" y="12" width="2" height="2" fill="#ffd166"/>
 
-                    <!-- Cuerpo de ladrillos rojos -->
                     <rect x="8" y="15" width="48" height="29" fill="#b5171e"/>
-                    <!-- Detalles de ladrillos -->
                     <rect x="10" y="18" width="6" height="3" fill="#d62828"/>
                     <rect x="10" y="24" width="6" height="3" fill="#9b111e"/>
                     <rect x="10" y="30" width="6" height="3" fill="#d62828"/>
@@ -1732,15 +1753,12 @@
                     <rect x="48" y="30" width="6" height="3" fill="#d62828"/>
                     <rect x="48" y="36" width="6" height="3" fill="#9b111e"/>
 
-                    <!-- Interior oscuro de la chimenea -->
                     <rect x="19" y="21" width="26" height="23" fill="#2b1d1d"/>
                     <rect x="21" y="23" width="22" height="21" fill="#1a1111"/>
 
-                    <!-- Leños -->
                     <rect x="24" y="39" width="16" height="3" fill="#7f5539"/>
                     <rect x="26" y="37" width="12" height="2" fill="#582f0e"/>
 
-                    <!-- Fuego pixelado animado -->
                     <g class="pixel-flame">
                         <rect x="29" y="26" width="6" height="2" fill="#ff9f1c"/>
                         <rect x="27" y="28" width="10" height="4" fill="#ff9f1c"/>
@@ -1749,10 +1767,8 @@
                         <rect x="30" y="32" width="4" height="4" fill="#ffffff"/>
                     </g>
 
-                    <!-- Base inferior -->
                     <rect x="4" y="44" width="56" height="3" fill="#e6ccb2"/>
 
-                    <!-- 3 Medias colgadas -->
                     <!-- Media 1: Alexis -->
                     <rect x="13" y="11" width="5" height="2" fill="#ffffff"/>
                     <rect x="13" y="13" width="5" height="6" fill="#d62828"/>
@@ -1775,15 +1791,14 @@
         }
 
         function createPurpleRosesSVG(count) {
-            // Cada nivel va agregando rosas moradas claras (lila) al ramo
             const roses = [
-                { cx: 32, cy: 18 }, // 1 (centro arriba)
-                { cx: 23, cy: 22 }, // 2 (izq arriba)
-                { cx: 41, cy: 22 }, // 3 (der arriba)
-                { cx: 27, cy: 29 }, // 4 (centro izq)
-                { cx: 37, cy: 29 }, // 5 (centro der)
-                { cx: 19, cy: 30 }, // 6 (borde izq)
-                { cx: 45, cy: 30 }  // 7 (borde der)
+                { cx: 32, cy: 18 },
+                { cx: 23, cy: 22 },
+                { cx: 41, cy: 22 },
+                { cx: 27, cy: 29 },
+                { cx: 37, cy: 29 },
+                { cx: 19, cy: 30 },
+                { cx: 45, cy: 30 }
             ];
 
             let rosesSVG = '';
@@ -1791,10 +1806,8 @@
                 const r = roses[i];
                 rosesSVG += `
                     <g>
-                        <!-- Hojitas verdes alrededor -->
                         <rect x="${r.cx - 5}" y="${r.cy - 2}" width="2" height="3" fill="#38b000"/>
                         <rect x="${r.cx + 3}" y="${r.cy - 2}" width="2" height="3" fill="#38b000"/>
-                        <!-- Pétalos morado claro / lila -->
                         <rect x="${r.cx - 3}" y="${r.cy - 4}" width="6" height="8" fill="#c77dff"/>
                         <rect x="${r.cx - 4}" y="${r.cy - 3}" width="8" height="6" fill="#c77dff"/>
                         <rect x="${r.cx - 2}" y="${r.cy - 3}" width="4" height="5" fill="#e0aaff"/>
@@ -1805,13 +1818,10 @@
 
             return `
                 <svg class="purple-roses-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Envoltorio / papel del ramo -->
                     <polygon points="16,28 48,28 36,56 28,56" fill="#f3e8ff" stroke="#c77dff" stroke-width="1"/>
-                    <!-- Tallos verdes -->
                     <rect x="31" y="26" width="2" height="28" fill="#2b9348"/>
                     <rect x="27" y="28" width="2" height="24" fill="#38b000"/>
                     <rect x="35" y="28" width="2" height="24" fill="#38b000"/>
-                    <!-- Moño dorado -->
                     <rect x="27" y="44" width="10" height="3" fill="#ffd166"/>
                     <rect x="25" y="43" width="3" height="5" fill="#ffb703"/>
                     <rect x="36" y="43" width="3" height="5" fill="#ffb703"/>
@@ -1825,6 +1835,7 @@
         function renderChimeneaUI(baseMessage) {
             const alexisDone = chimeneaCartas.alexis.trim().length > 0;
             const aitanaDone = chimeneaCartas.aitana.trim().length > 0;
+            const giftsUnlocked = areChimeneaGiftsUnlocked();
 
             let stockingContentHTML = '';
             if (activeStockingView === 'alexis') {
@@ -1859,7 +1870,13 @@
             }
 
             let giftContentHTML = '';
-            if (activeChimeneaGift === 'aitana') {
+            if (activeChimeneaGift === 'locked') {
+                giftContentHTML = `
+                    <div class="gift-locked-notice">
+                        🤫 Curiosita jejeje espera hasta el 25 y podras abrir los regalos 🎄❤️
+                    </div>
+                `;
+            } else if (activeChimeneaGift === 'aitana' && giftsUnlocked) {
                 giftContentHTML = `
                     <div class="polaroid-card">
                         <img src="regalo_aitana.jpeg" alt="Feliz Navidad Mami">
@@ -1867,7 +1884,7 @@
                         <p class="polaroid-caption">¡Feliz Navidad Mami! Este es mi primer regalito para ti, te amo muchísimo 👶🎄</p>
                     </div>
                 `;
-            } else if (activeChimeneaGift === 'alexis') {
+            } else if (activeChimeneaGift === 'alexis' && giftsUnlocked) {
                 const isFullBouquet = purpleRosesCount >= 7;
                 giftContentHTML = `
                     <div class="polaroid-card purple-roses">
@@ -1921,12 +1938,12 @@
                             🎁 Regalitos debajo de la chimenea:
                         </span>
                         <div class="gifts-row">
-                            <button class="gift-box-btn" onclick="openChimeneaGift('aitana')">
-                                <span style="font-size:1.8rem;">🎁</span>
+                            <button class="gift-box-btn ${!giftsUnlocked ? 'locked-gift' : ''}" onclick="openChimeneaGift('aitana')">
+                                <span style="font-size:1.8rem;">${giftsUnlocked ? '🎁' : '🔒🎁'}</span>
                                 <span>De Aitana para Mamá</span>
                             </button>
-                            <button class="gift-box-btn purple-btn" onclick="openChimeneaGift('alexis')">
-                                <span style="font-size:1.8rem;">🪻</span>
+                            <button class="gift-box-btn purple-btn ${!giftsUnlocked ? 'locked-gift' : ''}" onclick="openChimeneaGift('alexis')">
+                                <span style="font-size:1.8rem;">${giftsUnlocked ? '🪻' : '🔒🪻'}</span>
                                 <span>De Alexis para María</span>
                             </button>
                         </div>
@@ -1959,7 +1976,11 @@
         };
 
         window.openChimeneaGift = function(giftType) {
-            activeChimeneaGift = giftType;
+            if (!areChimeneaGiftsUnlocked()) {
+                activeChimeneaGift = 'locked';
+            } else {
+                activeChimeneaGift = giftType;
+            }
             const dia15 = diasDiciembre.find(d => d.dia === 15);
             renderChimeneaUI(dia15.mensaje);
         };
