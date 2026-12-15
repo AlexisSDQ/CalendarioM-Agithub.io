@@ -1010,6 +1010,249 @@
             transform: scale(1.04);
         }
 
+        /* =========================================
+           ESTILOS GALLETITAS DE JENGIBRE INTERACTIVAS (DÍA 16)
+           ========================================= */
+        .cookie-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .cookie-tab-btn {
+            background: var(--blanco);
+            border: 2.5px solid var(--rojo-principal);
+            color: var(--rojo-principal);
+            border-radius: 14px;
+            padding: 8px 4px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cookie-tab-btn.active {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            transform: translateY(-2px);
+        }
+
+        .cookie-tab-btn.completed {
+            border-color: #2b9348;
+            color: #2b9348;
+        }
+
+        .cookie-tab-btn.completed.active {
+            background: #2b9348;
+            color: var(--blanco);
+        }
+
+        .cookie-canvas-container {
+            background: #f8edeb;
+            border: 3px solid #d4a373;
+            border-radius: 18px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        #cookie-canvas {
+            background: #fff8f0;
+            border: 2px dashed #bc8050;
+            border-radius: 14px;
+            cursor: crosshair;
+            touch-action: none;
+            max-width: 100%;
+        }
+
+        .icing-palette {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0 6px;
+            flex-wrap: wrap;
+        }
+
+        .icing-swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 3px solid var(--blanco);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .icing-swatch.selected {
+            transform: scale(1.22);
+            outline: 2.5px solid var(--rojo-principal);
+        }
+
+        .cookie-controls-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .cookie-tool-btn {
+            background: var(--blanco);
+            border: 2px solid var(--rojo-principal);
+            color: var(--rojo-principal);
+            padding: 7px 14px;
+            border-radius: 18px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .cookie-tool-btn.primary {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+        }
+
+        .baking-tray {
+            background: #e9ecef;
+            border: 3px solid #adb5bd;
+            border-radius: 20px;
+            padding: 14px 10px;
+            margin-top: 10px;
+            box-shadow: inset 0 3px 8px rgba(0,0,0,0.08);
+            transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+        }
+
+        .baking-tray.baked {
+            background: linear-gradient(180deg, #fff3e0 0%, #ffe0b2 100%);
+            border-color: #f4a261;
+            box-shadow: 0 0 20px rgba(244, 162, 97, 0.45);
+        }
+
+        .cookies-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .cookie-card {
+            background: var(--blanco);
+            border: 2px solid var(--rojo-suave);
+            border-radius: 16px;
+            padding: 8px 4px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .cookie-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--rojo-principal);
+        }
+
+        .cookie-card img {
+            width: 74px;
+            height: 86px;
+            object-fit: contain;
+            margin: 0 !important;
+            border: none !important;
+            border-radius: 8px !important;
+        }
+
+        .bake-btn {
+            margin-top: 14px;
+            background: linear-gradient(135deg, #e76f51, #d62828);
+            color: var(--blanco);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 22px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(214, 40, 40, 0.3);
+            animation: popIn 0.3s ease;
+        }
+
+        .bake-btn:hover {
+            transform: scale(1.04);
+        }
+
+        /* =========================================
+           ESTILOS BOLA DE NIEVE MÁGICA (DÍA 17)
+           ========================================= */
+        .snowglobe-stage {
+            position: relative;
+            width: 210px;
+            height: 225px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .snowglobe-stage.shaking {
+            animation: globeShake 0.55s ease;
+        }
+
+        @keyframes globeShake {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(-10deg) translateY(-4px); }
+            40% { transform: rotate(10deg) translateY(-4px); }
+            60% { transform: rotate(-7deg); }
+            80% { transform: rotate(7deg); }
+        }
+
+        .pixel-snowglobe-svg {
+            width: 210px;
+            height: 225px;
+            image-rendering: pixelated;
+        }
+
+        .globe-snow-fall {
+            animation: internalSnow 1.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes internalSnow {
+            0% { transform: translateY(-2px); opacity: 0.7; }
+            100% { transform: translateY(3px); opacity: 1; }
+        }
+
+        .shake-globe-btn {
+            background: linear-gradient(135deg, #118ab2, #073b4c);
+            color: var(--blanco);
+            border: 2.5px solid #a8dadc;
+            padding: 10px 22px;
+            border-radius: 22px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(17, 138, 178, 0.35);
+            transition: transform 0.2s;
+        }
+
+        .shake-globe-btn:hover {
+            transform: scale(1.04);
+        }
+
+        .globe-reason-box {
+            background: var(--blanco);
+            border: 2.5px solid #118ab2;
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 14px;
+            box-shadow: 0 6px 16px rgba(17, 138, 178, 0.15);
+            animation: popIn 0.3s ease;
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -1193,6 +1436,18 @@
         const CARTA_ALEXIS_A_MARIA = "Feliz Navidad mi amor, gracias por ser la mejor mama para nuestra hija y cuidarnos a ambos tambien por hacer de esta Navidad la mas especial de nuestras vidas con tu amor y cariño para mi y para nuestra pequeña Aitana ❤️";
         const CARTA_AITANA_A_MAMA = "Mamá esta es mi primera Navidad y no podía pedir mejor regalo que tenerte a ti, le pedi ayuda a Papi para escribirte esta cartita gracias por cuidarme y amarme tanto estoy muy agradecida de los cuidados que me das y prometo en el futuro hacerte sentir orgullosa, eres la mejor Mamá del mundo te amamos mucho 👶💕";
 
+        // ========================================================
+        // RAZONES DE LA BOLA DE NIEVE MÁGICA (DÍA 17)
+        // ========================================================
+        const RAZONES_BOLA_NIEVE = [
+            "1️⃣ Por tu sonrisa y tus ojitos que me alegran hasta el día más pesado desde la primera videollamada ✨",
+            "2️⃣ Por tu acento colombiano tan hermoso que me tiene completamente enamorado cada vez que me hablas 😍",
+            "3️⃣ Por tu corazón tan noble, tierno y leal, y por elegirme todos los días a pesar de la distancia ❤️",
+            "4️⃣ Por cómo me haces sentir en casa sin importar cuántos kilómetros nos separen ahora mismo 🏠💕",
+            "5️⃣ Por todos nuestros planes juntos, nuestra futura casita y nuestra princesa Aitana que nos espera 👶🎀",
+            "6️⃣ Porque eres mi mejor amiga, mi novia hermosa y la futura esposa con la que quiero pasar toda mi vida 💍❤️"
+        ];
+
         const diasDiciembre = [
             { dia: 1, sticker: "💌", titulo: "Día 1: Empieza la magia", mensaje: "¡Feliz inicio de diciembre, mi amor! Hice este calendario para que cada día a las 9:11 AM sientas que estoy cerquita de ti a pesar de los kilómetros. ❤️" },
             { dia: 2, sticker: "☕", titulo: "Día 2: Cafecito virtual", mensaje: "Hoy te debo un café o chocolate caliente por videollamada. Dime a qué hora te conectas y charlamos un rato." },
@@ -1233,8 +1488,20 @@
                 mensaje: "Imaginemos nuestra Navidad en nuestra propia casita frente a la chimenea Mi amor escribe una cartita en la media de <b>Alexis</b> y otra en la de <b>Aitana</b>, y luego abre la media de <b>María</b> ❤️",
                 esDiaChimenea: true
             },
-            { dia: 16, sticker: "🎅", titulo: "Día 16: Mi carta a Santa", mensaje: "Este año no necesito pedirle nada a Santa Claus porque mi mejor regalo ya eres tú." },
-            { dia: 17, sticker: "📖", titulo: "Día 17: Nuestro recuerdo", mensaje: "Hoy estuve pensando en la última vez que estuvimos juntos. Qué felicidad tan grande." },
+            { 
+                dia: 16, 
+                sticker: "🍪", 
+                titulo: "Día 16: Galletitas de Nosotros 👨‍👩‍👧", 
+                mensaje: "Hoy hacemos galletitas de jengibre de <b>Alexis</b>, <b>María</b> y <b>Aitana</b> ❤️ Desliza tu dedito para moldear la forma de cada una y luego decóralas a tu gusto con los 6 colores 🎄",
+                esDiaGalletas: true
+            },
+            { 
+                dia: 17, 
+                sticker: "🔮", 
+                titulo: "Día 17: Bola de Nieve Mágica ❄️", 
+                mensaje: "Agita nuestra bola de nieve navideña y descubre cada razón por la que cada día me enamoro más de ti ❤️",
+                esDiaBolaNieve: true
+            },
             { dia: 18, sticker: "🍕", titulo: "Día 18: Cena romántica", mensaje: "Pidamos lo mismo de cenar hoy y comamos juntos frente a la cámara como si estuviéramos en el mismo restaurante." },
             { dia: 19, sticker: "🦌", titulo: "Día 19: Ya casi es Navidad", mensaje: "Faltan muy pocos días para Navidad y mi corazón entero está contigo." },
             { dia: 20, sticker: "🎁", titulo: "Día 20: Vale VIP", mensaje: "🎟️ <b>CUPÓN VÁLIDO POR:</b> Un masaje relajante de 30 minutos sin quejas cuando nos veamos." },
@@ -1276,7 +1543,21 @@
         // Estados del Día 15 (Chimenea y Medias)
         let chimeneaCartas = JSON.parse(localStorage.getItem('chimeneaCartas')) || { alexis: "", aitana: "" };
         let activeStockingView = null;
-        let chimeneaPeekChoice = null; // 'si' | 'no' | null
+        let chimeneaPeekChoice = null;
+
+        // Estados del Día 16 (Galletitas de Jengibre moldeables y decorables)
+        let customCookies = JSON.parse(localStorage.getItem('customCookiesData')) || [
+            { shapePoints: [], strokes: [], step: 'shape', imageData: null },
+            { shapePoints: [], strokes: [], step: 'shape', imageData: null },
+            { shapePoints: [], strokes: [], step: 'shape', imageData: null }
+        ];
+        let activeCookieIdx = 0;
+        let selectedIcingColor = '#ffffff';
+        let cookiesBaked = JSON.parse(localStorage.getItem('cookiesBakedCustom')) || false;
+
+        // Estados del Día 17 (Bola de Nieve)
+        let snowGlobeShakes = JSON.parse(localStorage.getItem('snowGlobeShakes')) || 0;
+        let isGlobeShaking = false;
 
         // Estados del Día 25 (Arbolito decorado + Regalitos)
         let activeNavidadGift = null;
@@ -1940,6 +2221,431 @@
         };
 
         // ========================================================
+        // DÍA 16: GALLETITAS MOLDEABLES Y DECORABLES CON EL DEDO
+        // ========================================================
+        const ICING_COLORS = [
+            { hex: '#ffffff', name: 'Blanco Glaseado' },
+            { hex: '#d62828', name: 'Rojo Navidad' },
+            { hex: '#2b9348', name: 'Verde Pino' },
+            { hex: '#ff5c8a', name: 'Rosa Dulce' },
+            { hex: '#ffb703', name: 'Amarillo Dorado' },
+            { hex: '#4a2c2a', name: 'Chocolate' }
+        ];
+
+        function drawGingerbreadGuide(ctx, isSmall) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(181, 101, 29, 0.38)';
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([6, 5]);
+            const s = isSmall ? 0.72 : 0.92;
+            ctx.translate(120, 125);
+            ctx.scale(s, s);
+            ctx.beginPath();
+            // Cabeza
+            ctx.arc(0, -68, 26, Math.PI * 0.78, Math.PI * 0.22, false);
+            // Brazo derecho
+            ctx.lineTo(58, -32);
+            ctx.arc(58, -20, 12, -Math.PI / 2, Math.PI / 2, false);
+            ctx.lineTo(24, -8);
+            // Pierna derecha
+            ctx.lineTo(32, 65);
+            ctx.arc(18, 65, 14, 0, Math.PI, false);
+            ctx.lineTo(0, 22);
+            // Pierna izquierda
+            ctx.lineTo(-18, 65);
+            ctx.arc(-18, 65, 14, 0, Math.PI, false);
+            ctx.lineTo(-24, -8);
+            // Brazo izquierdo
+            ctx.lineTo(-58, -8);
+            ctx.arc(-58, -20, 12, Math.PI / 2, -Math.PI / 2, false);
+            ctx.closePath();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function redrawActiveCookieCanvas() {
+            const canvas = document.getElementById('cookie-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const cookie = customCookies[activeCookieIdx];
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (cookie.step === 'shape') {
+                drawGingerbreadGuide(ctx, activeCookieIdx === 2);
+                if (cookie.shapePoints.length > 1) {
+                    ctx.save();
+                    ctx.strokeStyle = '#b5651d';
+                    ctx.lineWidth = 4;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(cookie.shapePoints[0].x, cookie.shapePoints[0].y);
+                    for (let i = 1; i < cookie.shapePoints.length; i++) {
+                        ctx.lineTo(cookie.shapePoints[i].x, cookie.shapePoints[i].y);
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            } else {
+                // Dibujar la galletita rellena moldeada por ella
+                if (cookie.shapePoints.length > 2) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.moveTo(cookie.shapePoints[0].x, cookie.shapePoints[0].y);
+                    for (let i = 1; i < cookie.shapePoints.length; i++) {
+                        ctx.lineTo(cookie.shapePoints[i].x, cookie.shapePoints[i].y);
+                    }
+                    ctx.closePath();
+                    ctx.fillStyle = cookiesBaked ? '#b5651d' : '#d49a6a';
+                    ctx.shadowColor = 'rgba(0,0,0,0.18)';
+                    ctx.shadowBlur = 8;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                    ctx.lineWidth = 4;
+                    ctx.strokeStyle = cookiesBaked ? '#8c4a12' : '#b5651d';
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Dibujar los trazos de glaseado de los 6 colores
+                cookie.strokes.forEach(stroke => {
+                    if (stroke.points.length < 1) return;
+                    ctx.save();
+                    ctx.strokeStyle = stroke.color;
+                    ctx.fillStyle = stroke.color;
+                    ctx.lineWidth = 5;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    if (stroke.points.length === 1) {
+                        ctx.beginPath();
+                        ctx.arc(stroke.points[0].x, stroke.points[0].y, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.beginPath();
+                        ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+                        for (let i = 1; i < stroke.points.length; i++) {
+                            ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+                        }
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                });
+            }
+        }
+
+        function saveCurrentCookieSnapshot() {
+            const canvas = document.getElementById('cookie-canvas');
+            if (!canvas) return;
+            customCookies[activeCookieIdx].imageData = canvas.toDataURL('image/png');
+            localStorage.setItem('customCookiesData', JSON.stringify(customCookies));
+        }
+
+        function attachCookieCanvasEvents() {
+            const canvas = document.getElementById('cookie-canvas');
+            if (!canvas) return;
+            let isDrawing = false;
+
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: (clientX - rect.left) * scaleX,
+                    y: (clientY - rect.top) * scaleY
+                };
+            };
+
+            const startDraw = (e) => {
+                e.preventDefault();
+                isDrawing = true;
+                const pos = getPos(e);
+                const cookie = customCookies[activeCookieIdx];
+                if (cookie.step === 'shape') {
+                    cookie.shapePoints = [pos];
+                } else {
+                    cookie.strokes.push({ color: selectedIcingColor, points: [pos] });
+                }
+                redrawActiveCookieCanvas();
+            };
+
+            const moveDraw = (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                const cookie = customCookies[activeCookieIdx];
+                if (cookie.step === 'shape') {
+                    cookie.shapePoints.push(pos);
+                } else if (cookie.strokes.length > 0) {
+                    cookie.strokes[cookie.strokes.length - 1].points.push(pos);
+                }
+                redrawActiveCookieCanvas();
+            };
+
+            const endDraw = () => {
+                if (!isDrawing) return;
+                isDrawing = false;
+                saveCurrentCookieSnapshot();
+            };
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            window.addEventListener('touchend', endDraw);
+        }
+
+        function renderGalletasUI(baseMessage) {
+            const names = ["Alexis", "María", "Aitana"];
+            const current = customCookies[activeCookieIdx];
+            const allReady = customCookies.every(c => c.step === 'decorate' && c.shapePoints.length > 5);
+
+            const tabsHTML = names.map((name, idx) => {
+                const isDone = customCookies[idx].step === 'decorate' && customCookies[idx].shapePoints.length > 5;
+                return `
+                    <button class="cookie-tab-btn ${activeCookieIdx === idx ? 'active' : ''} ${isDone ? 'completed' : ''}" onclick="selectCookieTab(${idx})">
+                        ${isDone ? '✓ ' : ''}${name}
+                    </button>
+                `;
+            }).join('');
+
+            let workspaceHTML = '';
+            if (current.step === 'shape') {
+                workspaceHTML = `
+                    <p style="font-size:0.82rem; font-weight:600; color:#8c4a12; margin-bottom:6px;">
+                        ✂️ Paso 1: Desliza tu dedo para recortar/moldear a <b>${names[activeCookieIdx]}</b>
+                    </p>
+                    <canvas id="cookie-canvas" width="240" height="240"></canvas>
+                    <div class="cookie-controls-row">
+                        <button class="cookie-tool-btn" onclick="resetCookieShape()">🔄 Rehacer forma</button>
+                        <button class="cookie-tool-btn primary" onclick="confirmCookieShape()">✨ ¡Listo, a decorar!</button>
+                    </div>
+                `;
+            } else {
+                const swatchesHTML = ICING_COLORS.map(c => `
+                    <button class="icing-swatch ${selectedIcingColor === c.hex ? 'selected' : ''}" 
+                            style="background:${c.hex};" 
+                            onclick="pickIcingColor('${c.hex}')" 
+                            title="${c.name}"></button>
+                `).join('');
+
+                workspaceHTML = `
+                    <p style="font-size:0.82rem; font-weight:600; color:var(--rojo-principal); margin-bottom:4px;">
+                        🎨 Paso 2: Elige un color y desliza para decorar a <b>${names[activeCookieIdx]}</b>
+                    </p>
+                    <div class="icing-palette">${swatchesHTML}</div>
+                    <canvas id="cookie-canvas" width="240" height="240"></canvas>
+                    <div class="cookie-controls-row">
+                        <button class="cookie-tool-btn" onclick="undoCookieStroke()">↩️ Deshacer trazo</button>
+                        <button class="cookie-tool-btn" onclick="resetCookieShape()">✂️ Cambiar forma</button>
+                    </div>
+                `;
+            }
+
+            const trayCardsHTML = names.map((name, idx) => {
+                const imgSrc = customCookies[idx].imageData;
+                return `
+                    <div class="cookie-card" onclick="selectCookieTab(${idx})">
+                        ${imgSrc ? `<img src="${imgSrc}" alt="${name}">` : `<div style="height:86px; display:flex; align-items:center; justify-content:center; font-size:2rem;">🍪</div>`}
+                        <strong style="font-size:0.8rem; color:var(--rojo-principal);">${name}</strong>
+                    </div>
+                `;
+            }).join('');
+
+            let bakeSectionHTML = '';
+            if (allReady && !cookiesBaked) {
+                bakeSectionHTML = `<button class="bake-btn" onclick="bakeFamilyCookies()">🔥 Meter nuestras 3 galletitas al horno</button>`;
+            } else if (cookiesBaked) {
+                bakeSectionHTML = `
+                    <div class="gift-locked-notice" style="border-style:solid; border-color:#f4a261;">
+                        🍪✨ ¡Recién horneadas! Te quedaron hermosas, mi amor. Ni las galletitas más dulces del mundo se comparan con construir mi vida contigo y con nuestra pequeña Aitana ❤️
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="tree-wrapper">
+                    <div class="cookie-tabs">${tabsHTML}</div>
+                    <div class="cookie-canvas-container">
+                        ${workspaceHTML}
+                    </div>
+
+                    <div class="baking-tray ${cookiesBaked ? 'baked' : ''}">
+                        <span style="font-size:0.78rem; font-weight:700; color:#6f3b11; display:block; margin-bottom:6px;">
+                            ${cookiesBaked ? '🔥 Bandeja recién horneada:' : '👨‍👩‍👧 Nuestras 3 galletitas en la bandeja:'}
+                        </span>
+                        <div class="cookies-row">${trayCardsHTML}</div>
+                    </div>
+                    ${bakeSectionHTML}
+                </div>
+            `;
+
+            redrawActiveCookieCanvas();
+            attachCookieCanvasEvents();
+        }
+
+        window.selectCookieTab = function(idx) {
+            activeCookieIdx = idx;
+            const dia16 = diasDiciembre.find(d => d.dia === 16);
+            renderGalletasUI(dia16.mensaje);
+        };
+
+        window.confirmCookieShape = function() {
+            const cookie = customCookies[activeCookieIdx];
+            if (cookie.shapePoints.length < 6) {
+                alert("¡Desliza tu dedito sobre la galleta para darle forma primero, mi amor! 🍪❤️");
+                return;
+            }
+            cookie.step = 'decorate';
+            localStorage.setItem('customCookiesData', JSON.stringify(customCookies));
+            const dia16 = diasDiciembre.find(d => d.dia === 16);
+            renderGalletasUI(dia16.mensaje);
+            saveCurrentCookieSnapshot();
+        };
+
+        window.resetCookieShape = function() {
+            customCookies[activeCookieIdx] = { shapePoints: [], strokes: [], step: 'shape', imageData: null };
+            cookiesBaked = false;
+            localStorage.setItem('customCookiesData', JSON.stringify(customCookies));
+            localStorage.setItem('cookiesBakedCustom', JSON.stringify(false));
+            const dia16 = diasDiciembre.find(d => d.dia === 16);
+            renderGalletasUI(dia16.mensaje);
+        };
+
+        window.pickIcingColor = function(hex) {
+            selectedIcingColor = hex;
+            const dia16 = diasDiciembre.find(d => d.dia === 16);
+            renderGalletasUI(dia16.mensaje);
+        };
+
+        window.undoCookieStroke = function() {
+            const cookie = customCookies[activeCookieIdx];
+            if (cookie.strokes.length > 0) {
+                cookie.strokes.pop();
+                redrawActiveCookieCanvas();
+                saveCurrentCookieSnapshot();
+                const dia16 = diasDiciembre.find(d => d.dia === 16);
+                renderGalletasUI(dia16.mensaje);
+            }
+        };
+
+        window.bakeFamilyCookies = function() {
+            cookiesBaked = true;
+            localStorage.setItem('cookiesBakedCustom', JSON.stringify(true));
+            const dia16 = diasDiciembre.find(d => d.dia === 16);
+            renderGalletasUI(dia16.mensaje);
+            saveCurrentCookieSnapshot();
+        };
+
+        // ========================================================
+        // DÍA 17: BOLA DE NIEVE MÁGICA (6 RAZONES DE AMOR)
+        // ========================================================
+        function createPixelSnowGlobeSVG(shakenCount) {
+            const snowDots = shakenCount > 0 ? `
+                <g class="globe-snow-fall">
+                    <rect x="24" y="14" width="2" height="2" fill="#ffffff"/>
+                    <rect x="36" y="13" width="2" height="2" fill="#ffffff"/>
+                    <rect x="19" y="21" width="2" height="2" fill="#ffffff"/>
+                    <rect x="42" y="20" width="2" height="2" fill="#ffffff"/>
+                    <rect x="29" y="18" width="2" height="2" fill="#ffd166"/>
+                    <rect x="21" y="29" width="2" height="2" fill="#ffffff"/>
+                    <rect x="40" y="29" width="2" height="2" fill="#ffffff"/>
+                    <rect x="33" y="23" width="2" height="2" fill="#ffffff"/>
+                </g>
+            ` : '';
+
+            return `
+                <svg class="pixel-snowglobe-svg" viewBox="0 0 64 68" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="22" y="6" width="20" height="2" fill="#a8dadc"/>
+                    <rect x="18" y="8" width="28" height="2" fill="#caf0f8"/>
+                    <rect x="15" y="10" width="34" height="4" fill="#ade8f4"/>
+                    <rect x="12" y="14" width="40" height="24" fill="#90e0ef"/>
+                    <rect x="15" y="38" width="34" height="4" fill="#ade8f4"/>
+                    <rect x="18" y="42" width="28" height="2" fill="#caf0f8"/>
+
+                    <rect x="17" y="13" width="3" height="6" fill="#ffffff" opacity="0.75"/>
+                    <rect x="20" y="11" width="3" height="2" fill="#ffffff" opacity="0.75"/>
+
+                    <rect x="15" y="37" width="34" height="5" fill="#ffffff"/>
+                    <rect x="18" y="42" width="28" height="2" fill="#e0fbfc"/>
+
+                    <rect x="20" y="26" width="2" height="2" fill="#2b9348"/>
+                    <rect x="19" y="28" width="4" height="3" fill="#2b9348"/>
+                    <rect x="18" y="31" width="6" height="4" fill="#1b6b3a"/>
+                    <rect x="20" y="35" width="2" height="2" fill="#7f5539"/>
+
+                    <rect x="31" y="22" width="6" height="2" fill="#d62828"/>
+                    <rect x="29" y="24" width="10" height="2" fill="#d62828"/>
+                    <rect x="27" y="26" width="14" height="2" fill="#ffffff"/>
+                    <rect x="28" y="28" width="12" height="9" fill="#fff8f0"/>
+                    <rect x="33" y="32" width="3" height="5" fill="#9b111e"/>
+                    <rect x="29" y="30" width="3" height="3" fill="#ffd166"/>
+
+                    ${snowDots}
+
+                    <rect x="16" y="44" width="32" height="3" fill="#9b111e"/>
+                    <rect x="14" y="47" width="36" height="6" fill="#7f5539"/>
+                    <rect x="12" y="53" width="40" height="4" fill="#582f0e"/>
+                    <rect x="24" y="48" width="16" height="4" fill="#ffd166"/>
+                </svg>
+            `;
+        }
+
+        function renderBolaNieveUI(baseMessage) {
+            const totalReasons = RAZONES_BOLA_NIEVE.length;
+            const currentIdx = Math.min(snowGlobeShakes, totalReasons);
+            const allRevealed = snowGlobeShakes >= totalReasons;
+
+            let reasonHTML = '';
+            if (currentIdx > 0) {
+                reasonHTML = `
+                    <div class="globe-reason-box">
+                        <span style="font-size:0.75rem; font-weight:700; color:#118ab2; text-transform:uppercase;">
+                            Razón #${currentIdx} de ${totalReasons}
+                        </span>
+                        <p style="margin-top:6px; font-size:0.92rem; color:var(--texto); font-weight:500;">
+                            ${RAZONES_BOLA_NIEVE[currentIdx - 1]}
+                        </p>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="tree-wrapper">
+                    <div class="snowglobe-stage ${isGlobeShaking ? 'shaking' : ''}">
+                        ${createPixelSnowGlobeSVG(snowGlobeShakes)}
+                    </div>
+
+                    <button class="shake-globe-btn" onclick="shakeSnowGlobe()">
+                        ${allRevealed ? '❄️ Volver a agitar la bola de nieve' : `✨ Agitar bola de nieve (${currentIdx}/${totalReasons})`}
+                    </button>
+
+                    ${reasonHTML}
+                </div>
+            `;
+        }
+
+        window.shakeSnowGlobe = function() {
+            const totalReasons = RAZONES_BOLA_NIEVE.length;
+            if (snowGlobeShakes < totalReasons) {
+                snowGlobeShakes++;
+            } else {
+                snowGlobeShakes = 1;
+            }
+            localStorage.setItem('snowGlobeShakes', JSON.stringify(snowGlobeShakes));
+            isGlobeShaking = true;
+            const dia17 = diasDiciembre.find(d => d.dia === 17);
+            renderBolaNieveUI(dia17.mensaje);
+            setTimeout(() => {
+                isGlobeShaking = false;
+            }, 600);
+        };
+
+        // ========================================================
         // DÍA 25: EL ARBOLITO QUE DECORAMOS + REGALITOS DE ABAJO
         // ========================================================
         function createPurpleRosesSVG(count) {
@@ -2136,6 +2842,10 @@
                 renderEsferasUI(item.mensaje);
             } else if (item.esDiaChimenea) {
                 renderChimeneaUI(item.mensaje);
+            } else if (item.esDiaGalletas) {
+                renderGalletasUI(item.mensaje);
+            } else if (item.esDiaBolaNieve) {
+                renderBolaNieveUI(item.mensaje);
             } else if (item.esDiaNavidad) {
                 renderNavidadUI(item.mensaje);
             } else {
