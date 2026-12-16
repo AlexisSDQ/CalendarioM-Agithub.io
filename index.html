@@ -1072,14 +1072,15 @@
         .icing-palette {
             display: flex;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             margin: 10px 0 6px;
             flex-wrap: wrap;
+            max-width: 260px;
         }
 
         .icing-swatch {
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             border: 3px solid var(--blanco);
             box-shadow: 0 2px 6px rgba(0,0,0,0.25);
@@ -1492,7 +1493,7 @@
                 dia: 16, 
                 sticker: "🍪", 
                 titulo: "Día 16: Galletitas de Nosotros 👨‍👩‍👧", 
-                mensaje: "Hoy hacemos galletitas de jengibre de <b>Alexis</b>, <b>María</b> y <b>Aitana</b> ❤️ Desliza tu dedito para moldear la forma de cada una y luego decóralas a tu gusto con los 6 colores 🎄",
+                mensaje: "Hoy hacemos galletitas de jengibre de <b>Alexis</b>, <b>María</b> y nuestra bebita <b>Aitana</b> ❤️ Desliza tu dedito para moldear la forma de cada una y luego decóralas a tu gusto con los colores 🎄",
                 esDiaGalletas: true
             },
             { 
@@ -2229,37 +2230,66 @@
             { hex: '#2b9348', name: 'Verde Pino' },
             { hex: '#ff5c8a', name: 'Rosa Dulce' },
             { hex: '#ffb703', name: 'Amarillo Dorado' },
-            { hex: '#4a2c2a', name: 'Chocolate' }
+            { hex: '#4a2c2a', name: 'Chocolate' },
+            { hex: '#9d4edd', name: 'Morado' },
+            { hex: '#1b1b1b', name: 'Negro' },
+            { hex: '#118ab2', name: 'Azul' }
         ];
 
-        function drawGingerbreadGuide(ctx, isSmall) {
+        function drawGingerbreadGuide(ctx, isBaby) {
             ctx.save();
-            ctx.strokeStyle = 'rgba(181, 101, 29, 0.38)';
+            ctx.strokeStyle = 'rgba(181, 101, 29, 0.42)';
             ctx.lineWidth = 2.5;
             ctx.setLineDash([6, 5]);
-            const s = isSmall ? 0.72 : 0.92;
             ctx.translate(120, 125);
-            ctx.scale(s, s);
-            ctx.beginPath();
-            // Cabeza
-            ctx.arc(0, -68, 26, Math.PI * 0.78, Math.PI * 0.22, false);
-            // Brazo derecho
-            ctx.lineTo(58, -32);
-            ctx.arc(58, -20, 12, -Math.PI / 2, Math.PI / 2, false);
-            ctx.lineTo(24, -8);
-            // Pierna derecha
-            ctx.lineTo(32, 65);
-            ctx.arc(18, 65, 14, 0, Math.PI, false);
-            ctx.lineTo(0, 22);
-            // Pierna izquierda
-            ctx.lineTo(-18, 65);
-            ctx.arc(-18, 65, 14, 0, Math.PI, false);
-            ctx.lineTo(-24, -8);
-            // Brazo izquierdo
-            ctx.lineTo(-58, -8);
-            ctx.arc(-58, -20, 12, Math.PI / 2, -Math.PI / 2, false);
-            ctx.closePath();
-            ctx.stroke();
+
+            if (isBaby) {
+                // Silueta tierna de bebita (Aitana) con risito en la cabecita, bracitos cortos y mameluco redondeado
+                ctx.beginPath();
+                // Cabecita redonda de bebé + risito superior
+                ctx.moveTo(0, -82);
+                ctx.quadraticCurveTo(10, -92, 6, -78);
+                ctx.arc(0, -52, 28, -Math.PI * 0.42, Math.PI * 0.25, false);
+                // Bracito derecho corto y gordito
+                ctx.lineTo(44, -22);
+                ctx.arc(44, -12, 10, -Math.PI / 2, Math.PI / 2, false);
+                ctx.lineTo(26, -2);
+                // Barriguita / pañalito redondeado de bebé
+                ctx.quadraticCurveTo(34, 34, 24, 52);
+                // Piernita derecha cortita
+                ctx.arc(14, 54, 10, 0, Math.PI, false);
+                ctx.lineTo(2, 42);
+                // Piernita izquierda cortita
+                ctx.lineTo(-2, 42);
+                ctx.arc(-14, 54, 10, 0, Math.PI, false);
+                ctx.quadraticCurveTo(-34, 34, -26, -2);
+                // Bracito izquierdo corto y gordito
+                ctx.lineTo(-44, -2);
+                ctx.arc(-44, -12, 10, Math.PI / 2, -Math.PI / 2, false);
+                ctx.lineTo(-20, -32);
+                ctx.arc(0, -52, 28, Math.PI * 0.75, -Math.PI * 0.58, false);
+                ctx.closePath();
+                ctx.stroke();
+            } else {
+                // Silueta clásica de galletita de jengibre (Alexis y María)
+                ctx.scale(0.92, 0.92);
+                ctx.beginPath();
+                ctx.arc(0, -68, 26, Math.PI * 0.78, Math.PI * 0.22, false);
+                ctx.lineTo(58, -32);
+                ctx.arc(58, -20, 12, -Math.PI / 2, Math.PI / 2, false);
+                ctx.lineTo(24, -8);
+                ctx.lineTo(32, 65);
+                ctx.arc(18, 65, 14, 0, Math.PI, false);
+                ctx.lineTo(0, 22);
+                ctx.lineTo(-18, 65);
+                ctx.arc(-18, 65, 14, 0, Math.PI, false);
+                ctx.lineTo(-24, -8);
+                ctx.lineTo(-58, -8);
+                ctx.arc(-58, -20, 12, Math.PI / 2, -Math.PI / 2, false);
+                ctx.closePath();
+                ctx.stroke();
+            }
+
             ctx.restore();
         }
 
@@ -2307,7 +2337,7 @@
                     ctx.restore();
                 }
 
-                // Dibujar los trazos de glaseado de los 6 colores
+                // Dibujar los trazos de glaseado de los colores
                 cookie.strokes.forEach(stroke => {
                     if (stroke.points.length < 1) return;
                     ctx.save();
@@ -2398,7 +2428,7 @@
         }
 
         function renderGalletasUI(baseMessage) {
-            const names = ["Alexis", "María", "Aitana"];
+            const names = ["Alexis", "María", "Aitana 👶"];
             const current = customCookies[activeCookieIdx];
             const allReady = customCookies.every(c => c.step === 'decorate' && c.shapePoints.length > 5);
 
@@ -2448,7 +2478,7 @@
                 const imgSrc = customCookies[idx].imageData;
                 return `
                     <div class="cookie-card" onclick="selectCookieTab(${idx})">
-                        ${imgSrc ? `<img src="${imgSrc}" alt="${name}">` : `<div style="height:86px; display:flex; align-items:center; justify-content:center; font-size:2rem;">🍪</div>`}
+                        ${imgSrc ? `<img src="${imgSrc}" alt="${name}">` : `<div style="height:86px; display:flex; align-items:center; justify-content:center; font-size:2rem;">${idx === 2 ? '👶🍪' : '🍪'}</div>`}
                         <strong style="font-size:0.8rem; color:var(--rojo-principal);">${name}</strong>
                     </div>
                 `;
