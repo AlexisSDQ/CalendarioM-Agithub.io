@@ -1118,6 +1118,39 @@
             color: var(--blanco);
         }
 
+        .zoom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 6px 0;
+            flex-wrap: wrap;
+        }
+
+        .zoom-btn {
+            background: #fff;
+            border: 1.5px solid #d4a373;
+            color: #8c4a12;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .zoom-btn.active {
+            background: #d4a373;
+            color: #fff;
+        }
+
+        .pan-controls {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
         .baking-tray {
             background: #e9ecef;
             border: 3px solid #adb5bd;
@@ -1547,14 +1580,17 @@
         let chimeneaPeekChoice = null;
 
         // Estados del Día 16 (Galletitas de Jengibre moldeables y decorables)
-        let customCookies = JSON.parse(localStorage.getItem('customCookiesData')) || [
-            { shapePoints: [], strokes: [], step: 'shape', imageData: null },
-            { shapePoints: [], strokes: [], step: 'shape', imageData: null },
-            { shapePoints: [], strokes: [], step: 'shape', imageData: null }
+        let customCookies = JSON.parse(localStorage.getItem('customCookiesData_v2')) || [
+            { shapeStrokes: [], strokes: [], step: 'shape', imageData: null },
+            { shapeStrokes: [], strokes: [], step: 'shape', imageData: null },
+            { shapeStrokes: [], strokes: [], step: 'shape', imageData: null }
         ];
         let activeCookieIdx = 0;
         let selectedIcingColor = '#ffffff';
         let cookiesBaked = JSON.parse(localStorage.getItem('cookiesBakedCustom')) || false;
+        let cookieZoom = 1;
+        let cookiePan = { x: 0, y: 0 };
+        let activeCookieEndHandler = null;
 
         // Estados del Día 17 (Bola de Nieve)
         let snowGlobeShakes = JSON.parse(localStorage.getItem('snowGlobeShakes')) || 0;
@@ -2222,7 +2258,7 @@
         };
 
         // ========================================================
-        // DÍA 16: GALLETITAS MOLDEABLES Y DECORABLES CON EL DEDO
+        // DÍA 16: GALLETITAS MOLDEABLES Y DECORABLES CON ZOOM
         // ========================================================
         const ICING_COLORS = [
             { hex: '#ffffff', name: 'Blanco Glaseado' },
@@ -2236,6 +2272,10 @@
             { hex: '#118ab2', name: 'Azul' }
         ];
 
+        function getAllShapePoints(cookie) {
+            return cookie.shapeStrokes.flat();
+        }
+
         function drawGingerbreadGuide(ctx, isBaby) {
             ctx.save();
             ctx.strokeStyle = 'rgba(181, 101, 29, 0.42)';
@@ -2244,26 +2284,19 @@
             ctx.translate(120, 125);
 
             if (isBaby) {
-                // Silueta tierna de bebita (Aitana) con risito en la cabecita, bracitos cortos y mameluco redondeado
                 ctx.beginPath();
-                // Cabecita redonda de bebé + risito superior
                 ctx.moveTo(0, -82);
                 ctx.quadraticCurveTo(10, -92, 6, -78);
                 ctx.arc(0, -52, 28, -Math.PI * 0.42, Math.PI * 0.25, false);
-                // Bracito derecho corto y gordito
                 ctx.lineTo(44, -22);
                 ctx.arc(44, -12, 10, -Math.PI / 2, Math.PI / 2, false);
                 ctx.lineTo(26, -2);
-                // Barriguita / pañalito redondeado de bebé
                 ctx.quadraticCurveTo(34, 34, 24, 52);
-                // Piernita derecha cortita
                 ctx.arc(14, 54, 10, 0, Math.PI, false);
                 ctx.lineTo(2, 42);
-                // Piernita izquierda cortita
                 ctx.lineTo(-2, 42);
                 ctx.arc(-14, 54, 10, 0, Math.PI, false);
                 ctx.quadraticCurveTo(-34, 34, -26, -2);
-                // Bracito izquierdo corto y gordito
                 ctx.lineTo(-44, -2);
                 ctx.arc(-44, -12, 10, Math.PI / 2, -Math.PI / 2, false);
                 ctx.lineTo(-20, -32);
@@ -2271,7 +2304,6 @@
                 ctx.closePath();
                 ctx.stroke();
             } else {
-                // Silueta clásica de galletita de jengibre (Alexis y María)
                 ctx.scale(0.92, 0.92);
                 ctx.beginPath();
                 ctx.arc(0, -68, 26, Math.PI * 0.78, Math.PI * 0.22, false);
@@ -2293,37 +2325,46 @@
             ctx.restore();
         }
 
-        function redrawActiveCookieCanvas() {
-            const canvas = document.getElementById('cookie-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const cookie = customCookies[activeCookieIdx];
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        function renderCookieScene(ctx, cookie, applyZoom) {
+            ctx.save();
+            if (applyZoom && cookieZoom > 1) {
+                ctx.translate(120 + cookiePan.x, 120 + cookiePan.y);
+                ctx.scale(cookieZoom, cookieZoom);
+                ctx.translate(-120, -120);
+            }
 
             if (cookie.step === 'shape') {
                 drawGingerbreadGuide(ctx, activeCookieIdx === 2);
-                if (cookie.shapePoints.length > 1) {
+                cookie.shapeStrokes.forEach(stroke => {
+                    if (stroke.length < 1) return;
                     ctx.save();
                     ctx.strokeStyle = '#b5651d';
+                    ctx.fillStyle = '#b5651d';
                     ctx.lineWidth = 4;
                     ctx.lineCap = 'round';
                     ctx.lineJoin = 'round';
-                    ctx.beginPath();
-                    ctx.moveTo(cookie.shapePoints[0].x, cookie.shapePoints[0].y);
-                    for (let i = 1; i < cookie.shapePoints.length; i++) {
-                        ctx.lineTo(cookie.shapePoints[i].x, cookie.shapePoints[i].y);
+                    if (stroke.length === 1) {
+                        ctx.beginPath();
+                        ctx.arc(stroke[0].x, stroke[0].y, 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.beginPath();
+                        ctx.moveTo(stroke[0].x, stroke[0].y);
+                        for (let i = 1; i < stroke.length; i++) {
+                            ctx.lineTo(stroke[i].x, stroke[i].y);
+                        }
+                        ctx.stroke();
                     }
-                    ctx.stroke();
                     ctx.restore();
-                }
+                });
             } else {
-                // Dibujar la galletita rellena moldeada por ella
-                if (cookie.shapePoints.length > 2) {
+                const allPts = getAllShapePoints(cookie);
+                if (allPts.length > 2) {
                     ctx.save();
                     ctx.beginPath();
-                    ctx.moveTo(cookie.shapePoints[0].x, cookie.shapePoints[0].y);
-                    for (let i = 1; i < cookie.shapePoints.length; i++) {
-                        ctx.lineTo(cookie.shapePoints[i].x, cookie.shapePoints[i].y);
+                    ctx.moveTo(allPts[0].x, allPts[0].y);
+                    for (let i = 1; i < allPts.length; i++) {
+                        ctx.lineTo(allPts[i].x, allPts[i].y);
                     }
                     ctx.closePath();
                     ctx.fillStyle = cookiesBaked ? '#b5651d' : '#d49a6a';
@@ -2337,18 +2378,17 @@
                     ctx.restore();
                 }
 
-                // Dibujar los trazos de glaseado de los colores
                 cookie.strokes.forEach(stroke => {
                     if (stroke.points.length < 1) return;
                     ctx.save();
                     ctx.strokeStyle = stroke.color;
                     ctx.fillStyle = stroke.color;
-                    ctx.lineWidth = 5;
+                    ctx.lineWidth = stroke.size || 5;
                     ctx.lineCap = 'round';
                     ctx.lineJoin = 'round';
                     if (stroke.points.length === 1) {
                         ctx.beginPath();
-                        ctx.arc(stroke.points[0].x, stroke.points[0].y, 3, 0, Math.PI * 2);
+                        ctx.arc(stroke.points[0].x, stroke.points[0].y, (stroke.size || 5) / 2, 0, Math.PI * 2);
                         ctx.fill();
                     } else {
                         ctx.beginPath();
@@ -2361,63 +2401,118 @@
                     ctx.restore();
                 });
             }
+            ctx.restore();
+        }
+
+        function redrawActiveCookieCanvas() {
+            const canvas = document.getElementById('cookie-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const cookie = customCookies[activeCookieIdx];
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            renderCookieScene(ctx, cookie, true);
         }
 
         function saveCurrentCookieSnapshot() {
-            const canvas = document.getElementById('cookie-canvas');
-            if (!canvas) return;
-            customCookies[activeCookieIdx].imageData = canvas.toDataURL('image/png');
-            localStorage.setItem('customCookiesData', JSON.stringify(customCookies));
+            const cookie = customCookies[activeCookieIdx];
+            const offscreen = document.createElement('canvas');
+            offscreen.width = 240;
+            offscreen.height = 240;
+            const offCtx = offscreen.getContext('2d');
+            renderCookieScene(offCtx, cookie, false);
+            cookie.imageData = offscreen.toDataURL('image/png');
+            localStorage.setItem('customCookiesData_v2', JSON.stringify(customCookies));
         }
 
         function attachCookieCanvasEvents() {
             const canvas = document.getElementById('cookie-canvas');
             if (!canvas) return;
             let isDrawing = false;
+            let isPanningTwoFingers = false;
+            let lastPanMid = null;
 
-            const getPos = (e) => {
+            const getPos = (clientX, clientY) => {
                 const rect = canvas.getBoundingClientRect();
                 const scaleX = canvas.width / rect.width;
                 const scaleY = canvas.height / rect.height;
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                return {
-                    x: (clientX - rect.left) * scaleX,
-                    y: (clientY - rect.top) * scaleY
-                };
+                const rawX = (clientX - rect.left) * scaleX;
+                const rawY = (clientY - rect.top) * scaleY;
+
+                if (cookieZoom > 1) {
+                    return {
+                        x: (rawX - 120 - cookiePan.x) / cookieZoom + 120,
+                        y: (rawY - 120 - cookiePan.y) / cookieZoom + 120
+                    };
+                }
+                return { x: rawX, y: rawY };
             };
 
             const startDraw = (e) => {
                 e.preventDefault();
+                if (e.touches && e.touches.length === 2) {
+                    isDrawing = false;
+                    isPanningTwoFingers = true;
+                    lastPanMid = {
+                        x: (e.touches[0].clientX + e.touches[1].clientX) / 2,
+                        y: (e.touches[0].clientY + e.touches[1].clientY) / 2
+                    };
+                    return;
+                }
+
                 isDrawing = true;
-                const pos = getPos(e);
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                const pos = getPos(clientX, clientY);
                 const cookie = customCookies[activeCookieIdx];
+
                 if (cookie.step === 'shape') {
-                    cookie.shapePoints = [pos];
+                    cookie.shapeStrokes.push([pos]);
                 } else {
-                    cookie.strokes.push({ color: selectedIcingColor, points: [pos] });
+                    const brushSize = cookieZoom >= 2 ? 2.6 : (cookieZoom > 1 ? 3.5 : 5);
+                    cookie.strokes.push({ color: selectedIcingColor, size: brushSize, points: [pos] });
                 }
                 redrawActiveCookieCanvas();
             };
 
             const moveDraw = (e) => {
+                if (isPanningTwoFingers && e.touches && e.touches.length === 2) {
+                    e.preventDefault();
+                    const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+                    const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+                    cookiePan.x += (midX - lastPanMid.x);
+                    cookiePan.y += (midY - lastPanMid.y);
+                    lastPanMid = { x: midX, y: midY };
+                    redrawActiveCookieCanvas();
+                    return;
+                }
+
                 if (!isDrawing) return;
                 e.preventDefault();
-                const pos = getPos(e);
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                const pos = getPos(clientX, clientY);
                 const cookie = customCookies[activeCookieIdx];
-                if (cookie.step === 'shape') {
-                    cookie.shapePoints.push(pos);
-                } else if (cookie.strokes.length > 0) {
+
+                if (cookie.step === 'shape' && cookie.shapeStrokes.length > 0) {
+                    cookie.shapeStrokes[cookie.shapeStrokes.length - 1].push(pos);
+                } else if (cookie.step === 'decorate' && cookie.strokes.length > 0) {
                     cookie.strokes[cookie.strokes.length - 1].points.push(pos);
                 }
                 redrawActiveCookieCanvas();
             };
 
             const endDraw = () => {
+                isPanningTwoFingers = false;
                 if (!isDrawing) return;
                 isDrawing = false;
                 saveCurrentCookieSnapshot();
             };
+
+            if (activeCookieEndHandler) {
+                window.removeEventListener('mouseup', activeCookieEndHandler);
+                window.removeEventListener('touchend', activeCookieEndHandler);
+            }
+            activeCookieEndHandler = endDraw;
 
             canvas.addEventListener('mousedown', startDraw);
             canvas.addEventListener('mousemove', moveDraw);
@@ -2430,10 +2525,10 @@
         function renderGalletasUI(baseMessage) {
             const names = ["Alexis", "María", "Aitana 👶"];
             const current = customCookies[activeCookieIdx];
-            const allReady = customCookies.every(c => c.step === 'decorate' && c.shapePoints.length > 5);
+            const allReady = customCookies.every(c => c.step === 'decorate' && getAllShapePoints(c).length > 5);
 
             const tabsHTML = names.map((name, idx) => {
-                const isDone = customCookies[idx].step === 'decorate' && customCookies[idx].shapePoints.length > 5;
+                const isDone = customCookies[idx].step === 'decorate' && getAllShapePoints(customCookies[idx]).length > 5;
                 return `
                     <button class="cookie-tab-btn ${activeCookieIdx === idx ? 'active' : ''} ${isDone ? 'completed' : ''}" onclick="selectCookieTab(${idx})">
                         ${isDone ? '✓ ' : ''}${name}
@@ -2441,15 +2536,38 @@
                 `;
             }).join('');
 
+            const zoomControlsHTML = `
+                <div class="zoom-bar">
+                    <span style="font-size:0.75rem; font-weight:600; color:#8c4a12;">🔍 Zoom:</span>
+                    <button class="zoom-btn ${cookieZoom === 1 ? 'active' : ''}" onclick="setCookieZoom(1)">1x</button>
+                    <button class="zoom-btn ${cookieZoom === 1.6 ? 'active' : ''}" onclick="setCookieZoom(1.6)">1.6x</button>
+                    <button class="zoom-btn ${cookieZoom === 2.3 ? 'active' : ''}" onclick="setCookieZoom(2.3)">2.3x</button>
+                </div>
+            `;
+
+            const panControlsHTML = cookieZoom > 1 ? `
+                <div class="pan-controls">
+                    <button class="zoom-btn" onclick="panCookieView(0, 28)">⬆️</button>
+                    <button class="zoom-btn" onclick="panCookieView(0, -28)">⬇️</button>
+                    <button class="zoom-btn" onclick="panCookieView(28, 0)">⬅️</button>
+                    <button class="zoom-btn" onclick="panCookieView(-28, 0)">➡️</button>
+                    <button class="zoom-btn" onclick="setCookieZoom(1)">Centrar</button>
+                </div>
+                <span style="font-size:0.7rem; color:#8c4a12; margin-top:3px;">Usa las flechitas o 2 dedos para moverte</span>
+            ` : '';
+
             let workspaceHTML = '';
             if (current.step === 'shape') {
                 workspaceHTML = `
-                    <p style="font-size:0.82rem; font-weight:600; color:#8c4a12; margin-bottom:6px;">
-                        ✂️ Paso 1: Desliza tu dedo para recortar/moldear a <b>${names[activeCookieIdx]}</b>
+                    <p style="font-size:0.82rem; font-weight:600; color:#8c4a12; margin-bottom:4px;">
+                        ✂️ Paso 1: Traza el contorno de <b>${names[activeCookieIdx]}</b> (puedes levantar el dedo sin problema)
                     </p>
+                    ${zoomControlsHTML}
                     <canvas id="cookie-canvas" width="240" height="240"></canvas>
+                    ${panControlsHTML}
                     <div class="cookie-controls-row">
-                        <button class="cookie-tool-btn" onclick="resetCookieShape()">🔄 Rehacer forma</button>
+                        <button class="cookie-tool-btn" onclick="undoShapeStroke()">↩️ Deshacer línea</button>
+                        <button class="cookie-tool-btn" onclick="resetCookieShape()">🔄 Borrar todo</button>
                         <button class="cookie-tool-btn primary" onclick="confirmCookieShape()">✨ ¡Listo, a decorar!</button>
                     </div>
                 `;
@@ -2463,10 +2581,12 @@
 
                 workspaceHTML = `
                     <p style="font-size:0.82rem; font-weight:600; color:var(--rojo-principal); margin-bottom:4px;">
-                        🎨 Paso 2: Elige un color y desliza para decorar a <b>${names[activeCookieIdx]}</b>
+                        🎨 Paso 2: Elige color y decora a <b>${names[activeCookieIdx]}</b>
                     </p>
                     <div class="icing-palette">${swatchesHTML}</div>
+                    ${zoomControlsHTML}
                     <canvas id="cookie-canvas" width="240" height="240"></canvas>
+                    ${panControlsHTML}
                     <div class="cookie-controls-row">
                         <button class="cookie-tool-btn" onclick="undoCookieStroke()">↩️ Deshacer trazo</button>
                         <button class="cookie-tool-btn" onclick="resetCookieShape()">✂️ Cambiar forma</button>
@@ -2517,29 +2637,59 @@
             attachCookieCanvasEvents();
         }
 
-        window.selectCookieTab = function(idx) {
-            activeCookieIdx = idx;
+        window.setCookieZoom = function(level) {
+            cookieZoom = level;
+            if (level === 1) {
+                cookiePan = { x: 0, y: 0 };
+            }
             const dia16 = diasDiciembre.find(d => d.dia === 16);
             renderGalletasUI(dia16.mensaje);
         };
 
+        window.panCookieView = function(dx, dy) {
+            cookiePan.x = Math.max(-130, Math.min(130, cookiePan.x + dx));
+            cookiePan.y = Math.max(-130, Math.min(130, cookiePan.y + dy));
+            redrawActiveCookieCanvas();
+        };
+
+        window.selectCookieTab = function(idx) {
+            activeCookieIdx = idx;
+            cookieZoom = 1;
+            cookiePan = { x: 0, y: 0 };
+            const dia16 = diasDiciembre.find(d => d.dia === 16);
+            renderGalletasUI(dia16.mensaje);
+        };
+
+        window.undoShapeStroke = function() {
+            const cookie = customCookies[activeCookieIdx];
+            if (cookie.shapeStrokes.length > 0) {
+                cookie.shapeStrokes.pop();
+                redrawActiveCookieCanvas();
+                saveCurrentCookieSnapshot();
+            }
+        };
+
         window.confirmCookieShape = function() {
             const cookie = customCookies[activeCookieIdx];
-            if (cookie.shapePoints.length < 6) {
+            if (getAllShapePoints(cookie).length < 6) {
                 alert("¡Desliza tu dedito sobre la galleta para darle forma primero, mi amor! 🍪❤️");
                 return;
             }
             cookie.step = 'decorate';
-            localStorage.setItem('customCookiesData', JSON.stringify(customCookies));
+            cookieZoom = 1;
+            cookiePan = { x: 0, y: 0 };
+            localStorage.setItem('customCookiesData_v2', JSON.stringify(customCookies));
             const dia16 = diasDiciembre.find(d => d.dia === 16);
             renderGalletasUI(dia16.mensaje);
             saveCurrentCookieSnapshot();
         };
 
         window.resetCookieShape = function() {
-            customCookies[activeCookieIdx] = { shapePoints: [], strokes: [], step: 'shape', imageData: null };
+            customCookies[activeCookieIdx] = { shapeStrokes: [], strokes: [], step: 'shape', imageData: null };
             cookiesBaked = false;
-            localStorage.setItem('customCookiesData', JSON.stringify(customCookies));
+            cookieZoom = 1;
+            cookiePan = { x: 0, y: 0 };
+            localStorage.setItem('customCookiesData_v2', JSON.stringify(customCookies));
             localStorage.setItem('cookiesBakedCustom', JSON.stringify(false));
             const dia16 = diasDiciembre.find(d => d.dia === 16);
             renderGalletasUI(dia16.mensaje);
@@ -2557,8 +2707,6 @@
                 cookie.strokes.pop();
                 redrawActiveCookieCanvas();
                 saveCurrentCookieSnapshot();
-                const dia16 = diasDiciembre.find(d => d.dia === 16);
-                renderGalletasUI(dia16.mensaje);
             }
         };
 
