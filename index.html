@@ -1220,7 +1220,7 @@
         }
 
         /* =========================================
-           ESTILOS COCINA NAVIDEÑA EN FAMILIA (DÍA 17)
+           ESTILOS COCINA NAVIDENA EN FAMILIA (DIA 17)
            ========================================= */
         .kitchen-tabs {
             display: grid;
@@ -1304,37 +1304,11 @@
             border-color: #ff4d6d;
         }
 
-        #papilla-canvas, #cut-canvas {
+        #papilla-canvas, #cut-canvas, #season-canvas, #plate-canvas {
             cursor: crosshair;
             touch-action: none;
             z-index: 4;
             border-radius: 14px;
-        }
-
-        .seasoning-bar {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 6px;
-            margin: 8px 0;
-        }
-
-        .season-btn {
-            background: var(--blanco);
-            border: 2px solid #d4a373;
-            border-radius: 12px;
-            padding: 7px 6px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #6f3b11;
-            cursor: pointer;
-            transition: transform 0.15s, background 0.15s;
-        }
-
-        .season-btn.added {
-            background: #2b9348;
-            border-color: #1b6b3a;
-            color: #fff;
         }
 
         .turkey-progress-wrap {
@@ -1383,39 +1357,6 @@
             box-shadow: inset 0 0 24px rgba(255, 111, 0, 0.6);
         }
 
-        .plates-row {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            width: 90%;
-            margin-top: 8px;
-        }
-
-        .plate-card {
-            background: #fff;
-            border: 3px solid #d4a373;
-            border-radius: 50%;
-            width: 92px;
-            height: 92px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .plate-card:hover {
-            transform: scale(1.06);
-        }
-
-        .plate-card.served {
-            border-color: #2b9348;
-            background: #f0fff4;
-        }
-
         .turkey-msg-box {
             background: var(--blanco);
             border: 2.5px solid #d4a373;
@@ -1435,6 +1376,19 @@
             border-top: 1px dashed #e6ccb2;
             color: #c9184a;
             font-size: 0.81rem;
+        }
+
+        .final-table-banner {
+            margin-top: 10px;
+            background: #f0fff4;
+            border: 2.5px solid #2b9348;
+            color: #1b6b3a;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+            animation: popIn 0.3s ease;
         }
 
         footer {
@@ -1547,18 +1501,12 @@
             document.getElementById('admin-banner').style.display = 'block';
         }
 
-        // ========================================================
-        // TUS 3 DESEOS DE ALEXIS PARA LAS VELITAS DEL DÍA 12
-        // ========================================================
         const DESEOS_ALEXIS = [
             "Por este año juntos: por nosotros que el 24 de noviembre nos conocimos y por todo este tiempo juntos, por amarnos aun sin saberlo que desde el principio ya eramos el uno para el otro ❤️",
             "Por nuestro presente: por nuestro amor que nos tenemos hoy en dia por como cada dia crece y crece cada vez mas, apesar de los problemas salimos adelante, nos escojemos y amamos cada dia 😍",
             "Por nuestro futuro: para que a ambos nos vaya bien para que logremos todo lo que soñamos, para lograr formar esa familia juntos con nuestra pequeña Aitana que tanto soñamos y para que nuestro amor sea fuerte y duremos juntos el resto de nuestras vidas 💕"
         ];
 
-        // ========================================================
-        // MENSAJES DE LOS 4 NUDOS DEL DÍA 13
-        // ========================================================
         const MENSAJES_NUDOS = [
             "<b>Nudo 1 (La distancia):</b> Primer nudo suelto ✨ Ni los kilómetros ni las fronteras pueden enredar lo que sentimos el uno por el otro.",
             "<b>Nudo 2 (El amor):</b> Segundo nudo fuera ❤️ Me encanta cada detalle de ti, tu acento, tu forma de ser y todas las maneras bonitas de mostrarme tu cariño.",
@@ -1566,9 +1514,6 @@
             "<b>Nudo 4 (Nuestra Navidad y futuro):</b> ¡Último nudo desenredado! 🎄 Ya tenemos las luces listas para encender nuestro arbolito; en un futuro lo decoraremos juntos, con tu creatividad tan hermosa y con mi ayuda cada Navidad será un día mágico que lo viviremos siempre en nuestros corazones."
         ];
 
-        // ========================================================
-        // DATOS DE LAS 4 ESFERAS + LA ESTRELLA (DÍA 14 Y DÍA 25)
-        // ========================================================
         const ADORNOS_ARBOL = [
             {
                 id: 0,
@@ -1614,9 +1559,6 @@
             texto: "En la punta mas alta de nuestro arbolito va nuestro mayor sueño que volveremos realidad, nosotros dos abrazando a nuestra pequeña Aitana todo lo que estamos construyendo desde hoy es para llegar a este momento tan magico y esa vida soñada juntos con nuestra princesita hermosa TE AMO DEMASIADO MARIA FERNANDA, ATT: Alexis tu futuro esposo❤️👨‍👩‍👧"
         };
 
-        // ========================================================
-        // DATOS DE LAS CARTAS EN LA MEDIA DE MARÍA (DÍA 15)
-        // ========================================================
         const CARTA_ALEXIS_A_MARIA = "Feliz Navidad mi amor, gracias por ser la mejor mama para nuestra hija y cuidarnos a ambos tambien por hacer de esta Navidad la mas especial de nuestras vidas con tu amor y cariño para mi y para nuestra pequeña Aitana ❤️";
         const CARTA_AITANA_A_MAMA = "Mamá esta es mi primera Navidad y no podía pedir mejor regalo que tenerte a ti, le pedi ayuda a Papi para escribirte esta cartita gracias por cuidarme y amarme tanto estoy muy agradecida de los cuidados que me das y prometo en el futuro hacerte sentir orgullosa, eres la mejor Mamá del mundo te amamos mucho 👶💕";
 
@@ -1670,8 +1612,8 @@
             { 
                 dia: 17, 
                 sticker: "🍗", 
-                titulo: "Día 17: Cocinando en Familia 🏠", 
-                mensaje: "Otro día en nuestra casita ❤️ Hoy preparamos nuestra cena navideña juntos: aliña el <b>pavo</b> y mételo al horno, corta la <b>ensalada</b>, prepara las <b>papas</b> para nuestros 2 platos y mezcla en circulitos la <b>papilla de fresita de Aitana</b>.",
+                titulo: "Dia 17: Cocinando en Familia 🏠", 
+                mensaje: "Otro dia en nuestra casita ❤️ Hoy preparamos la cena juntos: desliza el alino en el <b>pavo</b> y al horno, corta la <b>ensalada</b>, mezcla la <b>papilla de fresita de Aitana</b> y prepara las <b>papas</b> para armar nuestros 2 platos.",
                 esDiaCocina: true
             },
             { dia: 18, sticker: "🍕", titulo: "Día 18: Cena romántica", mensaje: "Pidamos lo mismo de cenar hoy y comamos juntos frente a la cámara como si estuviéramos en el mismo restaurante." },
@@ -2850,7 +2792,7 @@
         };
 
         // ========================================================
-        // DÍA 17: COCINA NAVIDEÑA (PAVO + ENSALADA + PAPAS + PAPILLA DE FRESA)
+        // DIA 17: COCINA NAVIDENA (PAVO DESLIZANDO + ENSALADA + PAPILLA + PAPAS + ARMAR 2 PLATOS)
         // ========================================================
         const PAVO_ALINOS = [
             { id: 'mantequilla', label: '🧈 Mantequilla' },
@@ -2865,23 +2807,125 @@
             { id: 'pepino', emoji: '🥒', nombre: 'Pepino' }
         ];
 
-        let kitchenTab = 'pavo'; // 'pavo' | 'ensalada' | 'papas' | 'papilla'
-        let pavoAlinos = JSON.parse(localStorage.getItem('pavoAlinos_v3')) || {};
-        let pavoStage = localStorage.getItem('pavoStage_v3') || 'season'; // 'season' | 'baking' | 'done'
+        const PLATE_ITEMS_LIST = [
+            { id: 'pavo', emoji: '🍗', label: 'Pavo' },
+            { id: 'ensalada', emoji: '🥗', label: 'Ensalada' },
+            { id: 'papas', emoji: '🥔', label: 'Papas' }
+        ];
+
+        let kitchenTab = 'pavo'; // 'pavo' | 'ensalada' | 'papilla' | 'papas'
+        let pavoAlinos = JSON.parse(localStorage.getItem('pavoAlinos_v4')) || {};
+        let pavoStage = localStorage.getItem('pavoStage_v4') || 'season'; // 'season' | 'baking' | 'done'
+        let activeAlinoIdx = 0;
+        let alinoRubProgress = 0;
         let bakeTimer = null;
         let bakeSecondsLeft = 5;
 
         let saladCuts = JSON.parse(localStorage.getItem('saladCuts_v1')) || { lechuga: 0, tomate: 0, pepino: 0 };
         let activeSaladIdx = 0;
 
-        let potatoStage = localStorage.getItem('potatoStage_v1') || 'cut'; // 'cut' | 'cook' | 'plates'
+        let potatoStage = localStorage.getItem('potatoStage_v2') || 'cut'; // 'cut' | 'cook' | 'plates'
         let potatoCuts = JSON.parse(localStorage.getItem('potatoCuts_v1')) || 0;
         let potatoCookTimer = null;
         let potatoSecondsLeft = 5;
-        let platesServed = JSON.parse(localStorage.getItem('platesServed_v1')) || { alexis: false, maria: false };
+
+        let plateItems = JSON.parse(localStorage.getItem('plateItems_v1')) || {
+            alexis: { pavo: false, ensalada: false, papas: false },
+            maria: { pavo: false, ensalada: false, papas: false }
+        };
 
         let papillaProgress = JSON.parse(localStorage.getItem('papillaFresa_v1')) || 0;
         let spoonAngle = 0;
+
+        function attachSeasonCanvas() {
+            const canvas = document.getElementById('season-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const getNextIdx = () => PAVO_ALINOS.findIndex(a => !pavoAlinos[a.id]);
+            let nextIdx = getNextIdx();
+            if (nextIdx === -1) nextIdx = 0;
+            activeAlinoIdx = nextIdx;
+
+            const drawTurkey = (rubbing) => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#e5e7eb';
+                ctx.strokeStyle = '#9ca3af';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.roundRect(22, 118, 216, 38, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.font = '86px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('🍗', 130, 86);
+
+                if (rubbing) {
+                    ctx.fillStyle = 'rgba(255, 195, 0, 0.35)';
+                    ctx.beginPath();
+                    ctx.arc(rubbing.x, rubbing.y, 18, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                let badgeX = 50;
+                PAVO_ALINOS.forEach(a => {
+                    if (pavoAlinos[a.id]) {
+                        ctx.font = '20px Arial';
+                        ctx.fillText(a.label.split(' ')[0], badgeX, 26);
+                        badgeX += 52;
+                    }
+                });
+            };
+
+            drawTurkey(null);
+            let isRubbing = false;
+            let lastPos = null;
+
+            const getPos = (cx, cy) => {
+                const r = canvas.getBoundingClientRect();
+                return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) };
+            };
+
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                if (getNextIdx() === -1) return;
+                isRubbing = true;
+                lastPos = getPos(e.clientX, e.clientY);
+                drawTurkey(lastPos);
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isRubbing || getNextIdx() === -1) return;
+                e.preventDefault();
+                const cur = getPos(e.clientX, e.clientY);
+                if (lastPos) {
+                    const dist = Math.hypot(cur.x - lastPos.x, cur.y - lastPos.y);
+                    alinoRubProgress += dist;
+                    drawTurkey(cur);
+                    const pctEl = document.getElementById('season-pct');
+                    const pct = Math.min(100, Math.round((alinoRubProgress / 240) * 100));
+                    if (pctEl) pctEl.textContent = `Untando ${PAVO_ALINOS[activeAlinoIdx].label}: ${pct}%`;
+
+                    if (alinoRubProgress >= 240) {
+                        isRubbing = false;
+                        alinoRubProgress = 0;
+                        pavoAlinos[PAVO_ALINOS[activeAlinoIdx].id] = true;
+                        localStorage.setItem('pavoAlinos_v4', JSON.stringify(pavoAlinos));
+                        const d17 = diasDiciembre.find(d => d.dia === 17);
+                        renderCocinaUI(d17.mensaje);
+                        return;
+                    }
+                }
+                lastPos = cur;
+            });
+
+            const stop = () => { isRubbing = false; lastPos = null; drawTurkey(null); };
+            canvas.addEventListener('pointerup', stop);
+            canvas.addEventListener('pointercancel', stop);
+            canvas.addEventListener('pointerleave', stop);
+        }
 
         function attachCutCanvas(targetType) {
             const canvas = document.getElementById('cut-canvas');
@@ -3011,6 +3055,121 @@
             canvas.addEventListener('pointerleave', finish);
         }
 
+        function attachPlateDragCanvas() {
+            const canvas = document.getElementById('plate-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const sources = [
+                { id: 'pavo', emoji: '🍗', x: 56, y: 34 },
+                { id: 'ensalada', emoji: '🥗', x: 145, y: 34 },
+                { id: 'papas', emoji: '🥔', x: 234, y: 34 }
+            ];
+
+            const plates = [
+                { key: 'alexis', label: 'Alexis', x: 86, y: 128, r: 48 },
+                { key: 'maria', label: 'Maria', x: 204, y: 128, r: 48 }
+            ];
+
+            let dragging = null;
+            let dragPos = null;
+
+            const drawBoard = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Platos
+                plates.forEach(p => {
+                    const done = plateItems[p.key].pavo && plateItems[p.key].ensalada && plateItems[p.key].papas;
+                    ctx.fillStyle = done ? '#f0fff4' : '#ffffff';
+                    ctx.strokeStyle = done ? '#2b9348' : '#d4a373';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.font = 'bold 12px Poppins, Arial';
+                    ctx.fillStyle = '#713f12';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(p.label, p.x, p.y + 34);
+
+                    // Cosas ya servidas en el plato
+                    ctx.font = '22px Arial';
+                    if (plateItems[p.key].pavo) ctx.fillText('🍗', p.x - 16, p.y - 6);
+                    if (plateItems[p.key].ensalada) ctx.fillText('🥗', p.x + 16, p.y - 6);
+                    if (plateItems[p.key].papas) ctx.fillText('🥔', p.x, p.y + 12);
+                });
+
+                // Bandeja de fuentes arriba
+                ctx.fillStyle = 'rgba(255,255,255,0.8)';
+                ctx.beginPath();
+                ctx.roundRect(14, 10, 262, 48, 14);
+                ctx.fill();
+
+                sources.forEach(s => {
+                    const bothHaveIt = plateItems.alexis[s.id] && plateItems.maria[s.id];
+                    ctx.globalAlpha = bothHaveIt ? 0.35 : 1;
+                    ctx.font = '28px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(s.emoji, s.x, s.y);
+                    ctx.globalAlpha = 1;
+                });
+
+                if (dragging && dragPos) {
+                    ctx.font = '34px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(dragging.emoji, dragPos.x, dragPos.y);
+                }
+            };
+
+            drawBoard();
+
+            const getPos = (cx, cy) => {
+                const r = canvas.getBoundingClientRect();
+                return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) };
+            };
+
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                const pos = getPos(e.clientX, e.clientY);
+                const hit = sources.find(s => Math.hypot(pos.x - s.x, pos.y - s.y) < 30);
+                if (hit) {
+                    dragging = hit;
+                    dragPos = pos;
+                    drawBoard();
+                }
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                e.preventDefault();
+                dragPos = getPos(e.clientX, e.clientY);
+                drawBoard();
+            });
+
+            const finish = () => {
+                if (dragging && dragPos) {
+                    const targetPlate = plates.find(p => Math.hypot(dragPos.x - p.x, dragPos.y - p.y) <= p.r + 12);
+                    if (targetPlate) {
+                        plateItems[targetPlate.key][dragging.id] = true;
+                        localStorage.setItem('plateItems_v1', JSON.stringify(plateItems));
+                        const d17 = diasDiciembre.find(d => d.dia === 17);
+                        renderCocinaUI(d17.mensaje);
+                        return;
+                    }
+                }
+                dragging = null;
+                dragPos = null;
+                drawBoard();
+            };
+
+            canvas.addEventListener('pointerup', finish);
+            canvas.addEventListener('pointercancel', finish);
+            canvas.addEventListener('pointerleave', finish);
+        }
+
         function drawPapillaFresa(ctx, angle, progress) {
             ctx.clearRect(0, 0, 260, 190);
             const cx = 130, cy = 98;
@@ -3093,7 +3252,7 @@
                             const fill = document.getElementById('papilla-fill');
                             const pct = document.getElementById('papilla-pct');
                             if (fill) fill.style.width = `${papillaProgress}%`;
-                            if (pct) pct.textContent = papillaProgress >= 100 ? '🍓 ¡Papilla de fresita lista!' : `Mezclado: ${Math.round(papillaProgress)}%`;
+                            if (pct) pct.textContent = papillaProgress >= 100 ? '🍓 Papilla de fresita lista' : `Mezclado: ${Math.round(papillaProgress)}%`;
                             if (papillaProgress >= 100) {
                                 const d17 = diasDiciembre.find(d => d.dia === 17);
                                 renderCocinaUI(d17.mensaje);
@@ -3118,32 +3277,31 @@
             const pavoAllSeasoned = PAVO_ALINOS.every(a => pavoAlinos[a.id]);
             const pavoDone = pavoStage === 'done';
             const saladDone = SALAD_ITEMS.every(i => (saladCuts[i.id] || 0) >= 2);
-            const potatoesDone = potatoStage === 'plates' && platesServed.alexis && platesServed.maria;
             const papillaDone = papillaProgress >= 100;
+            const bothPlatesReady = ['alexis', 'maria'].every(k =>
+                PLATE_ITEMS_LIST.every(item => plateItems[k][item.id])
+            );
+            const potatoesDone = potatoStage === 'plates' && bothPlatesReady;
 
             let bodyHTML = '';
             let msgElla = '';
             let msgAitana = '';
+            let finalBannerHTML = '';
 
             if (kitchenTab === 'pavo') {
                 if (pavoStage === 'season') {
-                    const btns = PAVO_ALINOS.map(a => `
-                        <button class="season-btn ${pavoAlinos[a.id] ? 'added' : ''}" onclick="togglePavoAlino('${a.id}')">
-                            ${pavoAlinos[a.id] ? '✓ ' : '+ '}${a.label}
-                        </button>
-                    `).join('');
+                    const nextAlino = PAVO_ALINOS.find(a => !pavoAlinos[a.id]);
                     bodyHTML = `
                         <div class="turkey-stage">
-                            <span style="font-size:4.2rem;">🍗</span>
-                            <span style="font-size:0.82rem; font-weight:700; color:#6f3b11; background:rgba(255,255,255,0.88); padding:3px 12px; border-radius:10px; margin-top:6px;">
-                                Aliños listos: ${Object.keys(pavoAlinos).length} / ${PAVO_ALINOS.length}
+                            <canvas id="season-canvas" width="260" height="175"></canvas>
+                            <span id="season-pct" style="font-size:0.75rem; font-weight:700; color:#6f3b11; background:rgba(255,255,255,0.9); padding:2px 10px; border-radius:10px; z-index:5;">
+                                ${nextAlino ? `Desliza sobre el pavo para untar ${nextAlino.label}` : 'Todos los alinos listos'}
                             </span>
                         </div>
-                        <div class="seasoning-bar">${btns}</div>
-                        ${pavoAllSeasoned ? `<button class="oven-btn" onclick="startBakingTurkey()">🔥 Meter al horno</button>` : ''}
+                        ${pavoAllSeasoned ? `<button class="oven-btn" onclick="startBakingTurkey()">🔥 Meter al horno</button>` : `<span style="font-size:0.75rem; color:#6f3b11;">Alinos listos: ${Object.keys(pavoAlinos).length} / ${PAVO_ALINOS.length}</span>`}
                     `;
-                    msgElla = `<b>Para ti, mi amor:</b> Toca cada aliño para sazonar nuestro pavo juntos con tu toque tan especial ❤️`;
-                    msgAitana = `<b>👶 Para Aitana:</b> ¡Qué rico va a oler nuestra casita, princesita!`;
+                    msgElla = `<b>Para ti, mi amor:</b> Desliza tu dedito sobre el pavo para untarle cada alino con tu toque especial ❤️`;
+                    msgAitana = `<b>👶 Para Aitana:</b> Ya va a empezar a oler bien rico la casa.`;
                 } else if (pavoStage === 'baking') {
                     bodyHTML = `
                         <div class="turkey-stage baking">
@@ -3153,20 +3311,20 @@
                             </div>
                         </div>
                     `;
-                    msgElla = `<b>Para ti, mi amor:</b> Mientras se dora en el horno, te abrazo por detrás en la cocina y te doy un besito en la frente 💕`;
-                    msgAitana = `<b>👶 Para Aitana:</b> ¡Ya casi está listo, mi niña hermosa!`;
+                    msgElla = `<b>Para ti, mi amor:</b> Mientras se dora en el horno te abrazo por atras y te doy un besito en la frente 💕`;
+                    msgAitana = `<b>👶 Para Aitana:</b> Ya casi sale la cena, princesita.`;
                 } else {
                     bodyHTML = `
                         <div class="turkey-stage done">
                             <span style="font-size:4.5rem;">🍗✨</span>
                             <span style="font-size:0.85rem; font-weight:700; color:#2b9348; background:rgba(255,255,255,0.9); padding:4px 12px; border-radius:12px; margin-top:6px;">
-                                ¡Pavo doradito y perfecto!
+                                Pavo doradito y listo
                             </span>
                         </div>
                         <button class="zoom-btn" onclick="resetPavoGame()">🔄 Volver a preparar</button>
                     `;
-                    msgElla = `<b>Para ti, mi amor:</b> ¡Te quedó espectacular! Nada se compara con cocinar la Navidad contigo y soñar el día en que sea nuestra mesa real, esposa hermosa ❤️✨`;
-                    msgAitana = `<b>👶 Para Aitana:</b> ¡Papi y mami ya tienen listo el plato principal para celebrar en familia! 👨‍👩‍👧`;
+                    msgElla = `<b>Para ti, mi amor:</b> Te quedo buenisimo. Que ganas de que llegue el dia en que cocinemos asi de verdad en nuestra mesa, esposa hermosa ❤️✨`;
+                    msgAitana = `<b>👶 Para Aitana:</b> Papi y mami ya tienen listo el plato principal.`;
                 }
             } else if (kitchenTab === 'ensalada') {
                 if (!saladDone) {
@@ -3178,23 +3336,40 @@
                                 Cortando ${current.nombre} (${saladCuts[current.id] || 0}/2 cortes)
                             </span>
                         </div>
-                        <span style="font-size:0.75rem; color:#1b6b3a;">Desliza tu dedito sobre la línea roja para cortar 🔪</span>
+                        <span style="font-size:0.75rem; color:#1b6b3a;">Desliza tu dedito sobre la linea roja para cortar 🔪</span>
                     `;
-                    msgElla = `<b>Para ti, mi amor:</b> Qué bonito verte cortar cada ingrediente con tanto cuidado y amor para nuestra cena 💚`;
-                    msgAitana = `<b>👶 Para Aitana:</b> ¡Muy fresquita y colorida, igual que la sonrisa de mami!`;
+                    msgElla = `<b>Para ti, mi amor:</b> Me encanta verte cortar todo con tanto cuidado para nuestra cena 💚`;
+                    msgAitana = `<b>👶 Para Aitana:</b> Bien fresquita para acompanar el pavo.`;
                 } else {
                     bodyHTML = `
                         <div class="turkey-stage salad-bg done">
                             <span style="font-size:4.4rem;">🥗✨</span>
                             <span style="font-size:0.85rem; font-weight:700; color:#1b6b3a; background:rgba(255,255,255,0.92); padding:4px 12px; border-radius:12px; margin-top:6px;">
-                                ¡Ensalada fresca lista!
+                                Ensalada fresca lista
                             </span>
                         </div>
                     `;
-                    msgElla = `<b>Para ti, mi amor:</b> ¡Perfectamente cortada! Cada detalle que haces con tus manitas hace que nuestro hogar sea el lugar más cálido del mundo ❤️🥗`;
-                    msgAitana = `<b>👶 Para Aitana:</b> ¡Cuando crezcas un poquito más, mami te enseñará a preparar la mejor ensalada!`;
+                    msgElla = `<b>Para ti, mi amor:</b> Quedo perfecta. Cada detalle que haces con tus manitas hace nuestra casa mucho mas linda ❤️🥗`;
+                    msgAitana = `<b>👶 Para Aitana:</b> Cuando crezcas un poquito mami te ensena a hacer esta ensalada.`;
                 }
-            } else if (kitchenTab === 'papas') {
+            } else if (kitchenTab === 'papilla') {
+                bodyHTML = `
+                    <div class="turkey-stage papilla-bg ${papillaDone ? 'done' : ''}">
+                        <canvas id="papilla-canvas" width="260" height="190"></canvas>
+                        <span id="papilla-pct" style="font-size:0.75rem; font-weight:700; color:#c9184a; background:rgba(255,255,255,0.92); padding:2px 10px; border-radius:10px; z-index:5;">
+                            ${papillaDone ? '🍓 Papilla de fresita lista' : `Mezclado: ${Math.round(papillaProgress)}%`}
+                        </span>
+                    </div>
+                    <div class="turkey-progress-wrap" style="border-color:#ff4d6d;"><div id="papilla-fill" class="turkey-progress-fill" style="width:${papillaProgress}%;"></div></div>
+                    <span style="font-size:0.75rem; color:#c9184a;">Mueve tu dedito <b>en circulitos</b> sobre el plato para mezclarla 🍓🥄</span>
+                `;
+                msgElla = papillaDone
+                    ? `<b>Para ti, mi amor:</b> Que bonito verte mezclar con tanta paciencia su papilla de fresita. Eres y seras la mejor mama, gracias por tanto carino ❤️🍓`
+                    : `<b>Para ti, mi amor:</b> Mezcla despacito en circulitos hasta que la papilla de fresita quede bien suavecita para nuestra nina 💕`;
+                msgAitana = papillaDone
+                    ? `<b>👶 Para Aitana:</b> Ya esta lista tu papilla de fresita hecha por mami. Te amamos mucho 👶🎀💖`
+                    : `<b>👶 Para Aitana:</b> A mover la cucharita en circulitos para nuestra princesita.`;
+            } else {
                 if (potatoStage === 'cut') {
                     bodyHTML = `
                         <div class="turkey-stage potato-bg">
@@ -3207,8 +3382,8 @@
                             ? `<button class="oven-btn" onclick="startCookingPotatoes()">🍲 Cocinar papas (5s)</button>`
                             : `<span style="font-size:0.75rem; color:#713f12;">Desliza tu dedito sobre la papa para cortarla 🔪</span>`}
                     `;
-                    msgElla = `<b>Para ti, mi amor:</b> Ya casi están cortaditas las papas para acompañar nuestra cena navideña 💛`;
-                    msgAitana = `<b>👶 Para Aitana:</b> ¡Papi y mami haciendo equipo en la cocina!`;
+                    msgElla = `<b>Para ti, mi amor:</b> Ya casi estan cortaditas las papas para acompanar nuestra cena 💛`;
+                    msgAitana = `<b>👶 Para Aitana:</b> Papi y mami haciendo equipo en la cocina.`;
                 } else if (potatoStage === 'cook') {
                     bodyHTML = `
                         <div class="turkey-stage baking">
@@ -3218,48 +3393,25 @@
                             </div>
                         </div>
                     `;
-                    msgElla = `<b>Para ti, mi amor:</b> Ya se están ablandando bien ricas las papitas mientras te robo un abrazote en la cocina ❤️`;
-                    msgAitana = `<b>👶 Para Aitana:</b> ¡Unos segunditos más y servimos la cena!`;
+                    msgElla = `<b>Para ti, mi amor:</b> Ya se estan ablandando las papitas mientras te doy un abrazote ❤️`;
+                    msgAitana = `<b>👶 Para Aitana:</b> Unos segundos mas y preparamos los platos.`;
                 } else {
                     bodyHTML = `
                         <div class="turkey-stage potato-bg ${potatoesDone ? 'done' : ''}">
-                            <span style="font-size:0.82rem; font-weight:700; color:#713f12; background:rgba(255,255,255,0.9); padding:3px 12px; border-radius:10px;">
-                                ${potatoesDone ? '✨ ¡Los 2 platos están listos!' : 'Toca cada plato para servirlo 🍽️'}
+                            <canvas id="plate-canvas" width="290" height="186"></canvas>
+                            <span style="font-size:0.72rem; font-weight:700; color:#713f12; background:rgba(255,255,255,0.92); padding:2px 10px; border-radius:10px; z-index:5;">
+                                Desliza 🍗 🥗 🥔 hacia el plato de Alexis y Maria
                             </span>
-                            <div class="plates-row">
-                                <div class="plate-card ${platesServed.alexis ? 'served' : ''}" onclick="servePlate('alexis')">
-                                    <span style="font-size:2rem;">${platesServed.alexis ? '🍽️🥔' : '🍽️'}</span>
-                                    <strong style="font-size:0.72rem; color:#713f12;">Alexis</strong>
-                                </div>
-                                <div class="plate-card ${platesServed.maria ? 'served' : ''}" onclick="servePlate('maria')">
-                                    <span style="font-size:2rem;">${platesServed.maria ? '🍽️🥔' : '🍽️'}</span>
-                                    <strong style="font-size:0.72rem; color:#713f12;">María</strong>
-                                </div>
-                            </div>
                         </div>
                     `;
                     msgElla = potatoesDone
-                        ? `<b>Para ti, mi amor:</b> ¡Nuestros 2 platos servidos! No existe restaurante 5 estrellas que se compare con cenar frente a ti en nuestra propia casita ❤️✨`
-                        : `<b>Para ti, mi amor:</b> Sirve el plato de Alexis y el de María para completar nuestra cena en familia 💕`;
-                    msgAitana = `<b>👶 Para Aitana:</b> ¡Y ahora te toca tu papilla de fresita hecha con todo el amor del mundo! 🍓👶`;
+                        ? `<b>Para ti, mi amor:</b> Nuestros 2 platos armados. No hay restaurante que se compare con cenar frente a ti en nuestra propia casita ❤️✨`
+                        : `<b>Para ti, mi amor:</b> Desliza el pavo, la ensalada y las papas en cada plato para terminar nuestra cena 💕`;
+                    msgAitana = `<b>👶 Para Aitana:</b> Y tu ya tienes tu papilla de fresita lista para cenar con nosotros 🍓👶`;
+                    if (potatoesDone) {
+                        finalBannerHTML = `<div class="final-table-banner">Platos listos, ahora a preparar la mesa........</div>`;
+                    }
                 }
-            } else {
-                bodyHTML = `
-                    <div class="turkey-stage papilla-bg ${papillaDone ? 'done' : ''}">
-                        <canvas id="papilla-canvas" width="260" height="190"></canvas>
-                        <span id="papilla-pct" style="font-size:0.75rem; font-weight:700; color:#c9184a; background:rgba(255,255,255,0.92); padding:2px 10px; border-radius:10px; z-index:5;">
-                            ${papillaDone ? '🍓 ¡Papilla de fresita lista!' : `Mezclado: ${Math.round(papillaProgress)}%`}
-                        </span>
-                    </div>
-                    <div class="turkey-progress-wrap" style="border-color:#ff4d6d;"><div id="papilla-fill" class="turkey-progress-fill" style="width:${papillaProgress}%;"></div></div>
-                    <span style="font-size:0.75rem; color:#c9184a;">Mueve tu dedito <b>en circulitos</b> sobre el plato para mezclarla 🍓🥄</span>
-                `;
-                msgElla = papillaDone
-                    ? `<b>Para ti, mi amor:</b> ¡Qué dulzura verte mezclar con tanta paciencia su papilla de fresita! Eres y serás la mejor mamá del universo, gracias por llenar nuestra vida de tanta ternura ❤️🍓`
-                    : `<b>Para ti, mi amor:</b> Mezcla despacito en circulitos hasta que la papilla de fresita quede bien suavecita para nuestra niña 💕`;
-                msgAitana = papillaDone
-                    ? `<b>👶 Para Aitana:</b> ¡Mmm, qué rica papilla de fresita hecha por mami! Gracias por cuidarme y amarme tanto 👶🎀💖`
-                    : `<b>👶 Para Aitana:</b> ¡A mover la cucharita en circulitos para nuestra princesita!`;
             }
 
             document.getElementById('modal-body').innerHTML = `
@@ -3268,10 +3420,11 @@
                     <div class="kitchen-tabs">
                         <button class="kitchen-tab-btn ${kitchenTab === 'pavo' ? 'active' : ''} ${pavoDone ? 'done' : ''}" onclick="setKitchenTab('pavo')">${pavoDone ? '✓ ' : ''}🍗 Pavo</button>
                         <button class="kitchen-tab-btn ${kitchenTab === 'ensalada' ? 'active' : ''} ${saladDone ? 'done' : ''}" onclick="setKitchenTab('ensalada')">${saladDone ? '✓ ' : ''}🥗 Ensalada</button>
-                        <button class="kitchen-tab-btn ${kitchenTab === 'papas' ? 'active' : ''} ${potatoesDone ? 'done' : ''}" onclick="setKitchenTab('papas')">${potatoesDone ? '✓ ' : ''}🥔 Papas (2 platos)</button>
                         <button class="kitchen-tab-btn ${kitchenTab === 'papilla' ? 'active' : ''} ${papillaDone ? 'done' : ''}" onclick="setKitchenTab('papilla')">${papillaDone ? '✓ ' : ''}🍓 Papilla fresa</button>
+                        <button class="kitchen-tab-btn ${kitchenTab === 'papas' ? 'active' : ''} ${potatoesDone ? 'done' : ''}" onclick="setKitchenTab('papas')">${potatoesDone ? '✓ ' : ''}🥔 Papas (2 platos)</button>
                     </div>
                     ${bodyHTML}
+                    ${finalBannerHTML}
                     <div class="turkey-msg-box">
                         <div>${msgElla}</div>
                         <div class="turkey-msg-sub">${msgAitana}</div>
@@ -3279,8 +3432,10 @@
                 </div>
             `;
 
+            if (kitchenTab === 'pavo' && pavoStage === 'season') attachSeasonCanvas();
             if (kitchenTab === 'ensalada' && !saladDone) attachCutCanvas('salad');
             if (kitchenTab === 'papas' && potatoStage === 'cut') attachCutCanvas('potato');
+            if (kitchenTab === 'papas' && potatoStage === 'plates') attachPlateDragCanvas();
             if (kitchenTab === 'papilla') attachPapillaEvents();
         }
 
@@ -3290,17 +3445,10 @@
             renderCocinaUI(d17.mensaje);
         };
 
-        window.togglePavoAlino = function(id) {
-            pavoAlinos[id] = true;
-            localStorage.setItem('pavoAlinos_v3', JSON.stringify(pavoAlinos));
-            const d17 = diasDiciembre.find(d => d.dia === 17);
-            renderCocinaUI(d17.mensaje);
-        };
-
         window.startBakingTurkey = function() {
             pavoStage = 'baking';
             bakeSecondsLeft = 5;
-            localStorage.setItem('pavoStage_v3', 'baking');
+            localStorage.setItem('pavoStage_v4', 'baking');
             const d17 = diasDiciembre.find(d => d.dia === 17);
             renderCocinaUI(d17.mensaje);
 
@@ -3310,7 +3458,7 @@
                 if (bakeSecondsLeft <= 0) {
                     clearInterval(bakeTimer);
                     pavoStage = 'done';
-                    localStorage.setItem('pavoStage_v3', 'done');
+                    localStorage.setItem('pavoStage_v4', 'done');
                 }
                 const dia17 = diasDiciembre.find(d => d.dia === 17);
                 renderCocinaUI(dia17.mensaje);
@@ -3320,8 +3468,9 @@
         window.resetPavoGame = function() {
             pavoStage = 'season';
             pavoAlinos = {};
-            localStorage.setItem('pavoStage_v3', 'season');
-            localStorage.setItem('pavoAlinos_v3', '{}');
+            alinoRubProgress = 0;
+            localStorage.setItem('pavoStage_v4', 'season');
+            localStorage.setItem('pavoAlinos_v4', '{}');
             const d17 = diasDiciembre.find(d => d.dia === 17);
             renderCocinaUI(d17.mensaje);
         };
@@ -3329,7 +3478,7 @@
         window.startCookingPotatoes = function() {
             potatoStage = 'cook';
             potatoSecondsLeft = 5;
-            localStorage.setItem('potatoStage_v1', 'cook');
+            localStorage.setItem('potatoStage_v2', 'cook');
             const d17 = diasDiciembre.find(d => d.dia === 17);
             renderCocinaUI(d17.mensaje);
 
@@ -3339,18 +3488,11 @@
                 if (potatoSecondsLeft <= 0) {
                     clearInterval(potatoCookTimer);
                     potatoStage = 'plates';
-                    localStorage.setItem('potatoStage_v1', 'plates');
+                    localStorage.setItem('potatoStage_v2', 'plates');
                 }
                 const dia17 = diasDiciembre.find(d => d.dia === 17);
                 renderCocinaUI(dia17.mensaje);
             }, 1000);
-        };
-
-        window.servePlate = function(who) {
-            platesServed[who] = true;
-            localStorage.setItem('platesServed_v1', JSON.stringify(platesServed));
-            const d17 = diasDiciembre.find(d => d.dia === 17);
-            renderCocinaUI(d17.mensaje);
         };
 
         // ========================================================
