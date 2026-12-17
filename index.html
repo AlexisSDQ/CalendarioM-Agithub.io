@@ -1226,11 +1226,11 @@
             position: relative;
             width: 100%;
             max-width: 340px;
-            height: 230px;
+            height: 235px;
             margin: 0 auto 10px;
             border-radius: 18px;
             border: 3px solid #7f5539;
-            background: linear-gradient(180deg, #0d1b2a 0%, #1b263b 60%, #2d6a4f 60%, #1b4332 100%);
+            background: linear-gradient(180deg, #0d1b2a 0%, #1b263b 58%, #2d6a4f 58%, #1b4332 100%);
             overflow: hidden;
             box-shadow: inset 0 0 18px rgba(0,0,0,0.45);
             touch-action: none;
@@ -1238,7 +1238,7 @@
         }
 
         .pesebre-stage.lit-sky {
-            background: linear-gradient(180deg, #1b263b 0%, #415a77 58%, #2d6a4f 58%, #1b4332 100%);
+            background: linear-gradient(180deg, #1b263b 0%, #415a77 56%, #2d6a4f 56%, #1b4332 100%);
             box-shadow: 0 0 22px rgba(255, 209, 102, 0.65), inset 0 0 15px rgba(255, 235, 133, 0.25);
         }
 
@@ -1278,10 +1278,28 @@
             filter: drop-shadow(0 0 8px rgba(255, 209, 102, 0.9));
         }
 
-        .pesebre-piece-emoji {
-            font-size: 1.9rem;
-            line-height: 1;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
+        .pesebre-figure-svg {
+            width: 44px;
+            height: 54px;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+            display: block;
+        }
+
+        .pesebre-figure-svg.small {
+            width: 34px;
+            height: 42px;
+        }
+
+        .pesebre-figure-tag {
+            background: rgba(255,255,255,0.92);
+            color: #6f3b11;
+            font-size: 0.58rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 6px;
+            margin-top: -2px;
+            line-height: 1.1;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.25);
         }
 
         .pesebre-tray {
@@ -1302,7 +1320,7 @@
             border-radius: 12px;
             padding: 5px 8px;
             font-family: 'Poppins', sans-serif;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 600;
             color: #6f3b11;
             cursor: pointer;
@@ -1329,9 +1347,10 @@
             border-radius: 14px;
             padding: 10px 12px;
             margin-top: 8px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--texto);
-            line-height: 1.45;
+            line-height: 1.5;
+            text-align: left;
             animation: popIn 0.25s ease;
         }
 
@@ -2759,20 +2778,116 @@
         };
 
         // ========================================================
-        // DÍA 17: PESEBRE INTERACTIVO (ARRASTRAR + PINTAR ESTRELLAS)
+        // DÍA 17: PESEBRE INTERACTIVO (CUERPITOS TIERNOS + MENSAJES TUYOS)
         // ========================================================
+        function createCuteFigureSVG(id) {
+            const svgs = {
+                maria: `
+                    <svg class="pesebre-figure-svg" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="18" cy="18" rx="11" ry="12" fill="#457b9d"/>
+                        <path d="M9 40 Q18 18 27 40 Z" fill="#1d3557"/>
+                        <path d="M12 40 Q18 22 24 40 Z" fill="#a8dadc"/>
+                        <circle cx="18" cy="14" r="7" fill="#fcd5ce"/>
+                        <circle cx="15.5" cy="14" r="1.1" fill="#2b2b2b"/>
+                        <circle cx="20.5" cy="14" r="1.1" fill="#2b2b2b"/>
+                        <circle cx="14" cy="16" r="1.3" fill="#ff8fa3" opacity="0.7"/>
+                        <circle cx="22" cy="16" r="1.3" fill="#ff8fa3" opacity="0.7"/>
+                        <path d="M16 17.5 Q18 19 20 17.5" stroke="#9b111e" stroke-width="1" fill="none" stroke-linecap="round"/>
+                        <circle cx="18" cy="27" r="2.2" fill="#fcd5ce"/>
+                    </svg>`,
+                jose: `
+                    <svg class="pesebre-figure-svg" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 40 Q18 16 28 40 Z" fill="#7f5539"/>
+                        <path d="M12 40 Q18 21 24 40 Z" fill="#b08968"/>
+                        <line x1="29" y1="18" x2="29" y2="41" stroke="#582f0e" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="18" cy="14" r="7" fill="#f8c8b6"/>
+                        <path d="M11 11 Q18 4 25 11 Z" fill="#582f0e"/>
+                        <path d="M12 16 Q18 22 24 16 Q24 20 18 21 Q12 20 12 16 Z" fill="#582f0e"/>
+                        <circle cx="15.5" cy="13.5" r="1.1" fill="#2b2b2b"/>
+                        <circle cx="20.5" cy="13.5" r="1.1" fill="#2b2b2b"/>
+                    </svg>`,
+                alexis: `
+                    <svg class="pesebre-figure-svg" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 40 Q18 19 27 40 Z" fill="#d62828"/>
+                        <rect x="13" y="25" width="10" height="3" rx="1.5" fill="#ffffff"/>
+                        <circle cx="18" cy="14" r="7" fill="#f6c1a7"/>
+                        <path d="M11 12 Q18 4 25 12 Q22 9 18 9 Q14 9 11 12 Z" fill="#2b1d1d"/>
+                        <circle cx="15.5" cy="14" r="1.1" fill="#2b2b2b"/>
+                        <circle cx="20.5" cy="14" r="1.1" fill="#2b2b2b"/>
+                        <path d="M15.5 17.5 Q18 19.5 20.5 17.5" stroke="#9b111e" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                        <text x="18" y="34" font-size="7" text-anchor="middle" fill="#ffd166">♥</text>
+                    </svg>`,
+                maria_esposa: `
+                    <svg class="pesebre-figure-svg" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="18" cy="16" rx="8.5" ry="10" fill="#3a2318"/>
+                        <path d="M9 40 Q18 19 27 40 Z" fill="#ff5c8a"/>
+                        <rect x="13" y="25" width="10" height="2.5" rx="1.2" fill="#ffd166"/>
+                        <circle cx="18" cy="14" r="6.8" fill="#fcd5ce"/>
+                        <circle cx="15.5" cy="14" r="1.1" fill="#2b2b2b"/>
+                        <circle cx="20.5" cy="14" r="1.1" fill="#2b2b2b"/>
+                        <circle cx="13.8" cy="15.8" r="1.3" fill="#ff8fa3" opacity="0.8"/>
+                        <circle cx="22.2" cy="15.8" r="1.3" fill="#ff8fa3" opacity="0.8"/>
+                        <path d="M15.8 17.3 Q18 19 20.2 17.3" stroke="#9b111e" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                        <text x="18" y="34" font-size="7" text-anchor="middle" fill="#fff">♥</text>
+                    </svg>`,
+                aitana: `
+                    <svg class="pesebre-figure-svg small" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11 40 Q18 22 25 40 Z" fill="#ff8fa3"/>
+                        <circle cx="18" cy="18" r="6.5" fill="#ffe5d9"/>
+                        <path d="M13 13 Q18 8 23 13" fill="#4a2c2a"/>
+                        <circle cx="18" cy="11" r="2.2" fill="#ffd166"/>
+                        <circle cx="15.8" cy="18" r="1" fill="#2b2b2b"/>
+                        <circle cx="20.2" cy="18" r="1" fill="#2b2b2b"/>
+                        <circle cx="14.2" cy="19.6" r="1.2" fill="#ff5c8a" opacity="0.65"/>
+                        <circle cx="21.8" cy="19.6" r="1.2" fill="#ff5c8a" opacity="0.65"/>
+                        <path d="M16.2 21 Q18 22.4 19.8 21" stroke="#9b111e" stroke-width="1" fill="none" stroke-linecap="round"/>
+                    </svg>`,
+                vaca: `
+                    <svg class="pesebre-figure-svg small" viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="20" cy="23" rx="13" ry="8" fill="#fff8f0" stroke="#333" stroke-width="1"/>
+                        <circle cx="16" cy="21" r="3" fill="#333"/>
+                        <circle cx="25" cy="24" r="2.5" fill="#333"/>
+                        <rect x="12" y="29" width="3" height="5" fill="#fff8f0"/>
+                        <rect x="25" y="29" width="3" height="5" fill="#fff8f0"/>
+                        <circle cx="11" cy="16" r="6" fill="#fff8f0" stroke="#333" stroke-width="1"/>
+                        <ellipse cx="9" cy="18" rx="4.2" ry="2.6" fill="#ffb3c6"/>
+                        <circle cx="9.5" cy="14.5" r="1" fill="#2b2b2b"/>
+                        <circle cx="13" cy="14.5" r="1" fill="#2b2b2b"/>
+                        <polygon points="8,11 6,7 11,10" fill="#e9c46a"/>
+                        <polygon points="14,11 16,7 11,10" fill="#e9c46a"/>
+                    </svg>`,
+                burro: `
+                    <svg class="pesebre-figure-svg small" viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="20" cy="23" rx="12" ry="7.5" fill="#8d99ae"/>
+                        <rect x="13" y="29" width="3" height="5" fill="#6c757d"/>
+                        <rect x="24" y="29" width="3" height="5" fill="#6c757d"/>
+                        <circle cx="28" cy="16" r="5.5" fill="#8d99ae"/>
+                        <ellipse cx="26" cy="9" rx="1.6" ry="4.5" fill="#6c757d" transform="rotate(-12 26 9)"/>
+                        <ellipse cx="30" cy="9" rx="1.6" ry="4.5" fill="#6c757d" transform="rotate(12 30 9)"/>
+                        <ellipse cx="31" cy="18" rx="3.4" ry="2.2" fill="#e5e5e5"/>
+                        <circle cx="27" cy="14.5" r="0.9" fill="#2b2b2b"/>
+                    </svg>`,
+                estrella: `
+                    <svg class="pesebre-figure-svg small" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="20,2 24.5,14 38,14 27,22 31,35 20,27 9,35 13,22 2,14 15.5,14" fill="#ffd166" stroke="#fb8500" stroke-width="1.5"/>
+                        <circle cx="20" cy="19" r="4.5" fill="#fff3b0"/>
+                    </svg>`
+            };
+            return svgs[id] || '';
+        }
+
         const PESEBRE_PIECES = [
-            { id: 'maria', label: 'María', emoji: '👩🏻', defaultX: 40, defaultY: 68, msg: "<b>Virgen María:</b> El corazón y la dulzura del hogar, así como tú eres la luz de nuestra casita y de nuestra princesa Aitana ❤️" },
-            { id: 'jose', label: 'José', emoji: '🧔🏻', defaultX: 60, defaultY: 66, msg: "<b>San José:</b> Siempre cuidando y protegiendo a su familia con amor leal, así como prometo cuidarte siempre a ti y a nuestra bebita 🤍" },
-            { id: 'vaca', label: 'Vaca', emoji: '🐄', defaultX: 22, defaultY: 74, msg: "<b>La Vaquita:</b> Para que nuestra casita nunca falte de calorcito, paz y comida rica hecha con amor 🥛✨" },
-            { id: 'burro', label: 'Burrito', emoji: '🫏', defaultX: 78, defaultY: 74, msg: "<b>El Burrito:</b> Compañero fiel en cada camino largo, igual que nosotros caminando juntos pase lo que pase 💕" },
-            { id: 'pastor', label: 'Pastor', emoji: '🧑🏽‍🌾', defaultX: 16, defaultY: 85, msg: "<b>El Pastorcito:</b> Trayendo alegría sencilla y buenos deseos a nuestra puerta desde cualquier rincón 🌿" },
-            { id: 'oveja', label: 'Oveja', emoji: '🐑', defaultX: 30, defaultY: 87, msg: "<b>La Ovejita:</b> Tierna y suavecita, como las risas de nuestra Aitana cuando nos toque cargarla 👶💕" },
-            { id: 'reyes', label: '3 Reyes', emoji: '👑', defaultX: 82, defaultY: 86, msg: "<b>Los 3 Reyes Magos:</b> No importan los kilómetros ni la distancia, el amor siempre encuentra el camino para llegar a casa 🎁" },
-            { id: 'estrella', label: 'Estrella', emoji: '🌟', defaultX: 50, defaultY: 16, msg: "<b>🌟 ¡La Estrella de Belén!:</b> Todo el cielo se ilumina sobre nuestro pesebre. Y la cunita en el centro queda lista y calientita para el 24 a medianoche ❤️" }
+            { id: 'alexis', label: 'Alexis', short: 'Yo', defaultX: 18, defaultY: 79, msg: "<b>Yo (Alexis):</b> Aquí estoy contigo en nuestra casita, mirándote sonreír mientras armamos el pesebre. Prometo cuidarte y amarte siempre, esposa hermosa ❤️" },
+            { id: 'maria_esposa', label: 'María', short: 'Tú', defaultX: 30, defaultY: 80, msg: "<b>Tú (María):</b> Mi esposa preciosa, la dueña de mi corazón y la que le da calorcito y magia a cada rincón de nuestro hogar 💕" },
+            { id: 'aitana', label: 'Aitana', short: 'Aitana', defaultX: 24, defaultY: 89, msg: "<b>Nuestra pequeña Aitana:</b> Chiquitita y curiosa viendo todas las figuritas y las luces del pesebre con nosotros. Todo lo que sueño es llegar a este momento con las dos 👶🎀" },
+            { id: 'maria', label: 'Virgen', short: 'Virgen', defaultX: 43, defaultY: 66, msg: "<b>Virgen María:</b> La colocamos con mucho amor pidiéndole que siempre bendiga y proteja nuestra familia ❤️" },
+            { id: 'jose', label: 'San José', short: 'José', defaultX: 57, defaultY: 65, msg: "<b>San José:</b> Ejemplo de amor leal y trabajador, así como quiero ser siempre para ti y para nuestra princesa Aitana 🤍" },
+            { id: 'vaca', label: 'Vaquita', short: 'Vaca', defaultX: 74, defaultY: 75, msg: "<b>La Vaquita:</b> Para que en nuestro hogar nunca falte la paz, el calorcito ni la comida rica hecha con amor 🥛✨" },
+            { id: 'burro', label: 'Burrito', short: 'Burro', defaultX: 84, defaultY: 85, msg: "<b>El Burrito:</b> Compañero fiel en el camino, igual que tú y yo caminando juntos pase lo que pase 💕" },
+            { id: 'estrella', label: 'Estrella', short: 'Estrella', defaultX: 50, defaultY: 16, msg: "<b>🌟 La Estrella de Belén:</b> ¡Todo el cielo se ilumina sobre nuestro pesebre! Y la cunita en el centro queda lista para esperar al Niño Jesús el 24 a medianoche, con nosotros tres juntos ❤️👨‍👩‍👧" }
         ];
 
-        let pesebreState = JSON.parse(localStorage.getItem('pesebreState_v1')) || {
+        let pesebreState = JSON.parse(localStorage.getItem('pesebreState_v2')) || {
             placed: {},
             stars: []
         };
@@ -2781,20 +2896,19 @@
 
         function createPesebreBgSVG() {
             return `
-                <svg class="pesebre-bg-svg" viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
-                    <polygon points="45,105 170,40 295,105" fill="#7f5539"/>
-                    <polygon points="55,105 170,50 285,105" fill="#582f0e"/>
-                    <polygon points="35,107 170,34 305,107 295,112 170,44 45,112" fill="#e9c46a"/>
-
-                    <rect x="65" y="102" width="12" height="90" fill="#7f5539"/>
-                    <rect x="263" y="102" width="12" height="90" fill="#7f5539"/>
-                    <rect x="65" y="102" width="4" height="90" fill="#9c6644"/>
-                    <rect x="263" y="102" width="4" height="90" fill="#9c6644"/>
-
-                    <rect x="148" y="176" width="44" height="10" rx="4" fill="#e9c46a"/>
-                    <rect x="144" y="170" width="52" height="8" rx="4" fill="#f4a261"/>
-                    <line x1="150" y1="184" x2="145" y2="194" stroke="#582f0e" stroke-width="4"/>
-                    <line x1="190" y1="184" x2="195" y2="194" stroke="#582f0e" stroke-width="4"/>
+                <svg class="pesebre-bg-svg" viewBox="0 0 340 235" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="45,106 170,40 295,106" fill="#7f5539"/>
+                    <polygon points="55,106 170,50 285,106" fill="#582f0e"/>
+                    <polygon points="35,108 170,34 305,108 295,113 170,44 45,113" fill="#e9c46a"/>
+                    <rect x="65" y="103" width="12" height="90" fill="#7f5539"/>
+                    <rect x="263" y="103" width="12" height="90" fill="#7f5539"/>
+                    <rect x="65" y="103" width="4" height="90" fill="#9c6644"/>
+                    <rect x="263" y="103" width="4" height="90" fill="#9c6644"/>
+                    <!-- Cunita vacía de paja en el centro -->
+                    <rect x="148" y="178" width="44" height="10" rx="4" fill="#e9c46a"/>
+                    <rect x="144" y="172" width="52" height="8" rx="4" fill="#f4a261"/>
+                    <line x1="150" y1="186" x2="145" y2="196" stroke="#582f0e" stroke-width="4"/>
+                    <line x1="190" y1="186" x2="195" y2="196" stroke="#582f0e" stroke-width="4"/>
                 </svg>
             `;
         }
@@ -2812,7 +2926,8 @@
                 if (!pos) return '';
                 return `
                     <div class="pesebre-piece" data-piece-id="${p.id}" style="left:${pos.x}%; top:${pos.y}%;" title="Arrástrame">
-                        <span class="pesebre-piece-emoji">${p.emoji}</span>
+                        ${createCuteFigureSVG(p.id)}
+                        <span class="pesebre-figure-tag">${p.short}</span>
                     </div>
                 `;
             }).join('');
@@ -2821,7 +2936,6 @@
                 const isPlaced = Boolean(pesebreState.placed[p.id]);
                 return `
                     <button class="pesebre-tray-btn ${isPlaced ? 'placed' : ''}" onclick="togglePesebrePiece('${p.id}')">
-                        <span>${p.emoji}</span>
                         <span>${isPlaced ? '✓' : '+'} ${p.label}</span>
                     </button>
                 `;
@@ -2849,7 +2963,7 @@
                     </div>
 
                     <span style="font-size:0.75rem; font-weight:600; color:#8c4a12;">
-                        Figuritas colocadas: ${placedCount} / ${PESEBRE_PIECES.length} ${pesebreMode === 'star' ? '• ¡Toca el cielo para poner estrellitas!' : '• ¡Arrastra cada figura donde quieras!'}
+                        Colocados: ${placedCount} / ${PESEBRE_PIECES.length} ${pesebreMode === 'star' ? '• ¡Toca el cielo para poner estrellitas!' : '• ¡Arrastra cada figura donde quieras!'}
                     </span>
 
                     <div class="pesebre-tray">
@@ -2876,7 +2990,7 @@
                     const x = Math.max(4, Math.min(96, ((e.clientX - rect.left) / rect.width) * 100));
                     const y = Math.max(5, Math.min(55, ((e.clientY - rect.top) / rect.height) * 100));
                     pesebreState.stars.push({ x, y });
-                    localStorage.setItem('pesebreState_v1', JSON.stringify(pesebreState));
+                    localStorage.setItem('pesebreState_v2', JSON.stringify(pesebreState));
                     const dia17 = diasDiciembre.find(d => d.dia === 17);
                     renderPesebreUI(dia17.mensaje);
                     return;
@@ -2909,7 +3023,7 @@
             const endDrag = () => {
                 if (!draggingId) return;
                 draggingId = null;
-                localStorage.setItem('pesebreState_v1', JSON.stringify(pesebreState));
+                localStorage.setItem('pesebreState_v2', JSON.stringify(pesebreState));
                 const dia17 = diasDiciembre.find(d => d.dia === 17);
                 renderPesebreUI(dia17.mensaje);
             };
@@ -2927,7 +3041,7 @@
             }
             lastPesebreMsg = info.msg;
             pesebreMode = 'move';
-            localStorage.setItem('pesebreState_v1', JSON.stringify(pesebreState));
+            localStorage.setItem('pesebreState_v2', JSON.stringify(pesebreState));
             const dia17 = diasDiciembre.find(d => d.dia === 17);
             renderPesebreUI(dia17.mensaje);
         };
@@ -2940,7 +3054,7 @@
 
         window.clearPesebreStars = function() {
             pesebreState.stars = [];
-            localStorage.setItem('pesebreState_v1', JSON.stringify(pesebreState));
+            localStorage.setItem('pesebreState_v2', JSON.stringify(pesebreState));
             const dia17 = diasDiciembre.find(d => d.dia === 17);
             renderPesebreUI(dia17.mensaje);
         };
