@@ -1220,146 +1220,206 @@
         }
 
         /* =========================================
-           ESTILOS PESEBRE INTERACTIVO (DÍA 17)
+           ESTILOS COCINA NAVIDEÑA EN FAMILIA (DÍA 17)
            ========================================= */
-        .pesebre-stage {
+        .kitchen-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .kitchen-tab-btn {
+            background: var(--blanco);
+            border: 2px solid #d4a373;
+            border-radius: 12px;
+            padding: 7px 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #6f3b11;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .kitchen-tab-btn.active {
+            background: #e76f51;
+            border-color: #9b111e;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .kitchen-tab-btn.done {
+            border-color: #2b9348;
+            color: #2b9348;
+        }
+
+        .kitchen-tab-btn.done.active {
+            background: #2b9348;
+            color: #fff;
+        }
+
+        .turkey-stage {
             position: relative;
             width: 100%;
             max-width: 340px;
             height: 235px;
             margin: 0 auto 10px;
             border-radius: 18px;
-            border: 3px solid #7f5539;
-            background: linear-gradient(180deg, #0d1b2a 0%, #1b263b 58%, #2d6a4f 58%, #1b4332 100%);
+            border: 3px solid #bc8050;
+            background: linear-gradient(180deg, #fff3e6 0%, #ffe0b5 60%, #d4a373 60%, #bc8050 100%);
             overflow: hidden;
-            box-shadow: inset 0 0 18px rgba(0,0,0,0.45);
-            touch-action: none;
-            transition: box-shadow 0.4s;
-        }
-
-        .pesebre-stage.lit-sky {
-            background: linear-gradient(180deg, #1b263b 0%, #415a77 56%, #2d6a4f 56%, #1b4332 100%);
-            box-shadow: 0 0 22px rgba(255, 209, 102, 0.65), inset 0 0 15px rgba(255, 235, 133, 0.25);
-        }
-
-        .pesebre-bg-svg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            image-rendering: pixelated;
-        }
-
-        .pesebre-star-dot {
-            position: absolute;
-            font-size: 0.75rem;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            animation: lightBlink 1.1s infinite alternate;
-        }
-
-        .pesebre-piece {
-            position: absolute;
-            cursor: grab;
-            user-select: none;
-            touch-action: none;
-            transform: translate(-50%, -50%);
-            z-index: 5;
-            transition: filter 0.2s;
+            box-shadow: inset 0 0 18px rgba(0,0,0,0.12);
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
+            touch-action: none;
         }
 
-        .pesebre-piece:active {
-            cursor: grabbing;
-            z-index: 15;
-            filter: drop-shadow(0 0 8px rgba(255, 209, 102, 0.9));
+        .turkey-stage.baking {
+            background: linear-gradient(180deg, #3d2c2e 0%, #2b1d1d 100%);
+            border-color: #f4a261;
+            box-shadow: 0 0 22px rgba(244, 162, 97, 0.65), inset 0 0 30px rgba(255, 111, 0, 0.35);
         }
 
-        .pesebre-figure-svg {
-            width: 44px;
-            height: 54px;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
-            display: block;
+        .turkey-stage.done {
+            background: linear-gradient(180deg, #fff8e6 0%, #ffe5b4 60%, #d4a373 60%, #a47148 100%);
+            border-color: #2b9348;
+            box-shadow: 0 0 22px rgba(255, 209, 102, 0.75);
         }
 
-        .pesebre-figure-svg.small {
-            width: 34px;
-            height: 42px;
+        .turkey-stage.papilla-bg {
+            background: linear-gradient(180deg, #fff0f5 0%, #ffe5ec 60%, #fcd5ce 60%, #f8ad9d 100%);
+            border-color: #ff8fa3;
         }
 
-        .pesebre-figure-tag {
-            background: rgba(255,255,255,0.92);
+        #turkey-canvas, #papilla-canvas {
+            cursor: crosshair;
+            touch-action: none;
+            z-index: 4;
+            border-radius: 14px;
+        }
+
+        .seasoning-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin: 8px 0;
+        }
+
+        .season-btn {
+            background: var(--blanco);
+            border: 2px solid #d4a373;
+            border-radius: 12px;
+            padding: 6px 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
             color: #6f3b11;
-            font-size: 0.58rem;
-            font-weight: 700;
-            padding: 1px 5px;
-            border-radius: 6px;
-            margin-top: -2px;
-            line-height: 1.1;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+            cursor: pointer;
+            transition: transform 0.15s, background 0.15s;
         }
 
-        .pesebre-tray {
+        .season-btn.active {
+            background: #e76f51;
+            border-color: #9b111e;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .ing-grid {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 6px;
             margin: 8px 0;
-            background: #fff8f0;
-            border: 2px dashed #bc8050;
-            border-radius: 14px;
-            padding: 8px;
         }
 
-        .pesebre-tray-btn {
+        .ing-btn {
             background: var(--blanco);
             border: 2px solid #d4a373;
-            border-radius: 12px;
-            padding: 5px 8px;
+            border-radius: 14px;
+            padding: 6px 10px;
             font-family: 'Poppins', sans-serif;
-            font-size: 0.74rem;
+            font-size: 0.76rem;
             font-weight: 600;
             color: #6f3b11;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 4px;
             transition: transform 0.15s, background 0.15s;
         }
 
-        .pesebre-tray-btn:hover {
-            transform: translateY(-2px);
-            background: #ffe8d6;
-        }
-
-        .pesebre-tray-btn.placed {
+        .ing-btn.added {
             background: #2b9348;
             border-color: #1b6b3a;
             color: #fff;
         }
 
-        .pesebre-msg-box {
+        .turkey-progress-wrap {
+            width: 86%;
+            height: 12px;
+            background: rgba(255,255,255,0.85);
+            border: 2px solid #bc8050;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 4px auto 8px;
+        }
+
+        .turkey-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f4a261, #e76f51, #2b9348);
+            transition: width 0.2s;
+        }
+
+        .oven-btn {
+            background: linear-gradient(135deg, #e76f51, #d62828);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 22px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(214, 40, 40, 0.35);
+            margin-top: 4px;
+            animation: popIn 0.25s ease;
+        }
+
+        .oven-door {
+            width: 210px;
+            height: 145px;
+            border: 6px solid #495057;
+            border-radius: 14px;
+            background: radial-gradient(circle, rgba(255,165,0,0.45) 0%, rgba(155,17,30,0.55) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset 0 0 24px rgba(255, 111, 0, 0.6);
+        }
+
+        .turkey-msg-box {
             background: var(--blanco);
             border: 2.5px solid #d4a373;
             border-radius: 14px;
-            padding: 10px 12px;
+            padding: 11px 12px;
             margin-top: 8px;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             color: var(--texto);
             line-height: 1.5;
             text-align: left;
             animation: popIn 0.25s ease;
         }
 
-        .pesebre-mode-bar {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
+        .turkey-msg-sub {
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed #e6ccb2;
+            color: #b5179e;
+            font-size: 0.81rem;
         }
 
         footer {
@@ -1594,10 +1654,10 @@
             },
             { 
                 dia: 17, 
-                sticker: "🌟", 
-                titulo: "Día 17: Nuestro Pesebre en Casa 🏠", 
-                mensaje: "Imaginemos nuestra casita armando el pesebre juntos para enseñarle esta tradición a nuestra pequeña Aitana ❤️ Toca cada figurita para ponerla y <b>arrástrala con tu dedito</b> a donde quieras, ¡y también puedes pintar estrellitas en el cielo!",
-                esDiaPesebre: true
+                sticker: "🍗", 
+                titulo: "Día 17: Cocinando en Familia 🏠", 
+                mensaje: "Otro día en nuestra casita ❤️ Hoy preparamos nuestra cena navideña juntos: aliña el <b>pavo</b>, haz el <b>puré</b>, sirve el <b>chocolate caliente</b> y mezcla en circulitos la <b>papilla de nuestra pequeña Aitana</b>.",
+                esDiaCocina: true
             },
             { dia: 18, sticker: "🍕", titulo: "Día 18: Cena romántica", mensaje: "Pidamos lo mismo de cenar hoy y comamos juntos frente a la cámara como si estuviéramos en el mismo restaurante." },
             { dia: 19, sticker: "🦌", titulo: "Día 19: Ya casi es Navidad", mensaje: "Faltan muy pocos días para Navidad y mi corazón entero está contigo." },
@@ -2170,19 +2230,16 @@
 
                     <rect x="4" y="44" width="56" height="3" fill="#e6ccb2"/>
 
-                    <!-- Media 1: Alexis -->
                     <rect x="13" y="11" width="5" height="2" fill="#ffffff"/>
                     <rect x="13" y="13" width="5" height="6" fill="#d62828"/>
                     <rect x="11" y="17" width="7" height="3" fill="#d62828"/>
                     <rect x="11" y="17" width="2" height="3" fill="#ffffff"/>
 
-                    <!-- Media 2: María (Centro) -->
                     <rect x="29" y="11" width="6" height="2" fill="#ffd166"/>
                     <rect x="29" y="13" width="6" height="6" fill="#ff4d6d"/>
                     <rect x="27" y="17" width="8" height="3" fill="#ff4d6d"/>
                     <rect x="27" y="17" width="2" height="3" fill="#ffffff"/>
 
-                    <!-- Media 3: Aitana -->
                     <rect x="46" y="11" width="5" height="2" fill="#ffffff"/>
                     <rect x="46" y="13" width="5" height="6" fill="#ff8fa3"/>
                     <rect x="44" y="17" width="7" height="3" fill="#ff8fa3"/>
@@ -2778,285 +2835,414 @@
         };
 
         // ========================================================
-        // DÍA 17: PESEBRE INTERACTIVO (CUERPITOS TIERNOS + MENSAJES TUYOS)
+        // DÍA 17: COCINA NAVIDEÑA (PAVO + PURÉ + CHOCOLATE + PAPILLA)
         // ========================================================
-        function createCuteFigureSVG(id) {
-            const svgs = {
-                maria: `
-                    <svg class="pesebre-figure-svg" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="18" cy="18" rx="11" ry="12" fill="#457b9d"/>
-                        <path d="M9 40 Q18 18 27 40 Z" fill="#1d3557"/>
-                        <path d="M12 40 Q18 22 24 40 Z" fill="#a8dadc"/>
-                        <circle cx="18" cy="14" r="7" fill="#fcd5ce"/>
-                        <circle cx="15.5" cy="14" r="1.1" fill="#2b2b2b"/>
-                        <circle cx="20.5" cy="14" r="1.1" fill="#2b2b2b"/>
-                        <circle cx="14" cy="16" r="1.3" fill="#ff8fa3" opacity="0.7"/>
-                        <circle cx="22" cy="16" r="1.3" fill="#ff8fa3" opacity="0.7"/>
-                        <path d="M16 17.5 Q18 19 20 17.5" stroke="#9b111e" stroke-width="1" fill="none" stroke-linecap="round"/>
-                        <circle cx="18" cy="27" r="2.2" fill="#fcd5ce"/>
-                    </svg>`,
-                jose: `
-                    <svg class="pesebre-figure-svg" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M8 40 Q18 16 28 40 Z" fill="#7f5539"/>
-                        <path d="M12 40 Q18 21 24 40 Z" fill="#b08968"/>
-                        <line x1="29" y1="18" x2="29" y2="41" stroke="#582f0e" stroke-width="2.5" stroke-linecap="round"/>
-                        <circle cx="18" cy="14" r="7" fill="#f8c8b6"/>
-                        <path d="M11 11 Q18 4 25 11 Z" fill="#582f0e"/>
-                        <path d="M12 16 Q18 22 24 16 Q24 20 18 21 Q12 20 12 16 Z" fill="#582f0e"/>
-                        <circle cx="15.5" cy="13.5" r="1.1" fill="#2b2b2b"/>
-                        <circle cx="20.5" cy="13.5" r="1.1" fill="#2b2b2b"/>
-                    </svg>`,
-                alexis: `
-                    <svg class="pesebre-figure-svg" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9 40 Q18 19 27 40 Z" fill="#d62828"/>
-                        <rect x="13" y="25" width="10" height="3" rx="1.5" fill="#ffffff"/>
-                        <circle cx="18" cy="14" r="7" fill="#f6c1a7"/>
-                        <path d="M11 12 Q18 4 25 12 Q22 9 18 9 Q14 9 11 12 Z" fill="#2b1d1d"/>
-                        <circle cx="15.5" cy="14" r="1.1" fill="#2b2b2b"/>
-                        <circle cx="20.5" cy="14" r="1.1" fill="#2b2b2b"/>
-                        <path d="M15.5 17.5 Q18 19.5 20.5 17.5" stroke="#9b111e" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-                        <text x="18" y="34" font-size="7" text-anchor="middle" fill="#ffd166">♥</text>
-                    </svg>`,
-                maria_esposa: `
-                    <svg class="pesebre-figure-svg" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="18" cy="16" rx="8.5" ry="10" fill="#3a2318"/>
-                        <path d="M9 40 Q18 19 27 40 Z" fill="#ff5c8a"/>
-                        <rect x="13" y="25" width="10" height="2.5" rx="1.2" fill="#ffd166"/>
-                        <circle cx="18" cy="14" r="6.8" fill="#fcd5ce"/>
-                        <circle cx="15.5" cy="14" r="1.1" fill="#2b2b2b"/>
-                        <circle cx="20.5" cy="14" r="1.1" fill="#2b2b2b"/>
-                        <circle cx="13.8" cy="15.8" r="1.3" fill="#ff8fa3" opacity="0.8"/>
-                        <circle cx="22.2" cy="15.8" r="1.3" fill="#ff8fa3" opacity="0.8"/>
-                        <path d="M15.8 17.3 Q18 19 20.2 17.3" stroke="#9b111e" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-                        <text x="18" y="34" font-size="7" text-anchor="middle" fill="#fff">♥</text>
-                    </svg>`,
-                aitana: `
-                    <svg class="pesebre-figure-svg small" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M11 40 Q18 22 25 40 Z" fill="#ff8fa3"/>
-                        <circle cx="18" cy="18" r="6.5" fill="#ffe5d9"/>
-                        <path d="M13 13 Q18 8 23 13" fill="#4a2c2a"/>
-                        <circle cx="18" cy="11" r="2.2" fill="#ffd166"/>
-                        <circle cx="15.8" cy="18" r="1" fill="#2b2b2b"/>
-                        <circle cx="20.2" cy="18" r="1" fill="#2b2b2b"/>
-                        <circle cx="14.2" cy="19.6" r="1.2" fill="#ff5c8a" opacity="0.65"/>
-                        <circle cx="21.8" cy="19.6" r="1.2" fill="#ff5c8a" opacity="0.65"/>
-                        <path d="M16.2 21 Q18 22.4 19.8 21" stroke="#9b111e" stroke-width="1" fill="none" stroke-linecap="round"/>
-                    </svg>`,
-                vaca: `
-                    <svg class="pesebre-figure-svg small" viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="20" cy="23" rx="13" ry="8" fill="#fff8f0" stroke="#333" stroke-width="1"/>
-                        <circle cx="16" cy="21" r="3" fill="#333"/>
-                        <circle cx="25" cy="24" r="2.5" fill="#333"/>
-                        <rect x="12" y="29" width="3" height="5" fill="#fff8f0"/>
-                        <rect x="25" y="29" width="3" height="5" fill="#fff8f0"/>
-                        <circle cx="11" cy="16" r="6" fill="#fff8f0" stroke="#333" stroke-width="1"/>
-                        <ellipse cx="9" cy="18" rx="4.2" ry="2.6" fill="#ffb3c6"/>
-                        <circle cx="9.5" cy="14.5" r="1" fill="#2b2b2b"/>
-                        <circle cx="13" cy="14.5" r="1" fill="#2b2b2b"/>
-                        <polygon points="8,11 6,7 11,10" fill="#e9c46a"/>
-                        <polygon points="14,11 16,7 11,10" fill="#e9c46a"/>
-                    </svg>`,
-                burro: `
-                    <svg class="pesebre-figure-svg small" viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="20" cy="23" rx="12" ry="7.5" fill="#8d99ae"/>
-                        <rect x="13" y="29" width="3" height="5" fill="#6c757d"/>
-                        <rect x="24" y="29" width="3" height="5" fill="#6c757d"/>
-                        <circle cx="28" cy="16" r="5.5" fill="#8d99ae"/>
-                        <ellipse cx="26" cy="9" rx="1.6" ry="4.5" fill="#6c757d" transform="rotate(-12 26 9)"/>
-                        <ellipse cx="30" cy="9" rx="1.6" ry="4.5" fill="#6c757d" transform="rotate(12 30 9)"/>
-                        <ellipse cx="31" cy="18" rx="3.4" ry="2.2" fill="#e5e5e5"/>
-                        <circle cx="27" cy="14.5" r="0.9" fill="#2b2b2b"/>
-                    </svg>`,
-                estrella: `
-                    <svg class="pesebre-figure-svg small" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-                        <polygon points="20,2 24.5,14 38,14 27,22 31,35 20,27 9,35 13,22 2,14 15.5,14" fill="#ffd166" stroke="#fb8500" stroke-width="1.5"/>
-                        <circle cx="20" cy="19" r="4.5" fill="#fff3b0"/>
-                    </svg>`
-            };
-            return svgs[id] || '';
-        }
-
-        const PESEBRE_PIECES = [
-            { id: 'alexis', label: 'Alexis', short: 'Yo', defaultX: 18, defaultY: 79, msg: "<b>Yo (Alexis):</b> Aquí estoy contigo en nuestra casita, mirándote sonreír mientras armamos el pesebre. Prometo cuidarte y amarte siempre, esposa hermosa ❤️" },
-            { id: 'maria_esposa', label: 'María', short: 'Tú', defaultX: 30, defaultY: 80, msg: "<b>Tú (María):</b> Mi esposa preciosa, la dueña de mi corazón y la que le da calorcito y magia a cada rincón de nuestro hogar 💕" },
-            { id: 'aitana', label: 'Aitana', short: 'Aitana', defaultX: 24, defaultY: 89, msg: "<b>Nuestra pequeña Aitana:</b> Chiquitita y curiosa viendo todas las figuritas y las luces del pesebre con nosotros. Todo lo que sueño es llegar a este momento con las dos 👶🎀" },
-            { id: 'maria', label: 'Virgen', short: 'Virgen', defaultX: 43, defaultY: 66, msg: "<b>Virgen María:</b> La colocamos con mucho amor pidiéndole que siempre bendiga y proteja nuestra familia ❤️" },
-            { id: 'jose', label: 'San José', short: 'José', defaultX: 57, defaultY: 65, msg: "<b>San José:</b> Ejemplo de amor leal y trabajador, así como quiero ser siempre para ti y para nuestra princesa Aitana 🤍" },
-            { id: 'vaca', label: 'Vaquita', short: 'Vaca', defaultX: 74, defaultY: 75, msg: "<b>La Vaquita:</b> Para que en nuestro hogar nunca falte la paz, el calorcito ni la comida rica hecha con amor 🥛✨" },
-            { id: 'burro', label: 'Burrito', short: 'Burro', defaultX: 84, defaultY: 85, msg: "<b>El Burrito:</b> Compañero fiel en el camino, igual que tú y yo caminando juntos pase lo que pase 💕" },
-            { id: 'estrella', label: 'Estrella', short: 'Estrella', defaultX: 50, defaultY: 16, msg: "<b>🌟 La Estrella de Belén:</b> ¡Todo el cielo se ilumina sobre nuestro pesebre! Y la cunita en el centro queda lista para esperar al Niño Jesús el 24 a medianoche, con nosotros tres juntos ❤️👨‍👩‍👧" }
+        const SEASONINGS = [
+            { id: 'mantequilla', label: '🧈 Mantequilla', color: 'rgba(255, 225, 105, 0.72)' },
+            { id: 'ajo', label: '🧄 Ajo/Sal', color: 'rgba(255, 250, 235, 0.85)' },
+            { id: 'hierbas', label: '🌿 Hierbas', color: 'rgba(64, 145, 108, 0.78)' },
+            { id: 'salsa', label: '🌶️ Adobo', color: 'rgba(214, 40, 40, 0.65)' }
         ];
 
-        let pesebreState = JSON.parse(localStorage.getItem('pesebreState_v2')) || {
-            placed: {},
-            stars: []
-        };
-        let pesebreMode = 'move';
-        let lastPesebreMsg = '';
+        const PURE_INGS = [
+            { id: 'papa', label: '🥔 Papas' },
+            { id: 'mantequilla', label: '🧈 Mantequilla' },
+            { id: 'leche', label: '🥛 Leche' },
+            { id: 'queso', label: '🧀 Queso' },
+            { id: 'sal', label: '🧂 Salecita' }
+        ];
 
-        function createPesebreBgSVG() {
-            return `
-                <svg class="pesebre-bg-svg" viewBox="0 0 340 235" xmlns="http://www.w3.org/2000/svg">
-                    <polygon points="45,106 170,40 295,106" fill="#7f5539"/>
-                    <polygon points="55,106 170,50 285,106" fill="#582f0e"/>
-                    <polygon points="35,108 170,34 305,108 295,113 170,44 45,113" fill="#e9c46a"/>
-                    <rect x="65" y="103" width="12" height="90" fill="#7f5539"/>
-                    <rect x="263" y="103" width="12" height="90" fill="#7f5539"/>
-                    <rect x="65" y="103" width="4" height="90" fill="#9c6644"/>
-                    <rect x="263" y="103" width="4" height="90" fill="#9c6644"/>
-                    <!-- Cunita vacía de paja en el centro -->
-                    <rect x="148" y="178" width="44" height="10" rx="4" fill="#e9c46a"/>
-                    <rect x="144" y="172" width="52" height="8" rx="4" fill="#f4a261"/>
-                    <line x1="150" y1="186" x2="145" y2="196" stroke="#582f0e" stroke-width="4"/>
-                    <line x1="190" y1="186" x2="195" y2="196" stroke="#582f0e" stroke-width="4"/>
-                </svg>
-            `;
+        const CHOCO_INGS = [
+            { id: 'leche', label: '🥛 Leche tibia' },
+            { id: 'cacao', label: '🍫 Chocolate' },
+            { id: 'malva', label: '☁️ Malvaviscos' },
+            { id: 'canela', label: '✨ Canela' }
+        ];
+
+        let kitchenTab = 'pavo'; // 'pavo' | 'pure' | 'choco' | 'papilla'
+        let activeSeasoning = SEASONINGS[0];
+        let pavoStage = localStorage.getItem('pavoStage_v2') || 'season';
+        let pavoProgress = JSON.parse(localStorage.getItem('pavoProgress_v2')) || 0;
+        let pavoDots = [];
+        let bakeTimer = null;
+        let bakeSecondsLeft = 5;
+
+        let pureAdded = JSON.parse(localStorage.getItem('pureAdded_v1')) || {};
+        let chocoAdded = JSON.parse(localStorage.getItem('chocoAdded_v1')) || {};
+        let papillaProgress = JSON.parse(localStorage.getItem('papillaProgress_v1')) || 0;
+        let spoonAngle = 0;
+
+        function drawBaseTurkey(ctx, isRoasted) {
+            ctx.clearRect(0, 0, 280, 195);
+            ctx.fillStyle = '#adb5bd';
+            ctx.strokeStyle = '#6c757d';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.ellipse(140, 142, 118, 34, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            const bodyColor = isRoasted ? '#b5651d' : '#f4d3b6';
+            const shadeColor = isRoasted ? '#7f3f0f' : '#e0b18c';
+
+            ctx.fillStyle = bodyColor;
+            ctx.strokeStyle = shadeColor;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.ellipse(80, 128, 34, 18, -0.35, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.ellipse(200, 128, 34, 18, 0.35, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(42, 122, 16, 8);
+            ctx.fillRect(222, 122, 16, 8);
+
+            ctx.fillStyle = bodyColor;
+            ctx.beginPath();
+            ctx.ellipse(140, 108, 72, 48, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = isRoasted ? 'rgba(255, 210, 130, 0.35)' : 'rgba(255, 255, 255, 0.38)';
+            ctx.beginPath();
+            ctx.ellipse(128, 86, 40, 18, -0.15, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (isRoasted) {
+                ctx.font = '22px Arial';
+                ctx.fillText('✨', 58, 72);
+                ctx.fillText('✨', 202, 72);
+                ctx.fillText('🌿', 128, 156);
+            }
         }
 
-        function renderPesebreUI(baseMessage) {
-            const hasStar = Boolean(pesebreState.placed['estrella']);
-            const placedCount = Object.keys(pesebreState.placed).length;
+        function redrawTurkeyDots(ctx) {
+            pavoDots.forEach(d => {
+                ctx.fillStyle = d.color;
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
 
-            const starsHTML = pesebreState.stars.map(s => `
-                <span class="pesebre-star-dot" style="left:${s.x}%; top:${s.y}%;">✨</span>
-            `).join('');
+        function attachTurkeyEvents() {
+            const canvas = document.getElementById('turkey-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            drawBaseTurkey(ctx, false);
+            redrawTurkeyDots(ctx);
 
-            const piecesOnStageHTML = PESEBRE_PIECES.map(p => {
-                const pos = pesebreState.placed[p.id];
-                if (!pos) return '';
-                return `
-                    <div class="pesebre-piece" data-piece-id="${p.id}" style="left:${pos.x}%; top:${pos.y}%;" title="Arrástrame">
-                        ${createCuteFigureSVG(p.id)}
-                        <span class="pesebre-figure-tag">${p.short}</span>
+            let rubbing = false;
+            const rub = (clientX, clientY) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = (clientX - rect.left) * (canvas.width / rect.width);
+                const y = (clientY - rect.top) * (canvas.height / rect.height);
+                const dx = (x - 140) / 86;
+                const dy = (y - 110) / 56;
+                if (dx * dx + dy * dy <= 1.2) {
+                    pavoDots.push({
+                        x: x + (Math.random() * 14 - 7),
+                        y: y + (Math.random() * 14 - 7),
+                        r: activeSeasoning.id === 'hierbas' ? 3.2 : 8,
+                        color: activeSeasoning.color
+                    });
+                    if (pavoProgress < 100) {
+                        pavoProgress = Math.min(100, pavoProgress + 2.2);
+                        localStorage.setItem('pavoProgress_v2', JSON.stringify(pavoProgress));
+                        const fill = document.getElementById('turkey-fill');
+                        const pct = document.getElementById('turkey-pct');
+                        if (fill) fill.style.width = `${pavoProgress}%`;
+                        if (pct) pct.textContent = `Aliñado: ${Math.round(pavoProgress)}%`;
+                        if (pavoProgress >= 100) {
+                            const ovenWrap = document.getElementById('oven-btn-wrap');
+                            if (ovenWrap && !ovenWrap.innerHTML.trim()) {
+                                ovenWrap.innerHTML = `<button class="oven-btn" onclick="startBakingTurkey()">🔥 Meter al horno</button>`;
+                            }
+                        }
+                    }
+                    drawBaseTurkey(ctx, false);
+                    redrawTurkeyDots(ctx);
+                }
+            };
+
+            canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); rubbing = true; rub(e.clientX, e.clientY); });
+            canvas.addEventListener('pointermove', (e) => { if (!rubbing) return; e.preventDefault(); rub(e.clientX, e.clientY); });
+            const stop = () => { rubbing = false; };
+            canvas.addEventListener('pointerup', stop);
+            canvas.addEventListener('pointercancel', stop);
+            canvas.addEventListener('pointerleave', stop);
+        }
+
+        function drawPapillaBowl(ctx, angle, progress) {
+            ctx.clearRect(0, 0, 260, 195);
+            const cx = 130, cy = 100;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#ff8fa3';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 68, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = progress >= 100 ? '#f4a261' : '#f8c27b';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = progress >= 100 ? 'rgba(255,255,255,0.6)' : 'rgba(231,111,81,0.45)';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            for (let i = 0; i < 3; i++) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, 18 + i * 13, angle + i * 1.4, angle + i * 1.4 + 2.1);
+                ctx.stroke();
+            }
+
+            const sx = cx + Math.cos(angle) * 34;
+            const sy = cy + Math.sin(angle) * 34;
+            ctx.strokeStyle = '#ff5c8a';
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.lineTo(sx + 48, sy - 46);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffb3c6';
+            ctx.beginPath();
+            ctx.ellipse(sx, sy, 12, 9, angle, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (progress >= 100) {
+                ctx.font = '24px Arial';
+                ctx.fillText('✨', 42, 48);
+                ctx.fillText('💖', 194, 48);
+            }
+        }
+
+        function attachPapillaEvents() {
+            const canvas = document.getElementById('papilla-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            drawPapillaBowl(ctx, spoonAngle, papillaProgress);
+
+            let stirring = false;
+            let lastAngle = null;
+
+            const stir = (clientX, clientY) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = (clientX - rect.left) * (canvas.width / rect.width) - 130;
+                const y = (clientY - rect.top) * (canvas.height / rect.height) - 100;
+                const currentAngle = Math.atan2(y, x);
+
+                if (lastAngle !== null) {
+                    let delta = currentAngle - lastAngle;
+                    if (delta > Math.PI) delta -= Math.PI * 2;
+                    if (delta < -Math.PI) delta += Math.PI * 2;
+                    if (Math.abs(delta) > 0.04) {
+                        spoonAngle = currentAngle;
+                        if (papillaProgress < 100) {
+                            papillaProgress = Math.min(100, papillaProgress + Math.abs(delta) * 7.5);
+                            localStorage.setItem('papillaProgress_v1', JSON.stringify(papillaProgress));
+                            const fill = document.getElementById('papilla-fill');
+                            const pct = document.getElementById('papilla-pct');
+                            if (fill) fill.style.width = `${papillaProgress}%`;
+                            if (pct) pct.textContent = papillaProgress >= 100 ? '✨ ¡Papilla lista para Aitana!' : `Mezclado: ${Math.round(papillaProgress)}%`;
+                        }
+                        drawPapillaBowl(ctx, spoonAngle, papillaProgress);
+                    }
+                }
+                lastAngle = currentAngle;
+            };
+
+            canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); stirring = true; lastAngle = null; stir(e.clientX, e.clientY); });
+            canvas.addEventListener('pointermove', (e) => { if (!stirring) return; e.preventDefault(); stir(e.clientX, e.clientY); });
+            const stop = () => { stirring = false; lastAngle = null; };
+            canvas.addEventListener('pointerup', stop);
+            canvas.addEventListener('pointercancel', stop);
+            canvas.addEventListener('pointerleave', stop);
+        }
+
+        function renderCocinaUI(baseMessage) {
+            const pavoDone = pavoStage === 'done';
+            const pureDone = Object.keys(pureAdded).length === PURE_INGS.length;
+            const chocoDone = Object.keys(chocoAdded).length === CHOCO_INGS.length;
+            const papillaDone = papillaProgress >= 100;
+
+            let bodyHTML = '';
+            let msgElla = '';
+            let msgAitana = '';
+
+            if (kitchenTab === 'pavo') {
+                if (pavoStage === 'season') {
+                    const btns = SEASONINGS.map(s => `
+                        <button class="season-btn ${activeSeasoning.id === s.id ? 'active' : ''}" onclick="selectSeasoning('${s.id}')">${s.label}</button>
+                    `).join('');
+                    bodyHTML = `
+                        <div class="turkey-stage">
+                            <canvas id="turkey-canvas" width="280" height="195"></canvas>
+                            <span id="turkey-pct" style="font-size:0.74rem; font-weight:700; color:#6f3b11; background:rgba(255,255,255,0.88); padding:2px 10px; border-radius:10px; z-index:5;">
+                                Aliñado: ${Math.round(pavoProgress)}%
+                            </span>
+                        </div>
+                        <div class="turkey-progress-wrap"><div id="turkey-fill" class="turkey-progress-fill" style="width:${pavoProgress}%;"></div></div>
+                        <div class="seasoning-bar">${btns}</div>
+                        <div id="oven-btn-wrap">
+                            ${pavoProgress >= 100 ? `<button class="oven-btn" onclick="startBakingTurkey()">🔥 Meter al horno</button>` : `<span style="font-size:0.75rem; color:#8c4a12;">Desliza tu dedito sobre el pavo para aliñarlo al 100%</span>`}
+                        </div>
+                    `;
+                    msgElla = `<b>Para ti, mi amor:</b> Te imagino riéndote en la cocina mientras me enseñas a aliñar el pavo con tu sazón tan deliciosa ❤️`;
+                    msgAitana = `<b>👶 Para Aitana:</b> Nuestra bebita viendo todo curiosa mientras papi y mami cocinan.`;
+                } else if (pavoStage === 'baking') {
+                    bodyHTML = `
+                        <div class="turkey-stage baking">
+                            <div class="oven-door">
+                                <span style="font-size:3.2rem; animation: pixelFlicker 0.6s infinite alternate;">🍗</span>
+                                <span style="color:#fff3b0; font-weight:700; font-size:0.95rem; margin-top:6px;">🔥 Horneando... ${bakeSecondsLeft}s</span>
+                            </div>
+                        </div>
+                        <span style="font-size:0.8rem; font-weight:600; color:#d62828;">¡Huele riquísimo en toda la casa!</span>
+                    `;
+                    msgElla = `<b>Para ti, mi amor:</b> Mientras se dora el pavo, aprovecho para abrazarte en la cocina y robarte un besito 💕`;
+                    msgAitana = `<b>👶 Para Aitana:</b> ¡Ya casi está listo, princesita!`;
+                } else {
+                    bodyHTML = `
+                        <div class="turkey-stage done"><canvas id="turkey-done-canvas" width="280" height="195"></canvas></div>
+                        <button class="zoom-btn" onclick="resetPavoGame()">🔄 Volver a preparar el pavo</button>
+                    `;
+                    msgElla = `<b>Para ti, mi amor:</b> ¡Míralo doradito y perfecto! Gracias por hacer cada Navidad un sueño a tu lado ❤️`;
+                    msgAitana = `<b>👶 Para Aitana:</b> ¡El pavo está listo para nuestra cena familiar!`;
+                }
+            } else if (kitchenTab === 'pure') {
+                const btns = PURE_INGS.map(i => `
+                    <button class="ing-btn ${pureAdded[i.id] ? 'added' : ''}" onclick="togglePureIng('${i.id}')">${pureAdded[i.id] ? '✓ ' : '+ '}${i.label}</button>
+                `).join('');
+                bodyHTML = `
+                    <div class="turkey-stage ${pureDone ? 'done' : ''}">
+                        <span style="font-size:4.2rem;">${pureDone ? '🥣✨' : '🥣'}</span>
+                        <span style="font-size:0.85rem; font-weight:700; color:#6f3b11; background:rgba(255,255,255,0.88); padding:4px 12px; border-radius:12px; margin-top:8px;">
+                            ${pureDone ? '¡Puré cremosito listo!' : `Ingredientes: ${Object.keys(pureAdded).length} / ${PURE_INGS.length}`}
+                        </span>
                     </div>
+                    <div class="ing-grid">${btns}</div>
                 `;
-            }).join('');
-
-            const trayHTML = PESEBRE_PIECES.map(p => {
-                const isPlaced = Boolean(pesebreState.placed[p.id]);
-                return `
-                    <button class="pesebre-tray-btn ${isPlaced ? 'placed' : ''}" onclick="togglePesebrePiece('${p.id}')">
-                        <span>${isPlaced ? '✓' : '+'} ${p.label}</span>
-                    </button>
+                msgElla = `<b>Para ti, mi amor:</b> El acompañamiento favorito que nunca falta en nuestra mesa navideña contigo ✨`;
+                msgAitana = `<b>👶 Para Aitana:</b> Y apartamos un poquito sin sal para que también pruebes, princesa.`;
+            } else if (kitchenTab === 'choco') {
+                const btns = CHOCO_INGS.map(i => `
+                    <button class="ing-btn ${chocoAdded[i.id] ? 'added' : ''}" onclick="toggleChocoIng('${i.id}')">${chocoAdded[i.id] ? '✓ ' : '+ '}${i.label}</button>
+                `).join('');
+                bodyHTML = `
+                    <div class="turkey-stage ${chocoDone ? 'done' : ''}">
+                        <span style="font-size:4.2rem;">${chocoDone ? '☕✨' : '☕'}</span>
+                        <span style="font-size:0.85rem; font-weight:700; color:#6f3b11; background:rgba(255,255,255,0.88); padding:4px 12px; border-radius:12px; margin-top:8px;">
+                            ${chocoDone ? '¡Chocolate calentito listo!' : `Ingredientes: ${Object.keys(chocoAdded).length} / ${CHOCO_INGS.length}`}
+                        </span>
+                    </div>
+                    <div class="ing-grid">${btns}</div>
                 `;
-            }).join('');
+                msgElla = `<b>Para ti, mi amor:</b> Para quitarnos el frío abrazaditos después de cenar, esposa hermosa ☕❤️`;
+                msgAitana = `<b>👶 Para Aitana:</b> Y para ti tu lechita tibia antes de dormir.`;
+            } else {
+                bodyHTML = `
+                    <div class="turkey-stage papilla-bg ${papillaDone ? 'done' : ''}">
+                        <canvas id="papilla-canvas" width="260" height="195"></canvas>
+                        <span id="papilla-pct" style="font-size:0.75rem; font-weight:700; color:#b5179e; background:rgba(255,255,255,0.9); padding:2px 10px; border-radius:10px; z-index:5;">
+                            ${papillaDone ? '✨ ¡Papilla lista para Aitana!' : `Mezclado: ${Math.round(papillaProgress)}%`}
+                        </span>
+                    </div>
+                    <div class="turkey-progress-wrap" style="border-color:#ff8fa3;"><div id="papilla-fill" class="turkey-progress-fill" style="width:${papillaProgress}%;"></div></div>
+                    <span style="font-size:0.76rem; color:#8c4a12;">Mueve tu dedito <b>en circulitos</b> sobre el plato para mezclarla 🥄</span>
+                `;
+                msgElla = `<b>Para ti, mi amor:</b> Ver cómo cuidas cada detalle para nuestra hija me enamora todavía más de ti 💕`;
+                msgAitana = `<b>👶 Para Aitana:</b> ¡A mover en circulitos la papilla de zanahoria y manzanita para nuestra princesa hermosa! 👶🎀`;
+            }
 
             document.getElementById('modal-body').innerHTML = `
                 <p>${baseMessage}</p>
                 <div class="tree-wrapper">
-                    <div class="pesebre-mode-bar">
-                        <button class="zoom-btn ${pesebreMode === 'move' ? 'active' : ''}" onclick="setPesebreMode('move')">
-                            ✋ Mover figuritas
-                        </button>
-                        <button class="zoom-btn ${pesebreMode === 'star' ? 'active' : ''}" onclick="setPesebreMode('star')">
-                            ✨ Pintar estrellitas
-                        </button>
-                        <button class="zoom-btn" onclick="clearPesebreStars()">
-                            🧹 Limpiar estrellas
-                        </button>
+                    <div class="kitchen-tabs">
+                        <button class="kitchen-tab-btn ${kitchenTab === 'pavo' ? 'active' : ''} ${pavoDone ? 'done' : ''}" onclick="setKitchenTab('pavo')">${pavoDone ? '✓ ' : ''}🍗 Pavo</button>
+                        <button class="kitchen-tab-btn ${kitchenTab === 'pure' ? 'active' : ''} ${pureDone ? 'done' : ''}" onclick="setKitchenTab('pure')">${pureDone ? '✓ ' : ''}🥣 Puré</button>
+                        <button class="kitchen-tab-btn ${kitchenTab === 'choco' ? 'active' : ''} ${chocoDone ? 'done' : ''}" onclick="setKitchenTab('choco')">${chocoDone ? '✓ ' : ''}☕ Chocolate</button>
+                        <button class="kitchen-tab-btn ${kitchenTab === 'papilla' ? 'active' : ''} ${papillaDone ? 'done' : ''}" onclick="setKitchenTab('papilla')">${papillaDone ? '✓ ' : ''}👶 Papilla Aitana</button>
                     </div>
-
-                    <div id="pesebre-stage" class="pesebre-stage ${hasStar ? 'lit-sky' : ''}">
-                        ${createPesebreBgSVG()}
-                        ${starsHTML}
-                        ${piecesOnStageHTML}
+                    ${bodyHTML}
+                    <div class="turkey-msg-box">
+                        <div>${msgElla}</div>
+                        <div class="turkey-msg-sub">${msgAitana}</div>
                     </div>
-
-                    <span style="font-size:0.75rem; font-weight:600; color:#8c4a12;">
-                        Colocados: ${placedCount} / ${PESEBRE_PIECES.length} ${pesebreMode === 'star' ? '• ¡Toca el cielo para poner estrellitas!' : '• ¡Arrastra cada figura donde quieras!'}
-                    </span>
-
-                    <div class="pesebre-tray">
-                        ${trayHTML}
-                    </div>
-
-                    ${lastPesebreMsg ? `<div class="pesebre-msg-box">${lastPesebreMsg}</div>` : ''}
                 </div>
             `;
 
-            attachPesebreEvents();
-        }
-
-        function attachPesebreEvents() {
-            const stage = document.getElementById('pesebre-stage');
-            if (!stage) return;
-
-            let draggingId = null;
-
-            stage.addEventListener('pointerdown', (e) => {
-                const pieceEl = e.target.closest('.pesebre-piece');
-                if (pesebreMode === 'star' && !pieceEl) {
-                    const rect = stage.getBoundingClientRect();
-                    const x = Math.max(4, Math.min(96, ((e.clientX - rect.left) / rect.width) * 100));
-                    const y = Math.max(5, Math.min(55, ((e.clientY - rect.top) / rect.height) * 100));
-                    pesebreState.stars.push({ x, y });
-                    localStorage.setItem('pesebreState_v2', JSON.stringify(pesebreState));
-                    const dia17 = diasDiciembre.find(d => d.dia === 17);
-                    renderPesebreUI(dia17.mensaje);
-                    return;
-                }
-
-                if (pieceEl && pesebreMode === 'move') {
-                    e.preventDefault();
-                    draggingId = pieceEl.dataset.pieceId;
-                    const pieceInfo = PESEBRE_PIECES.find(p => p.id === draggingId);
-                    if (pieceInfo) lastPesebreMsg = pieceInfo.msg;
-                    stage.setPointerCapture(e.pointerId);
-                }
-            });
-
-            stage.addEventListener('pointermove', (e) => {
-                if (!draggingId) return;
-                e.preventDefault();
-                const rect = stage.getBoundingClientRect();
-                const x = Math.max(6, Math.min(94, ((e.clientX - rect.left) / rect.width) * 100));
-                const y = Math.max(10, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
-
-                pesebreState.placed[draggingId] = { x, y };
-                const el = stage.querySelector(`.pesebre-piece[data-piece-id="${draggingId}"]`);
-                if (el) {
-                    el.style.left = `${x}%`;
-                    el.style.top = `${y}%`;
-                }
-            });
-
-            const endDrag = () => {
-                if (!draggingId) return;
-                draggingId = null;
-                localStorage.setItem('pesebreState_v2', JSON.stringify(pesebreState));
-                const dia17 = diasDiciembre.find(d => d.dia === 17);
-                renderPesebreUI(dia17.mensaje);
-            };
-
-            stage.addEventListener('pointerup', endDrag);
-            stage.addEventListener('pointercancel', endDrag);
-        }
-
-        window.togglePesebrePiece = function(pieceId) {
-            const info = PESEBRE_PIECES.find(p => p.id === pieceId);
-            if (!info) return;
-
-            if (!pesebreState.placed[pieceId]) {
-                pesebreState.placed[pieceId] = { x: info.defaultX, y: info.defaultY };
+            if (kitchenTab === 'pavo' && pavoStage === 'season') attachTurkeyEvents();
+            if (kitchenTab === 'pavo' && pavoStage === 'done') {
+                const c = document.getElementById('turkey-done-canvas');
+                if (c) drawBaseTurkey(c.getContext('2d'), true);
             }
-            lastPesebreMsg = info.msg;
-            pesebreMode = 'move';
-            localStorage.setItem('pesebreState_v2', JSON.stringify(pesebreState));
-            const dia17 = diasDiciembre.find(d => d.dia === 17);
-            renderPesebreUI(dia17.mensaje);
+            if (kitchenTab === 'papilla') attachPapillaEvents();
+        }
+
+        window.setKitchenTab = function(tab) {
+            kitchenTab = tab;
+            const d17 = diasDiciembre.find(d => d.dia === 17);
+            renderCocinaUI(d17.mensaje);
         };
 
-        window.setPesebreMode = function(mode) {
-            pesebreMode = mode;
-            const dia17 = diasDiciembre.find(d => d.dia === 17);
-            renderPesebreUI(dia17.mensaje);
+        window.selectSeasoning = function(id) {
+            const found = SEASONINGS.find(s => s.id === id);
+            if (found) activeSeasoning = found;
+            const d17 = diasDiciembre.find(d => d.dia === 17);
+            renderCocinaUI(d17.mensaje);
         };
 
-        window.clearPesebreStars = function() {
-            pesebreState.stars = [];
-            localStorage.setItem('pesebreState_v2', JSON.stringify(pesebreState));
-            const dia17 = diasDiciembre.find(d => d.dia === 17);
-            renderPesebreUI(dia17.mensaje);
+        window.togglePureIng = function(id) {
+            pureAdded[id] = true;
+            localStorage.setItem('pureAdded_v1', JSON.stringify(pureAdded));
+            const d17 = diasDiciembre.find(d => d.dia === 17);
+            renderCocinaUI(d17.mensaje);
+        };
+
+        window.toggleChocoIng = function(id) {
+            chocoAdded[id] = true;
+            localStorage.setItem('chocoAdded_v1', JSON.stringify(chocoAdded));
+            const d17 = diasDiciembre.find(d => d.dia === 17);
+            renderCocinaUI(d17.mensaje);
+        };
+
+        window.startBakingTurkey = function() {
+            pavoStage = 'baking';
+            bakeSecondsLeft = 5;
+            localStorage.setItem('pavoStage_v2', 'baking');
+            const d17 = diasDiciembre.find(d => d.dia === 17);
+            renderCocinaUI(d17.mensaje);
+
+            if (bakeTimer) clearInterval(bakeTimer);
+            bakeTimer = setInterval(() => {
+                bakeSecondsLeft--;
+                if (bakeSecondsLeft <= 0) {
+                    clearInterval(bakeTimer);
+                    pavoStage = 'done';
+                    localStorage.setItem('pavoStage_v2', 'done');
+                }
+                const dia17 = diasDiciembre.find(d => d.dia === 17);
+                renderCocinaUI(dia17.mensaje);
+            }, 1000);
+        };
+
+        window.resetPavoGame = function() {
+            pavoStage = 'season';
+            pavoProgress = 0;
+            pavoDots = [];
+            localStorage.setItem('pavoStage_v2', 'season');
+            localStorage.setItem('pavoProgress_v2', '0');
+            const d17 = diasDiciembre.find(d => d.dia === 17);
+            renderCocinaUI(d17.mensaje);
         };
 
         // ========================================================
@@ -3258,8 +3444,8 @@
                 renderChimeneaUI(item.mensaje);
             } else if (item.esDiaGalletas) {
                 renderGalletasUI(item.mensaje);
-            } else if (item.esDiaPesebre) {
-                renderPesebreUI(item.mensaje);
+            } else if (item.esDiaCocina) {
+                renderCocinaUI(item.mensaje);
             } else if (item.esDiaNavidad) {
                 renderNavidadUI(item.mensaje);
             } else {
