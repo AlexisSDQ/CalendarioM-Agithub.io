@@ -1263,7 +1263,7 @@
             position: relative;
             width: 100%;
             max-width: 340px;
-            height: 235px;
+            height: 230px;
             margin: 0 auto 10px;
             border-radius: 18px;
             border: 3px solid #bc8050;
@@ -1289,12 +1289,22 @@
             box-shadow: 0 0 22px rgba(255, 209, 102, 0.75);
         }
 
-        .turkey-stage.papilla-bg {
-            background: linear-gradient(180deg, #fff0f5 0%, #ffe5ec 60%, #fcd5ce 60%, #f8ad9d 100%);
-            border-color: #ff8fa3;
+        .turkey-stage.salad-bg {
+            background: linear-gradient(180deg, #f0fff4 0%, #dcfce7 60%, #86efac 60%, #4ade80 100%);
+            border-color: #2b9348;
         }
 
-        #turkey-canvas, #papilla-canvas {
+        .turkey-stage.potato-bg {
+            background: linear-gradient(180deg, #fefce8 0%, #fef08a 60%, #eab308 60%, #ca8a04 100%);
+            border-color: #a16207;
+        }
+
+        .turkey-stage.papilla-bg {
+            background: linear-gradient(180deg, #fff0f3 0%, #ffccd5 60%, #ffb3c1 60%, #ff8fa3 100%);
+            border-color: #ff4d6d;
+        }
+
+        #papilla-canvas, #cut-canvas {
             cursor: crosshair;
             touch-action: none;
             z-index: 4;
@@ -1303,7 +1313,7 @@
 
         .seasoning-bar {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 6px;
             margin: 8px 0;
         }
@@ -1312,35 +1322,7 @@
             background: var(--blanco);
             border: 2px solid #d4a373;
             border-radius: 12px;
-            padding: 6px 4px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: #6f3b11;
-            cursor: pointer;
-            transition: transform 0.15s, background 0.15s;
-        }
-
-        .season-btn.active {
-            background: #e76f51;
-            border-color: #9b111e;
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        .ing-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 6px;
-            margin: 8px 0;
-        }
-
-        .ing-btn {
-            background: var(--blanco);
-            border: 2px solid #d4a373;
-            border-radius: 14px;
-            padding: 6px 10px;
+            padding: 7px 6px;
             font-family: 'Poppins', sans-serif;
             font-size: 0.76rem;
             font-weight: 600;
@@ -1349,7 +1331,7 @@
             transition: transform 0.15s, background 0.15s;
         }
 
-        .ing-btn.added {
+        .season-btn.added {
             background: #2b9348;
             border-color: #1b6b3a;
             color: #fff;
@@ -1368,7 +1350,7 @@
         .turkey-progress-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #f4a261, #e76f51, #2b9348);
+            background: linear-gradient(90deg, #ff758f, #ff4d6d, #2b9348);
             transition: width 0.2s;
         }
 
@@ -1380,7 +1362,7 @@
             border-radius: 22px;
             font-family: 'Poppins', sans-serif;
             font-weight: 700;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(214, 40, 40, 0.35);
             margin-top: 4px;
@@ -1401,6 +1383,39 @@
             box-shadow: inset 0 0 24px rgba(255, 111, 0, 0.6);
         }
 
+        .plates-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 90%;
+            margin-top: 8px;
+        }
+
+        .plate-card {
+            background: #fff;
+            border: 3px solid #d4a373;
+            border-radius: 50%;
+            width: 92px;
+            height: 92px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .plate-card:hover {
+            transform: scale(1.06);
+        }
+
+        .plate-card.served {
+            border-color: #2b9348;
+            background: #f0fff4;
+        }
+
         .turkey-msg-box {
             background: var(--blanco);
             border: 2.5px solid #d4a373;
@@ -1418,7 +1433,7 @@
             margin-top: 6px;
             padding-top: 6px;
             border-top: 1px dashed #e6ccb2;
-            color: #b5179e;
+            color: #c9184a;
             font-size: 0.81rem;
         }
 
@@ -1656,7 +1671,7 @@
                 dia: 17, 
                 sticker: "🍗", 
                 titulo: "Día 17: Cocinando en Familia 🏠", 
-                mensaje: "Otro día en nuestra casita ❤️ Hoy preparamos nuestra cena navideña juntos: aliña el <b>pavo</b>, haz el <b>puré</b>, sirve el <b>chocolate caliente</b> y mezcla en circulitos la <b>papilla de nuestra pequeña Aitana</b>.",
+                mensaje: "Otro día en nuestra casita ❤️ Hoy preparamos nuestra cena navideña juntos: aliña el <b>pavo</b> y mételo al horno, corta la <b>ensalada</b>, prepara las <b>papas</b> para nuestros 2 platos y mezcla en circulitos la <b>papilla de fresita de Aitana</b>.",
                 esDiaCocina: true
             },
             { dia: 18, sticker: "🍕", titulo: "Día 18: Cena romántica", mensaje: "Pidamos lo mismo de cenar hoy y comamos juntos frente a la cámara como si estuviéramos en el mismo restaurante." },
@@ -2835,193 +2850,219 @@
         };
 
         // ========================================================
-        // DÍA 17: COCINA NAVIDEÑA (PAVO + PURÉ + CHOCOLATE + PAPILLA)
+        // DÍA 17: COCINA NAVIDEÑA (PAVO + ENSALADA + PAPAS + PAPILLA DE FRESA)
         // ========================================================
-        const SEASONINGS = [
-            { id: 'mantequilla', label: '🧈 Mantequilla', color: 'rgba(255, 225, 105, 0.72)' },
-            { id: 'ajo', label: '🧄 Ajo/Sal', color: 'rgba(255, 250, 235, 0.85)' },
-            { id: 'hierbas', label: '🌿 Hierbas', color: 'rgba(64, 145, 108, 0.78)' },
-            { id: 'salsa', label: '🌶️ Adobo', color: 'rgba(214, 40, 40, 0.65)' }
-        ];
-
-        const PURE_INGS = [
-            { id: 'papa', label: '🥔 Papas' },
+        const PAVO_ALINOS = [
             { id: 'mantequilla', label: '🧈 Mantequilla' },
-            { id: 'leche', label: '🥛 Leche' },
-            { id: 'queso', label: '🧀 Queso' },
-            { id: 'sal', label: '🧂 Salecita' }
+            { id: 'ajo', label: '🧄 Ajo y sal' },
+            { id: 'hierbas', label: '🌿 Hierbas' },
+            { id: 'adobo', label: '🌶️ Adobo' }
         ];
 
-        const CHOCO_INGS = [
-            { id: 'leche', label: '🥛 Leche tibia' },
-            { id: 'cacao', label: '🍫 Chocolate' },
-            { id: 'malva', label: '☁️ Malvaviscos' },
-            { id: 'canela', label: '✨ Canela' }
+        const SALAD_ITEMS = [
+            { id: 'lechuga', emoji: '🥬', nombre: 'Lechuga' },
+            { id: 'tomate', emoji: '🍅', nombre: 'Tomate' },
+            { id: 'pepino', emoji: '🥒', nombre: 'Pepino' }
         ];
 
-        let kitchenTab = 'pavo'; // 'pavo' | 'pure' | 'choco' | 'papilla'
-        let activeSeasoning = SEASONINGS[0];
-        let pavoStage = localStorage.getItem('pavoStage_v2') || 'season';
-        let pavoProgress = JSON.parse(localStorage.getItem('pavoProgress_v2')) || 0;
-        let pavoDots = [];
+        let kitchenTab = 'pavo'; // 'pavo' | 'ensalada' | 'papas' | 'papilla'
+        let pavoAlinos = JSON.parse(localStorage.getItem('pavoAlinos_v3')) || {};
+        let pavoStage = localStorage.getItem('pavoStage_v3') || 'season'; // 'season' | 'baking' | 'done'
         let bakeTimer = null;
         let bakeSecondsLeft = 5;
 
-        let pureAdded = JSON.parse(localStorage.getItem('pureAdded_v1')) || {};
-        let chocoAdded = JSON.parse(localStorage.getItem('chocoAdded_v1')) || {};
-        let papillaProgress = JSON.parse(localStorage.getItem('papillaProgress_v1')) || 0;
+        let saladCuts = JSON.parse(localStorage.getItem('saladCuts_v1')) || { lechuga: 0, tomate: 0, pepino: 0 };
+        let activeSaladIdx = 0;
+
+        let potatoStage = localStorage.getItem('potatoStage_v1') || 'cut'; // 'cut' | 'cook' | 'plates'
+        let potatoCuts = JSON.parse(localStorage.getItem('potatoCuts_v1')) || 0;
+        let potatoCookTimer = null;
+        let potatoSecondsLeft = 5;
+        let platesServed = JSON.parse(localStorage.getItem('platesServed_v1')) || { alexis: false, maria: false };
+
+        let papillaProgress = JSON.parse(localStorage.getItem('papillaFresa_v1')) || 0;
         let spoonAngle = 0;
 
-        function drawBaseTurkey(ctx, isRoasted) {
-            ctx.clearRect(0, 0, 280, 195);
-            ctx.fillStyle = '#adb5bd';
-            ctx.strokeStyle = '#6c757d';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.ellipse(140, 142, 118, 34, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            const bodyColor = isRoasted ? '#b5651d' : '#f4d3b6';
-            const shadeColor = isRoasted ? '#7f3f0f' : '#e0b18c';
-
-            ctx.fillStyle = bodyColor;
-            ctx.strokeStyle = shadeColor;
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.ellipse(80, 128, 34, 18, -0.35, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.ellipse(200, 128, 34, 18, 0.35, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(42, 122, 16, 8);
-            ctx.fillRect(222, 122, 16, 8);
-
-            ctx.fillStyle = bodyColor;
-            ctx.beginPath();
-            ctx.ellipse(140, 108, 72, 48, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = isRoasted ? 'rgba(255, 210, 130, 0.35)' : 'rgba(255, 255, 255, 0.38)';
-            ctx.beginPath();
-            ctx.ellipse(128, 86, 40, 18, -0.15, 0, Math.PI * 2);
-            ctx.fill();
-
-            if (isRoasted) {
-                ctx.font = '22px Arial';
-                ctx.fillText('✨', 58, 72);
-                ctx.fillText('✨', 202, 72);
-                ctx.fillText('🌿', 128, 156);
-            }
-        }
-
-        function redrawTurkeyDots(ctx) {
-            pavoDots.forEach(d => {
-                ctx.fillStyle = d.color;
-                ctx.beginPath();
-                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-                ctx.fill();
-            });
-        }
-
-        function attachTurkeyEvents() {
-            const canvas = document.getElementById('turkey-canvas');
+        function attachCutCanvas(targetType) {
+            const canvas = document.getElementById('cut-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            drawBaseTurkey(ctx, false);
-            redrawTurkeyDots(ctx);
 
-            let rubbing = false;
-            const rub = (clientX, clientY) => {
-                const rect = canvas.getBoundingClientRect();
-                const x = (clientX - rect.left) * (canvas.width / rect.width);
-                const y = (clientY - rect.top) * (canvas.height / rect.height);
-                const dx = (x - 140) / 86;
-                const dy = (y - 110) / 56;
-                if (dx * dx + dy * dy <= 1.2) {
-                    pavoDots.push({
-                        x: x + (Math.random() * 14 - 7),
-                        y: y + (Math.random() * 14 - 7),
-                        r: activeSeasoning.id === 'hierbas' ? 3.2 : 8,
-                        color: activeSeasoning.color
-                    });
-                    if (pavoProgress < 100) {
-                        pavoProgress = Math.min(100, pavoProgress + 2.2);
-                        localStorage.setItem('pavoProgress_v2', JSON.stringify(pavoProgress));
-                        const fill = document.getElementById('turkey-fill');
-                        const pct = document.getElementById('turkey-pct');
-                        if (fill) fill.style.width = `${pavoProgress}%`;
-                        if (pct) pct.textContent = `Aliñado: ${Math.round(pavoProgress)}%`;
-                        if (pavoProgress >= 100) {
-                            const ovenWrap = document.getElementById('oven-btn-wrap');
-                            if (ovenWrap && !ovenWrap.innerHTML.trim()) {
-                                ovenWrap.innerHTML = `<button class="oven-btn" onclick="startBakingTurkey()">🔥 Meter al horno</button>`;
-                            }
-                        }
+            const drawScene = (cutLine) => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#e6ccb2';
+                ctx.strokeStyle = '#b08968';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.roundRect(24, 24, 212, 130, 16);
+                ctx.fill();
+                ctx.stroke();
+
+                if (targetType === 'salad') {
+                    const item = SALAD_ITEMS[activeSaladIdx];
+                    const cuts = saladCuts[item.id] || 0;
+                    ctx.font = '58px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    if (cuts === 0) {
+                        ctx.fillText(item.emoji, 130, 90);
+                    } else if (cuts === 1) {
+                        ctx.fillText(item.emoji, 108, 90);
+                        ctx.fillText(item.emoji, 152, 90);
+                    } else {
+                        ctx.font = '34px Arial';
+                        ctx.fillText(item.emoji, 82, 74);
+                        ctx.fillText(item.emoji, 130, 74);
+                        ctx.fillText(item.emoji, 178, 74);
+                        ctx.fillText(item.emoji, 104, 114);
+                        ctx.fillText(item.emoji, 156, 114);
                     }
-                    drawBaseTurkey(ctx, false);
-                    redrawTurkeyDots(ctx);
+                    if (cuts < 2) {
+                        ctx.strokeStyle = 'rgba(214,40,40,0.65)';
+                        ctx.setLineDash([6, 5]);
+                        ctx.lineWidth = 2.5;
+                        ctx.beginPath();
+                        ctx.moveTo(130, 38);
+                        ctx.lineTo(130, 140);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    }
+                } else {
+                    ctx.font = '52px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    if (potatoCuts < 3) {
+                        ctx.fillText('🥔', 130, 90);
+                        ctx.strokeStyle = 'rgba(214,40,40,0.65)';
+                        ctx.setLineDash([6, 5]);
+                        ctx.lineWidth = 2.5;
+                        ctx.beginPath();
+                        ctx.moveTo(130, 40);
+                        ctx.lineTo(130, 140);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    } else {
+                        ctx.font = '30px Arial';
+                        ctx.fillText('🥔', 82, 76);
+                        ctx.fillText('🥔', 130, 76);
+                        ctx.fillText('🥔', 178, 76);
+                        ctx.fillText('🥔', 106, 112);
+                        ctx.fillText('🥔', 154, 112);
+                    }
+                }
+
+                if (cutLine) {
+                    ctx.strokeStyle = '#d62828';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.moveTo(cutLine.x1, cutLine.y1);
+                    ctx.lineTo(cutLine.x2, cutLine.y2);
+                    ctx.stroke();
                 }
             };
 
-            canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); rubbing = true; rub(e.clientX, e.clientY); });
-            canvas.addEventListener('pointermove', (e) => { if (!rubbing) return; e.preventDefault(); rub(e.clientX, e.clientY); });
-            const stop = () => { rubbing = false; };
-            canvas.addEventListener('pointerup', stop);
-            canvas.addEventListener('pointercancel', stop);
-            canvas.addEventListener('pointerleave', stop);
+            drawScene(null);
+            let startPos = null;
+            let didCrossCenter = false;
+
+            const getPos = (cx, cy) => {
+                const r = canvas.getBoundingClientRect();
+                return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) };
+            };
+
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                startPos = getPos(e.clientX, e.clientY);
+                didCrossCenter = false;
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!startPos) return;
+                e.preventDefault();
+                const cur = getPos(e.clientX, e.clientY);
+                drawScene({ x1: startPos.x, y1: startPos.y, x2: cur.x, y2: cur.y });
+                if (Math.abs(cur.y - startPos.y) > 45 || Math.abs(cur.x - startPos.x) > 55) {
+                    didCrossCenter = true;
+                }
+            });
+
+            const finish = () => {
+                if (startPos && didCrossCenter) {
+                    if (targetType === 'salad') {
+                        const item = SALAD_ITEMS[activeSaladIdx];
+                        saladCuts[item.id] = Math.min(2, (saladCuts[item.id] || 0) + 1);
+                        localStorage.setItem('saladCuts_v1', JSON.stringify(saladCuts));
+                        if (saladCuts[item.id] >= 2 && activeSaladIdx < SALAD_ITEMS.length - 1) {
+                            activeSaladIdx++;
+                        }
+                    } else {
+                        potatoCuts = Math.min(3, potatoCuts + 1);
+                        localStorage.setItem('potatoCuts_v1', JSON.stringify(potatoCuts));
+                    }
+                    const d17 = diasDiciembre.find(d => d.dia === 17);
+                    renderCocinaUI(d17.mensaje);
+                }
+                startPos = null;
+                didCrossCenter = false;
+            };
+
+            canvas.addEventListener('pointerup', finish);
+            canvas.addEventListener('pointercancel', finish);
+            canvas.addEventListener('pointerleave', finish);
         }
 
-        function drawPapillaBowl(ctx, angle, progress) {
-            ctx.clearRect(0, 0, 260, 195);
-            const cx = 130, cy = 100;
+        function drawPapillaFresa(ctx, angle, progress) {
+            ctx.clearRect(0, 0, 260, 190);
+            const cx = 130, cy = 98;
 
             ctx.fillStyle = '#ffffff';
-            ctx.strokeStyle = '#ff8fa3';
+            ctx.strokeStyle = '#ff4d6d';
             ctx.lineWidth = 6;
             ctx.beginPath();
-            ctx.arc(cx, cy, 68, 0, Math.PI * 2);
+            ctx.arc(cx, cy, 66, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
-            ctx.fillStyle = progress >= 100 ? '#f4a261' : '#f8c27b';
+            ctx.fillStyle = progress >= 100 ? '#ff758f' : '#ffb3c1';
             ctx.beginPath();
-            ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+            ctx.arc(cx, cy, 54, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.strokeStyle = progress >= 100 ? 'rgba(255,255,255,0.6)' : 'rgba(231,111,81,0.45)';
+            ctx.strokeStyle = 'rgba(255,255,255,0.68)';
             ctx.lineWidth = 4;
             ctx.lineCap = 'round';
             for (let i = 0; i < 3; i++) {
                 ctx.beginPath();
-                ctx.arc(cx, cy, 18 + i * 13, angle + i * 1.4, angle + i * 1.4 + 2.1);
+                ctx.arc(cx, cy, 16 + i * 13, angle + i * 1.4, angle + i * 1.4 + 1.9);
                 ctx.stroke();
             }
 
-            const sx = cx + Math.cos(angle) * 34;
-            const sy = cy + Math.sin(angle) * 34;
-            ctx.strokeStyle = '#ff5c8a';
+            ctx.fillStyle = '#c9184a';
+            for (let s = 0; s < 6; s++) {
+                const sa = angle + (s * Math.PI) / 3;
+                ctx.beginPath();
+                ctx.arc(cx + Math.cos(sa) * 28, cy + Math.sin(sa) * 28, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            const sx = cx + Math.cos(angle) * 32;
+            const sy = cy + Math.sin(angle) * 32;
+            ctx.strokeStyle = '#ff4d6d';
             ctx.lineWidth = 7;
             ctx.beginPath();
             ctx.moveTo(sx, sy);
-            ctx.lineTo(sx + 48, sy - 46);
+            ctx.lineTo(sx + 46, sy - 44);
             ctx.stroke();
 
-            ctx.fillStyle = '#ffb3c6';
+            ctx.fillStyle = '#ffccd5';
             ctx.beginPath();
             ctx.ellipse(sx, sy, 12, 9, angle, 0, Math.PI * 2);
             ctx.fill();
 
             if (progress >= 100) {
                 ctx.font = '24px Arial';
-                ctx.fillText('✨', 42, 48);
-                ctx.fillText('💖', 194, 48);
+                ctx.fillText('🍓', 40, 46);
+                ctx.fillText('✨', 194, 46);
             }
         }
 
@@ -3029,7 +3070,7 @@
             const canvas = document.getElementById('papilla-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            drawPapillaBowl(ctx, spoonAngle, papillaProgress);
+            drawPapillaFresa(ctx, spoonAngle, papillaProgress);
 
             let stirring = false;
             let lastAngle = null;
@@ -3037,7 +3078,7 @@
             const stir = (clientX, clientY) => {
                 const rect = canvas.getBoundingClientRect();
                 const x = (clientX - rect.left) * (canvas.width / rect.width) - 130;
-                const y = (clientY - rect.top) * (canvas.height / rect.height) - 100;
+                const y = (clientY - rect.top) * (canvas.height / rect.height) - 98;
                 const currentAngle = Math.atan2(y, x);
 
                 if (lastAngle !== null) {
@@ -3047,14 +3088,19 @@
                     if (Math.abs(delta) > 0.04) {
                         spoonAngle = currentAngle;
                         if (papillaProgress < 100) {
-                            papillaProgress = Math.min(100, papillaProgress + Math.abs(delta) * 7.5);
-                            localStorage.setItem('papillaProgress_v1', JSON.stringify(papillaProgress));
+                            papillaProgress = Math.min(100, papillaProgress + Math.abs(delta) * 2.6);
+                            localStorage.setItem('papillaFresa_v1', JSON.stringify(papillaProgress));
                             const fill = document.getElementById('papilla-fill');
                             const pct = document.getElementById('papilla-pct');
                             if (fill) fill.style.width = `${papillaProgress}%`;
-                            if (pct) pct.textContent = papillaProgress >= 100 ? '✨ ¡Papilla lista para Aitana!' : `Mezclado: ${Math.round(papillaProgress)}%`;
+                            if (pct) pct.textContent = papillaProgress >= 100 ? '🍓 ¡Papilla de fresita lista!' : `Mezclado: ${Math.round(papillaProgress)}%`;
+                            if (papillaProgress >= 100) {
+                                const d17 = diasDiciembre.find(d => d.dia === 17);
+                                renderCocinaUI(d17.mensaje);
+                                return;
+                            }
                         }
-                        drawPapillaBowl(ctx, spoonAngle, papillaProgress);
+                        drawPapillaFresa(ctx, spoonAngle, papillaProgress);
                     }
                 }
                 lastAngle = currentAngle;
@@ -3069,9 +3115,10 @@
         }
 
         function renderCocinaUI(baseMessage) {
+            const pavoAllSeasoned = PAVO_ALINOS.every(a => pavoAlinos[a.id]);
             const pavoDone = pavoStage === 'done';
-            const pureDone = Object.keys(pureAdded).length === PURE_INGS.length;
-            const chocoDone = Object.keys(chocoAdded).length === CHOCO_INGS.length;
+            const saladDone = SALAD_ITEMS.every(i => (saladCuts[i.id] || 0) >= 2);
+            const potatoesDone = potatoStage === 'plates' && platesServed.alexis && platesServed.maria;
             const papillaDone = papillaProgress >= 100;
 
             let bodyHTML = '';
@@ -3080,24 +3127,23 @@
 
             if (kitchenTab === 'pavo') {
                 if (pavoStage === 'season') {
-                    const btns = SEASONINGS.map(s => `
-                        <button class="season-btn ${activeSeasoning.id === s.id ? 'active' : ''}" onclick="selectSeasoning('${s.id}')">${s.label}</button>
+                    const btns = PAVO_ALINOS.map(a => `
+                        <button class="season-btn ${pavoAlinos[a.id] ? 'added' : ''}" onclick="togglePavoAlino('${a.id}')">
+                            ${pavoAlinos[a.id] ? '✓ ' : '+ '}${a.label}
+                        </button>
                     `).join('');
                     bodyHTML = `
                         <div class="turkey-stage">
-                            <canvas id="turkey-canvas" width="280" height="195"></canvas>
-                            <span id="turkey-pct" style="font-size:0.74rem; font-weight:700; color:#6f3b11; background:rgba(255,255,255,0.88); padding:2px 10px; border-radius:10px; z-index:5;">
-                                Aliñado: ${Math.round(pavoProgress)}%
+                            <span style="font-size:4.2rem;">🍗</span>
+                            <span style="font-size:0.82rem; font-weight:700; color:#6f3b11; background:rgba(255,255,255,0.88); padding:3px 12px; border-radius:10px; margin-top:6px;">
+                                Aliños listos: ${Object.keys(pavoAlinos).length} / ${PAVO_ALINOS.length}
                             </span>
                         </div>
-                        <div class="turkey-progress-wrap"><div id="turkey-fill" class="turkey-progress-fill" style="width:${pavoProgress}%;"></div></div>
                         <div class="seasoning-bar">${btns}</div>
-                        <div id="oven-btn-wrap">
-                            ${pavoProgress >= 100 ? `<button class="oven-btn" onclick="startBakingTurkey()">🔥 Meter al horno</button>` : `<span style="font-size:0.75rem; color:#8c4a12;">Desliza tu dedito sobre el pavo para aliñarlo al 100%</span>`}
-                        </div>
+                        ${pavoAllSeasoned ? `<button class="oven-btn" onclick="startBakingTurkey()">🔥 Meter al horno</button>` : ''}
                     `;
-                    msgElla = `<b>Para ti, mi amor:</b> Te imagino riéndote en la cocina mientras me enseñas a aliñar el pavo con tu sazón tan deliciosa ❤️`;
-                    msgAitana = `<b>👶 Para Aitana:</b> Nuestra bebita viendo todo curiosa mientras papi y mami cocinan.`;
+                    msgElla = `<b>Para ti, mi amor:</b> Toca cada aliño para sazonar nuestro pavo juntos con tu toque tan especial ❤️`;
+                    msgAitana = `<b>👶 Para Aitana:</b> ¡Qué rico va a oler nuestra casita, princesita!`;
                 } else if (pavoStage === 'baking') {
                     bodyHTML = `
                         <div class="turkey-stage baking">
@@ -3106,61 +3152,114 @@
                                 <span style="color:#fff3b0; font-weight:700; font-size:0.95rem; margin-top:6px;">🔥 Horneando... ${bakeSecondsLeft}s</span>
                             </div>
                         </div>
-                        <span style="font-size:0.8rem; font-weight:600; color:#d62828;">¡Huele riquísimo en toda la casa!</span>
                     `;
-                    msgElla = `<b>Para ti, mi amor:</b> Mientras se dora el pavo, aprovecho para abrazarte en la cocina y robarte un besito 💕`;
-                    msgAitana = `<b>👶 Para Aitana:</b> ¡Ya casi está listo, princesita!`;
+                    msgElla = `<b>Para ti, mi amor:</b> Mientras se dora en el horno, te abrazo por detrás en la cocina y te doy un besito en la frente 💕`;
+                    msgAitana = `<b>👶 Para Aitana:</b> ¡Ya casi está listo, mi niña hermosa!`;
                 } else {
                     bodyHTML = `
-                        <div class="turkey-stage done"><canvas id="turkey-done-canvas" width="280" height="195"></canvas></div>
-                        <button class="zoom-btn" onclick="resetPavoGame()">🔄 Volver a preparar el pavo</button>
+                        <div class="turkey-stage done">
+                            <span style="font-size:4.5rem;">🍗✨</span>
+                            <span style="font-size:0.85rem; font-weight:700; color:#2b9348; background:rgba(255,255,255,0.9); padding:4px 12px; border-radius:12px; margin-top:6px;">
+                                ¡Pavo doradito y perfecto!
+                            </span>
+                        </div>
+                        <button class="zoom-btn" onclick="resetPavoGame()">🔄 Volver a preparar</button>
                     `;
-                    msgElla = `<b>Para ti, mi amor:</b> ¡Míralo doradito y perfecto! Gracias por hacer cada Navidad un sueño a tu lado ❤️`;
-                    msgAitana = `<b>👶 Para Aitana:</b> ¡El pavo está listo para nuestra cena familiar!`;
+                    msgElla = `<b>Para ti, mi amor:</b> ¡Te quedó espectacular! Nada se compara con cocinar la Navidad contigo y soñar el día en que sea nuestra mesa real, esposa hermosa ❤️✨`;
+                    msgAitana = `<b>👶 Para Aitana:</b> ¡Papi y mami ya tienen listo el plato principal para celebrar en familia! 👨‍👩‍👧`;
                 }
-            } else if (kitchenTab === 'pure') {
-                const btns = PURE_INGS.map(i => `
-                    <button class="ing-btn ${pureAdded[i.id] ? 'added' : ''}" onclick="togglePureIng('${i.id}')">${pureAdded[i.id] ? '✓ ' : '+ '}${i.label}</button>
-                `).join('');
-                bodyHTML = `
-                    <div class="turkey-stage ${pureDone ? 'done' : ''}">
-                        <span style="font-size:4.2rem;">${pureDone ? '🥣✨' : '🥣'}</span>
-                        <span style="font-size:0.85rem; font-weight:700; color:#6f3b11; background:rgba(255,255,255,0.88); padding:4px 12px; border-radius:12px; margin-top:8px;">
-                            ${pureDone ? '¡Puré cremosito listo!' : `Ingredientes: ${Object.keys(pureAdded).length} / ${PURE_INGS.length}`}
-                        </span>
-                    </div>
-                    <div class="ing-grid">${btns}</div>
-                `;
-                msgElla = `<b>Para ti, mi amor:</b> El acompañamiento favorito que nunca falta en nuestra mesa navideña contigo ✨`;
-                msgAitana = `<b>👶 Para Aitana:</b> Y apartamos un poquito sin sal para que también pruebes, princesa.`;
-            } else if (kitchenTab === 'choco') {
-                const btns = CHOCO_INGS.map(i => `
-                    <button class="ing-btn ${chocoAdded[i.id] ? 'added' : ''}" onclick="toggleChocoIng('${i.id}')">${chocoAdded[i.id] ? '✓ ' : '+ '}${i.label}</button>
-                `).join('');
-                bodyHTML = `
-                    <div class="turkey-stage ${chocoDone ? 'done' : ''}">
-                        <span style="font-size:4.2rem;">${chocoDone ? '☕✨' : '☕'}</span>
-                        <span style="font-size:0.85rem; font-weight:700; color:#6f3b11; background:rgba(255,255,255,0.88); padding:4px 12px; border-radius:12px; margin-top:8px;">
-                            ${chocoDone ? '¡Chocolate calentito listo!' : `Ingredientes: ${Object.keys(chocoAdded).length} / ${CHOCO_INGS.length}`}
-                        </span>
-                    </div>
-                    <div class="ing-grid">${btns}</div>
-                `;
-                msgElla = `<b>Para ti, mi amor:</b> Para quitarnos el frío abrazaditos después de cenar, esposa hermosa ☕❤️`;
-                msgAitana = `<b>👶 Para Aitana:</b> Y para ti tu lechita tibia antes de dormir.`;
+            } else if (kitchenTab === 'ensalada') {
+                if (!saladDone) {
+                    const current = SALAD_ITEMS[activeSaladIdx];
+                    bodyHTML = `
+                        <div class="turkey-stage salad-bg">
+                            <canvas id="cut-canvas" width="260" height="175"></canvas>
+                            <span style="font-size:0.75rem; font-weight:700; color:#1b6b3a; background:rgba(255,255,255,0.9); padding:2px 10px; border-radius:10px; z-index:5;">
+                                Cortando ${current.nombre} (${saladCuts[current.id] || 0}/2 cortes)
+                            </span>
+                        </div>
+                        <span style="font-size:0.75rem; color:#1b6b3a;">Desliza tu dedito sobre la línea roja para cortar 🔪</span>
+                    `;
+                    msgElla = `<b>Para ti, mi amor:</b> Qué bonito verte cortar cada ingrediente con tanto cuidado y amor para nuestra cena 💚`;
+                    msgAitana = `<b>👶 Para Aitana:</b> ¡Muy fresquita y colorida, igual que la sonrisa de mami!`;
+                } else {
+                    bodyHTML = `
+                        <div class="turkey-stage salad-bg done">
+                            <span style="font-size:4.4rem;">🥗✨</span>
+                            <span style="font-size:0.85rem; font-weight:700; color:#1b6b3a; background:rgba(255,255,255,0.92); padding:4px 12px; border-radius:12px; margin-top:6px;">
+                                ¡Ensalada fresca lista!
+                            </span>
+                        </div>
+                    `;
+                    msgElla = `<b>Para ti, mi amor:</b> ¡Perfectamente cortada! Cada detalle que haces con tus manitas hace que nuestro hogar sea el lugar más cálido del mundo ❤️🥗`;
+                    msgAitana = `<b>👶 Para Aitana:</b> ¡Cuando crezcas un poquito más, mami te enseñará a preparar la mejor ensalada!`;
+                }
+            } else if (kitchenTab === 'papas') {
+                if (potatoStage === 'cut') {
+                    bodyHTML = `
+                        <div class="turkey-stage potato-bg">
+                            <canvas id="cut-canvas" width="260" height="175"></canvas>
+                            <span style="font-size:0.75rem; font-weight:700; color:#713f12; background:rgba(255,255,255,0.9); padding:2px 10px; border-radius:10px; z-index:5;">
+                                Papitas cortadas: ${potatoCuts} / 3
+                            </span>
+                        </div>
+                        ${potatoCuts >= 3
+                            ? `<button class="oven-btn" onclick="startCookingPotatoes()">🍲 Cocinar papas (5s)</button>`
+                            : `<span style="font-size:0.75rem; color:#713f12;">Desliza tu dedito sobre la papa para cortarla 🔪</span>`}
+                    `;
+                    msgElla = `<b>Para ti, mi amor:</b> Ya casi están cortaditas las papas para acompañar nuestra cena navideña 💛`;
+                    msgAitana = `<b>👶 Para Aitana:</b> ¡Papi y mami haciendo equipo en la cocina!`;
+                } else if (potatoStage === 'cook') {
+                    bodyHTML = `
+                        <div class="turkey-stage baking">
+                            <div class="oven-door">
+                                <span style="font-size:3.2rem; animation: pixelFlicker 0.6s infinite alternate;">🍲</span>
+                                <span style="color:#fff3b0; font-weight:700; font-size:0.95rem; margin-top:6px;">Cocinando papas... ${potatoSecondsLeft}s</span>
+                            </div>
+                        </div>
+                    `;
+                    msgElla = `<b>Para ti, mi amor:</b> Ya se están ablandando bien ricas las papitas mientras te robo un abrazote en la cocina ❤️`;
+                    msgAitana = `<b>👶 Para Aitana:</b> ¡Unos segunditos más y servimos la cena!`;
+                } else {
+                    bodyHTML = `
+                        <div class="turkey-stage potato-bg ${potatoesDone ? 'done' : ''}">
+                            <span style="font-size:0.82rem; font-weight:700; color:#713f12; background:rgba(255,255,255,0.9); padding:3px 12px; border-radius:10px;">
+                                ${potatoesDone ? '✨ ¡Los 2 platos están listos!' : 'Toca cada plato para servirlo 🍽️'}
+                            </span>
+                            <div class="plates-row">
+                                <div class="plate-card ${platesServed.alexis ? 'served' : ''}" onclick="servePlate('alexis')">
+                                    <span style="font-size:2rem;">${platesServed.alexis ? '🍽️🥔' : '🍽️'}</span>
+                                    <strong style="font-size:0.72rem; color:#713f12;">Alexis</strong>
+                                </div>
+                                <div class="plate-card ${platesServed.maria ? 'served' : ''}" onclick="servePlate('maria')">
+                                    <span style="font-size:2rem;">${platesServed.maria ? '🍽️🥔' : '🍽️'}</span>
+                                    <strong style="font-size:0.72rem; color:#713f12;">María</strong>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    msgElla = potatoesDone
+                        ? `<b>Para ti, mi amor:</b> ¡Nuestros 2 platos servidos! No existe restaurante 5 estrellas que se compare con cenar frente a ti en nuestra propia casita ❤️✨`
+                        : `<b>Para ti, mi amor:</b> Sirve el plato de Alexis y el de María para completar nuestra cena en familia 💕`;
+                    msgAitana = `<b>👶 Para Aitana:</b> ¡Y ahora te toca tu papilla de fresita hecha con todo el amor del mundo! 🍓👶`;
+                }
             } else {
                 bodyHTML = `
                     <div class="turkey-stage papilla-bg ${papillaDone ? 'done' : ''}">
-                        <canvas id="papilla-canvas" width="260" height="195"></canvas>
-                        <span id="papilla-pct" style="font-size:0.75rem; font-weight:700; color:#b5179e; background:rgba(255,255,255,0.9); padding:2px 10px; border-radius:10px; z-index:5;">
-                            ${papillaDone ? '✨ ¡Papilla lista para Aitana!' : `Mezclado: ${Math.round(papillaProgress)}%`}
+                        <canvas id="papilla-canvas" width="260" height="190"></canvas>
+                        <span id="papilla-pct" style="font-size:0.75rem; font-weight:700; color:#c9184a; background:rgba(255,255,255,0.92); padding:2px 10px; border-radius:10px; z-index:5;">
+                            ${papillaDone ? '🍓 ¡Papilla de fresita lista!' : `Mezclado: ${Math.round(papillaProgress)}%`}
                         </span>
                     </div>
-                    <div class="turkey-progress-wrap" style="border-color:#ff8fa3;"><div id="papilla-fill" class="turkey-progress-fill" style="width:${papillaProgress}%;"></div></div>
-                    <span style="font-size:0.76rem; color:#8c4a12;">Mueve tu dedito <b>en circulitos</b> sobre el plato para mezclarla 🥄</span>
+                    <div class="turkey-progress-wrap" style="border-color:#ff4d6d;"><div id="papilla-fill" class="turkey-progress-fill" style="width:${papillaProgress}%;"></div></div>
+                    <span style="font-size:0.75rem; color:#c9184a;">Mueve tu dedito <b>en circulitos</b> sobre el plato para mezclarla 🍓🥄</span>
                 `;
-                msgElla = `<b>Para ti, mi amor:</b> Ver cómo cuidas cada detalle para nuestra hija me enamora todavía más de ti 💕`;
-                msgAitana = `<b>👶 Para Aitana:</b> ¡A mover en circulitos la papilla de zanahoria y manzanita para nuestra princesa hermosa! 👶🎀`;
+                msgElla = papillaDone
+                    ? `<b>Para ti, mi amor:</b> ¡Qué dulzura verte mezclar con tanta paciencia su papilla de fresita! Eres y serás la mejor mamá del universo, gracias por llenar nuestra vida de tanta ternura ❤️🍓`
+                    : `<b>Para ti, mi amor:</b> Mezcla despacito en circulitos hasta que la papilla de fresita quede bien suavecita para nuestra niña 💕`;
+                msgAitana = papillaDone
+                    ? `<b>👶 Para Aitana:</b> ¡Mmm, qué rica papilla de fresita hecha por mami! Gracias por cuidarme y amarme tanto 👶🎀💖`
+                    : `<b>👶 Para Aitana:</b> ¡A mover la cucharita en circulitos para nuestra princesita!`;
             }
 
             document.getElementById('modal-body').innerHTML = `
@@ -3168,9 +3267,9 @@
                 <div class="tree-wrapper">
                     <div class="kitchen-tabs">
                         <button class="kitchen-tab-btn ${kitchenTab === 'pavo' ? 'active' : ''} ${pavoDone ? 'done' : ''}" onclick="setKitchenTab('pavo')">${pavoDone ? '✓ ' : ''}🍗 Pavo</button>
-                        <button class="kitchen-tab-btn ${kitchenTab === 'pure' ? 'active' : ''} ${pureDone ? 'done' : ''}" onclick="setKitchenTab('pure')">${pureDone ? '✓ ' : ''}🥣 Puré</button>
-                        <button class="kitchen-tab-btn ${kitchenTab === 'choco' ? 'active' : ''} ${chocoDone ? 'done' : ''}" onclick="setKitchenTab('choco')">${chocoDone ? '✓ ' : ''}☕ Chocolate</button>
-                        <button class="kitchen-tab-btn ${kitchenTab === 'papilla' ? 'active' : ''} ${papillaDone ? 'done' : ''}" onclick="setKitchenTab('papilla')">${papillaDone ? '✓ ' : ''}👶 Papilla Aitana</button>
+                        <button class="kitchen-tab-btn ${kitchenTab === 'ensalada' ? 'active' : ''} ${saladDone ? 'done' : ''}" onclick="setKitchenTab('ensalada')">${saladDone ? '✓ ' : ''}🥗 Ensalada</button>
+                        <button class="kitchen-tab-btn ${kitchenTab === 'papas' ? 'active' : ''} ${potatoesDone ? 'done' : ''}" onclick="setKitchenTab('papas')">${potatoesDone ? '✓ ' : ''}🥔 Papas (2 platos)</button>
+                        <button class="kitchen-tab-btn ${kitchenTab === 'papilla' ? 'active' : ''} ${papillaDone ? 'done' : ''}" onclick="setKitchenTab('papilla')">${papillaDone ? '✓ ' : ''}🍓 Papilla fresa</button>
                     </div>
                     ${bodyHTML}
                     <div class="turkey-msg-box">
@@ -3180,11 +3279,8 @@
                 </div>
             `;
 
-            if (kitchenTab === 'pavo' && pavoStage === 'season') attachTurkeyEvents();
-            if (kitchenTab === 'pavo' && pavoStage === 'done') {
-                const c = document.getElementById('turkey-done-canvas');
-                if (c) drawBaseTurkey(c.getContext('2d'), true);
-            }
+            if (kitchenTab === 'ensalada' && !saladDone) attachCutCanvas('salad');
+            if (kitchenTab === 'papas' && potatoStage === 'cut') attachCutCanvas('potato');
             if (kitchenTab === 'papilla') attachPapillaEvents();
         }
 
@@ -3194,23 +3290,9 @@
             renderCocinaUI(d17.mensaje);
         };
 
-        window.selectSeasoning = function(id) {
-            const found = SEASONINGS.find(s => s.id === id);
-            if (found) activeSeasoning = found;
-            const d17 = diasDiciembre.find(d => d.dia === 17);
-            renderCocinaUI(d17.mensaje);
-        };
-
-        window.togglePureIng = function(id) {
-            pureAdded[id] = true;
-            localStorage.setItem('pureAdded_v1', JSON.stringify(pureAdded));
-            const d17 = diasDiciembre.find(d => d.dia === 17);
-            renderCocinaUI(d17.mensaje);
-        };
-
-        window.toggleChocoIng = function(id) {
-            chocoAdded[id] = true;
-            localStorage.setItem('chocoAdded_v1', JSON.stringify(chocoAdded));
+        window.togglePavoAlino = function(id) {
+            pavoAlinos[id] = true;
+            localStorage.setItem('pavoAlinos_v3', JSON.stringify(pavoAlinos));
             const d17 = diasDiciembre.find(d => d.dia === 17);
             renderCocinaUI(d17.mensaje);
         };
@@ -3218,7 +3300,7 @@
         window.startBakingTurkey = function() {
             pavoStage = 'baking';
             bakeSecondsLeft = 5;
-            localStorage.setItem('pavoStage_v2', 'baking');
+            localStorage.setItem('pavoStage_v3', 'baking');
             const d17 = diasDiciembre.find(d => d.dia === 17);
             renderCocinaUI(d17.mensaje);
 
@@ -3228,7 +3310,7 @@
                 if (bakeSecondsLeft <= 0) {
                     clearInterval(bakeTimer);
                     pavoStage = 'done';
-                    localStorage.setItem('pavoStage_v2', 'done');
+                    localStorage.setItem('pavoStage_v3', 'done');
                 }
                 const dia17 = diasDiciembre.find(d => d.dia === 17);
                 renderCocinaUI(dia17.mensaje);
@@ -3237,10 +3319,36 @@
 
         window.resetPavoGame = function() {
             pavoStage = 'season';
-            pavoProgress = 0;
-            pavoDots = [];
-            localStorage.setItem('pavoStage_v2', 'season');
-            localStorage.setItem('pavoProgress_v2', '0');
+            pavoAlinos = {};
+            localStorage.setItem('pavoStage_v3', 'season');
+            localStorage.setItem('pavoAlinos_v3', '{}');
+            const d17 = diasDiciembre.find(d => d.dia === 17);
+            renderCocinaUI(d17.mensaje);
+        };
+
+        window.startCookingPotatoes = function() {
+            potatoStage = 'cook';
+            potatoSecondsLeft = 5;
+            localStorage.setItem('potatoStage_v1', 'cook');
+            const d17 = diasDiciembre.find(d => d.dia === 17);
+            renderCocinaUI(d17.mensaje);
+
+            if (potatoCookTimer) clearInterval(potatoCookTimer);
+            potatoCookTimer = setInterval(() => {
+                potatoSecondsLeft--;
+                if (potatoSecondsLeft <= 0) {
+                    clearInterval(potatoCookTimer);
+                    potatoStage = 'plates';
+                    localStorage.setItem('potatoStage_v1', 'plates');
+                }
+                const dia17 = diasDiciembre.find(d => d.dia === 17);
+                renderCocinaUI(dia17.mensaje);
+            }, 1000);
+        };
+
+        window.servePlate = function(who) {
+            platesServed[who] = true;
+            localStorage.setItem('platesServed_v1', JSON.stringify(platesServed));
             const d17 = diasDiciembre.find(d => d.dia === 17);
             renderCocinaUI(d17.mensaje);
         };
