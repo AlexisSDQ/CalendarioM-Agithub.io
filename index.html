@@ -1391,6 +1391,216 @@
             animation: popIn 0.3s ease;
         }
 
+
+        /* =========================================
+           ESTILOS DIA 18: NUESTRA PEQUENA AITANA
+           ========================================= */
+        .d18-wrap {
+            margin-top: 14px;
+            background: var(--crema);
+            border: 2px dashed var(--rojo-principal);
+            border-radius: 20px;
+            padding: 16px 14px;
+        }
+
+        .rps-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .rps-btn {
+            background: var(--blanco);
+            border: 2.5px solid var(--rojo-principal);
+            border-radius: 16px;
+            padding: 12px 6px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--rojo-oscuro);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: transform 0.15s, background 0.15s;
+        }
+
+        .rps-btn:hover {
+            transform: translateY(-3px);
+            background: var(--rojo-suave);
+        }
+
+        .rps-result-box {
+            background: var(--blanco);
+            border: 2px solid var(--rojo-principal);
+            border-radius: 14px;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 0.86rem;
+            animation: popIn 0.25s ease;
+        }
+
+        .diaper-stage {
+            position: relative;
+            background: #fff5f8;
+            border: 2.5px solid #ff8fa3;
+            border-radius: 18px;
+            padding: 16px 12px;
+            min-height: 225px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .diaper-art-container {
+            position: relative;
+            width: 220px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rolled-note-hidden {
+            position: absolute;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .scroll-note-btn {
+            background: #fff3b0;
+            border: 2.5px solid #e09f3e;
+            border-radius: 20px;
+            padding: 10px 18px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.86rem;
+            color: #7f4f24;
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(224, 159, 62, 0.28);
+            animation: popIn 0.3s ease;
+        }
+
+        .diaper-svg-wrap {
+            position: absolute;
+            z-index: 3;
+            width: 210px;
+            cursor: grab;
+            touch-action: none;
+            transition: transform 0.2s ease, opacity 0.35s ease;
+            user-select: none;
+        }
+
+        .diaper-svg-wrap:active {
+            cursor: grabbing;
+        }
+
+        .diaper-svg-wrap.slid-off {
+            transform: translateY(150px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .swipe-hint {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #c9184a;
+            margin-bottom: 10px;
+        }
+
+        .note-card-box {
+            background: #fffdf9;
+            border: 3px solid #ff8fa3;
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.16);
+            animation: popIn 0.35s ease;
+        }
+
+        .note-image-view {
+            width: 100%;
+            border-radius: 12px;
+            border: 2px solid #ffe5ec;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .aww-banner {
+            background: #ffe5ec;
+            border: 2px solid #ff758f;
+            color: #c9184a;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 8px 12px;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            animation: popIn 0.4s ease;
+        }
+
+        .rock-stage {
+            position: relative;
+            background: #fff0f3;
+            border: 2.5px solid #ff8fa3;
+            border-radius: 20px;
+            padding: 16px 12px;
+            overflow: hidden;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .cuddle-target {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            margin: 10px auto;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid #ff758f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: grab;
+            box-shadow: 0 8px 18px rgba(255, 77, 109, 0.22);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .cuddle-target img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            margin: 0 !important;
+            border: none !important;
+            border-radius: 0 !important;
+        }
+
+        .cuddle-target.happy-bounce {
+            transform: scale(1.07) rotate(-2deg);
+            border-color: #ff4d6d;
+        }
+
+        .cuddle-heart-float {
+            position: fixed;
+            font-size: 1.6rem;
+            pointer-events: none;
+            animation: floatUpHeart 1s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes floatUpHeart {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--dx, 0px)), -140px) scale(1.4); opacity: 0; }
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -1438,6 +1648,9 @@
     </button>
     <audio id="bg-music" loop>
         <source src="Cancion.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="baby-laugh-audio" preload="auto">
+        <source src="risa.mp3" type="audio/mpeg">
     </audio>
 
     <div class="sticker-badge s1">🎄</div>
@@ -1616,7 +1829,13 @@
                 mensaje: "Otro dia en nuestra casita ❤️ Hoy preparamos la cena juntos: desliza el alino en el <b>pavo</b> y al horno, corta la <b>ensalada</b>, mezcla la <b>papilla de fresita de Aitana</b> y prepara las <b>papas</b> para armar nuestros 2 platos.",
                 esDiaCocina: true
             },
-            { dia: 18, sticker: "🍕", titulo: "Día 18: Cena romántica", mensaje: "Pidamos lo mismo de cenar hoy y comamos juntos frente a la cámara como si estuviéramos en el mismo restaurante." },
+            { 
+                dia: 18, 
+                sticker: "👶", 
+                titulo: "Dia 18: Nuestra pequeña Aitana", 
+                mensaje: "Amor Aitana se hizo popo jajaja, puedes cambiarla? Yo la cambie la ultima vez creo o no recuerdo bien te parece si hacemos un piedra, papel o tijera?",
+                esDiaPanal: true
+            },
             { dia: 19, sticker: "🦌", titulo: "Día 19: Ya casi es Navidad", mensaje: "Faltan muy pocos días para Navidad y mi corazón entero está contigo." },
             { dia: 20, sticker: "🎁", titulo: "Día 20: Vale VIP", mensaje: "🎟️ <b>CUPÓN VÁLIDO POR:</b> Un masaje relajante de 30 minutos sin quejas cuando nos veamos." },
             { dia: 21, sticker: "🌙", titulo: "Día 21: Bajo el mismo cielo", mensaje: "Cuando mires la luna esta noche, recuerda que yo estoy mirando exactamente la misma pensando en ti." },
@@ -3496,6 +3715,349 @@
         };
 
         // ========================================================
+        // DIA 18: NUESTRA PEQUENA AITANA
+        // ========================================================
+        const IMG_NOTITA_AITANA = 'notita_aitana.jpg';
+        const IMG_AITANA_NORMAL = 'aitana_normal.png';
+        const IMG_AITANA_RIENDO = 'aitana_riendo.png';
+
+        let d18Stage = localStorage.getItem('d18PanalStage_v2') || 'rps'; // 'rps' | 'diaper' | 'note' | 'rock'
+        let d18LastRps = null;
+        let d18DiaperRemoved = JSON.parse(localStorage.getItem('d18DiaperRemoved_v2')) || false;
+        let smileTimeout = null;
+        let rockListenerActive = false;
+        let lastRockTime = 0;
+
+        function playBabyLaughSound() {
+            const audioEl = document.getElementById('baby-laugh-audio');
+            if (audioEl) {
+                audioEl.currentTime = 0;
+                audioEl.volume = 0.9;
+                audioEl.play().catch(() => {
+                    playFallbackGiggle();
+                });
+            } else {
+                playFallbackGiggle();
+            }
+        }
+
+        function playFallbackGiggle() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const notes = [587.33, 783.99, 659.25, 880.0, 987.77, 1046.5];
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.11);
+                    gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.11 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.11 + 0.1);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.11);
+                    osc.stop(ctx.currentTime + idx * 0.11 + 0.11);
+                });
+            } catch (e) {}
+        }
+
+        function spawnScreenHearts(count = 4) {
+            const emojis = ['❤️', '💖', '💕', '🥰', '✨'];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'cuddle-heart-float';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = (25 + Math.random() * 50) + 'vw';
+                heart.style.top = (45 + Math.random() * 25) + 'vh';
+                heart.style.setProperty('--dx', Math.floor(Math.random() * 90 - 45) + 'px');
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+        window.triggerAitanaSmile = function() {
+            const target = document.getElementById('aitana-cuddle-target');
+            const img = document.getElementById('aitana-cuddle-img');
+
+            playBabyLaughSound();
+            spawnScreenHearts(5);
+
+            if (img && target) {
+                img.src = IMG_AITANA_RIENDO;
+                target.classList.add('happy-bounce');
+
+                if (smileTimeout) clearTimeout(smileTimeout);
+                smileTimeout = setTimeout(() => {
+                    target.classList.remove('happy-bounce');
+                    if (img) img.src = IMG_AITANA_NORMAL;
+                }, 1100);
+            }
+        };
+
+        window.activarMecerCel = function() {
+            const status = document.getElementById('rock-status');
+
+            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                DeviceMotionEvent.requestPermission()
+                    .then(state => {
+                        if (state === 'granted') {
+                            iniciarListenerMecer();
+                            if (status) status.textContent = 'Sensor activado: mece el cel suave o desliza tu dedito';
+                        } else {
+                            if (status) status.textContent = 'No se dio permiso, desliza tu dedito arriba y abajo';
+                        }
+                    })
+                    .catch(() => {
+                        if (status) status.textContent = 'Sensor no disponible, desliza tu dedito arriba y abajo';
+                    });
+            } else if (typeof DeviceMotionEvent !== 'undefined') {
+                iniciarListenerMecer();
+                if (status) status.textContent = 'Sensor activado: mece el cel suave o desliza tu dedito';
+            } else {
+                if (status) status.textContent = 'Desliza tu dedito arriba y abajo sobre Aitana';
+            }
+        };
+
+        function iniciarListenerMecer() {
+            if (rockListenerActive) return;
+            rockListenerActive = true;
+
+            window.addEventListener('devicemotion', (e) => {
+                if (d18Stage !== 'rock') return;
+                const acc = e.accelerationIncludingGravity;
+                if (!acc) return;
+
+                const ahora = Date.now();
+                if (ahora - lastRockTime < 700) return;
+
+                const fuerzaY = Math.abs(acc.y || 0);
+                const fuerzaX = Math.abs(acc.x || 0);
+
+                if (fuerzaY > 12 || fuerzaX > 12) {
+                    lastRockTime = ahora;
+                    triggerAitanaSmile();
+                }
+            });
+        }
+
+        function attachDiaperSwipe() {
+            const diaper = document.getElementById('diaper-svg-wrap');
+            if (!diaper || d18DiaperRemoved) return;
+
+            let startY = null;
+            let deltaY = 0;
+
+            diaper.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                startY = e.clientY;
+                deltaY = 0;
+                diaper.style.transition = 'none';
+            });
+
+            diaper.addEventListener('pointermove', (e) => {
+                if (startY === null) return;
+                e.preventDefault();
+                deltaY = Math.max(0, e.clientY - startY);
+                diaper.style.transform = `translateY(${deltaY}px)`;
+            });
+
+            const finishSwipe = () => {
+                if (startY === null) return;
+                diaper.style.transition = 'transform 0.25s ease, opacity 0.35s ease';
+                if (deltaY > 55) {
+                    d18DiaperRemoved = true;
+                    localStorage.setItem('d18DiaperRemoved_v2', JSON.stringify(true));
+                    diaper.classList.add('slid-off');
+                    const hint = document.getElementById('diaper-hint');
+                    if (hint) hint.textContent = 'Sorpresa... no habia popo, solo una notita enrollada';
+                } else {
+                    diaper.style.transform = 'translateY(0)';
+                }
+                startY = null;
+                deltaY = 0;
+            };
+
+            diaper.addEventListener('pointerup', finishSwipe);
+            diaper.addEventListener('pointercancel', finishSwipe);
+            diaper.addEventListener('pointerleave', finishSwipe);
+        }
+
+        function attachRockSwipe() {
+            const stage = document.getElementById('aitana-rock-stage');
+            if (!stage) return;
+
+            let lastY = null;
+            let movedTotal = 0;
+
+            stage.addEventListener('pointerdown', (e) => {
+                if (e.target.tagName === 'BUTTON') return;
+                lastY = e.clientY;
+                movedTotal = 0;
+            });
+
+            stage.addEventListener('pointermove', (e) => {
+                if (lastY === null) return;
+                const dy = Math.abs(e.clientY - lastY);
+                movedTotal += dy;
+                lastY = e.clientY;
+
+                const ahora = Date.now();
+                if (movedTotal > 38 && ahora - lastRockTime > 650) {
+                    movedTotal = 0;
+                    lastRockTime = ahora;
+                    triggerAitanaSmile();
+                }
+            });
+
+            const stopSwipe = () => {
+                lastY = null;
+                movedTotal = 0;
+            };
+
+            stage.addEventListener('pointerup', stopSwipe);
+            stage.addEventListener('pointercancel', stopSwipe);
+            stage.addEventListener('pointerleave', stopSwipe);
+        }
+
+        function createDiaperSVG() {
+            return `
+                <svg viewBox="0 0 220 130" width="210" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 22 C18 12, 28 8, 42 8 L178 8 C192 8, 202 12, 202 22 L202 48 C184 52, 174 68, 174 88 C174 106, 152 120, 110 120 C68 120, 46 106, 46 88 C46 68, 36 52, 18 48 Z"
+                          fill="#ffffff" stroke="#ff8fa3" stroke-width="4"/>
+                    <rect x="30" y="16" width="160" height="20" rx="10" fill="#ffe5ec"/>
+                    <rect x="12" y="18" width="26" height="16" rx="6" fill="#ff758f"/>
+                    <rect x="182" y="18" width="26" height="16" rx="6" fill="#ff758f"/>
+                    <text x="110" y="30" font-family="Poppins, Arial" font-size="10" font-weight="700" fill="#c9184a" text-anchor="middle">PANAL DE AITANA</text>
+                    <path d="M90 70 C90 62, 102 62, 110 72 C118 62, 130 62, 130 70 C130 82, 110 92, 110 92 C110 92, 90 82, 90 70 Z" fill="#ffb3c1"/>
+                </svg>
+            `;
+        }
+
+        window.playRiggedRPS = function(choice) {
+            const winMap = {
+                piedra: { beat: 'papel', emoji: '📄', me: '🪨' },
+                papel: { beat: 'tijera', emoji: '✂️', me: '📄' },
+                tijera: { beat: 'piedra', emoji: '🪨', me: '✂️' }
+            };
+            const res = winMap[choice];
+            d18LastRps = {
+                her: choice,
+                herEmoji: res.me,
+                alexis: res.beat,
+                alexisEmoji: res.emoji
+            };
+            const d18 = diasDiciembre.find(d => d.dia === 18);
+            renderDia18PanalUI(d18.mensaje);
+        };
+
+        window.goToDia18Stage = function(stage) {
+            d18Stage = stage;
+            localStorage.setItem('d18PanalStage_v2', stage);
+            const d18 = diasDiciembre.find(d => d.dia === 18);
+            renderDia18PanalUI(d18.mensaje);
+        };
+
+        window.resetDia18Panal = function() {
+            d18Stage = 'rps';
+            d18LastRps = null;
+            d18DiaperRemoved = false;
+            localStorage.setItem('d18PanalStage_v2', 'rps');
+            localStorage.setItem('d18DiaperRemoved_v2', JSON.stringify(false));
+            const d18 = diasDiciembre.find(d => d.dia === 18);
+            renderDia18PanalUI(d18.mensaje);
+        };
+
+        function renderDia18PanalUI(baseMessage) {
+            let contentHTML = '';
+
+            if (d18Stage === 'rps') {
+                let resultHTML = '';
+                if (d18LastRps) {
+                    resultHTML = `
+                        <div class="rps-result-box">
+                            <p>Tu sacaste ${d18LastRps.herEmoji} (${d18LastRps.her}) y Alexis saco ${d18LastRps.alexisEmoji} (${d18LastRps.alexis}).</p>
+                            <p style="margin-top:6px; font-weight:700; color:var(--rojo-principal);">Perdiste jajaja, te toco cambiar el panal a ti mi amor.</p>
+                            <button class="wish-btn" style="margin-top:8px;" onclick="goToDia18Stage('diaper')">Ir a cambiar el panal</button>
+                        </div>
+                    `;
+                }
+
+                contentHTML = `
+                    <p style="font-size:0.86rem; font-weight:600; color:var(--rojo-oscuro);">Elige tu jugada:</p>
+                    <div class="rps-row">
+                        <button class="rps-btn" onclick="playRiggedRPS('piedra')">
+                            <span style="font-size:1.8rem;">🪨</span>
+                            <span>Piedra</span>
+                        </button>
+                        <button class="rps-btn" onclick="playRiggedRPS('papel')">
+                            <span style="font-size:1.8rem;">📄</span>
+                            <span>Papel</span>
+                        </button>
+                        <button class="rps-btn" onclick="playRiggedRPS('tijera')">
+                            <span style="font-size:1.8rem;">✂️</span>
+                            <span>Tijera</span>
+                        </button>
+                    </div>
+                    ${resultHTML}
+                `;
+            } else if (d18Stage === 'diaper') {
+                contentHTML = `
+                    <div class="diaper-stage">
+                        <p id="diaper-hint" class="swipe-hint">
+                            ${d18DiaperRemoved ? 'Sorpresa... no habia popo, solo una notita enrollada' : 'Desliza el panal hacia abajo'}
+                        </p>
+                        <div class="diaper-art-container">
+                            <div class="rolled-note-hidden">
+                                <span style="font-size:2.4rem;">📜</span>
+                                <button class="scroll-note-btn" onclick="goToDia18Stage('note')">Abrir notita</button>
+                            </div>
+                            <div id="diaper-svg-wrap" class="diaper-svg-wrap ${d18DiaperRemoved ? 'slid-off' : ''}">
+                                ${createDiaperSVG()}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (d18Stage === 'note') {
+                contentHTML = `
+                    <div class="note-card-box">
+                        <div class="aww-banner">Awww mi princesita 🥹</div>
+                        <img src="${IMG_NOTITA_AITANA}" alt="Notita de Aitana" class="note-image-view">
+                        <button class="wish-btn" onclick="goToDia18Stage('rock')">Mecer a Aitana</button>
+                    </div>
+                `;
+            } else {
+                contentHTML = `
+                    <div id="aitana-rock-stage" class="rock-stage">
+                        <p style="font-size:0.86rem; font-weight:600; color:#c9184a;">
+                            Mueve tu cel para mecer a Aitana o desliza tu dedito arriba y abajo
+                        </p>
+                        <div id="aitana-cuddle-target" class="cuddle-target" onclick="triggerAitanaSmile()">
+                            <img id="aitana-cuddle-img" src="${IMG_AITANA_NORMAL}" alt="Aitana">
+                        </div>
+                        <button class="cookie-tool-btn" onclick="activarMecerCel()">
+                            📱 Activar sensor para mecer
+                        </button>
+                        <p id="rock-status" style="font-size:0.75rem; color:#6c757d; margin-top:6px;">
+                            Tambien puedes deslizar tu dedito o tocarla
+                        </p>
+                        <button class="cookie-tool-btn" style="margin-top:10px;" onclick="resetDia18Panal()">Volver a ver el dia 18</button>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="d18-wrap">
+                    ${contentHTML}
+                </div>
+            `;
+
+            if (d18Stage === 'diaper') attachDiaperSwipe();
+            if (d18Stage === 'rock') attachRockSwipe();
+        }
+
+        // ========================================================
         // DÍA 25: EL ARBOLITO QUE DECORAMOS + REGALITOS DE ABAJO
         // ========================================================
         function createPurpleRosesSVG(count) {
@@ -3696,6 +4258,8 @@
                 renderGalletasUI(item.mensaje);
             } else if (item.esDiaCocina) {
                 renderCocinaUI(item.mensaje);
+            } else if (item.esDiaPanal) {
+                renderDia18PanalUI(item.mensaje);
             } else if (item.esDiaNavidad) {
                 renderNavidadUI(item.mensaje);
             } else {
