@@ -1616,10 +1616,87 @@
             background: #fffdf5;
             border: 3px solid #d62828;
             border-radius: 16px;
-            padding: 14px;
+            padding: 34px 28px 30px;
             box-shadow: 0 8px 20px rgba(214, 40, 40, 0.14);
             text-align: left;
             position: relative;
+            overflow: hidden;
+        }
+
+        .corner-hand {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 2;
+            animation: popIn 0.3s ease;
+        }
+        .corner-hand.tl { top: 6px; left: 6px; transform: rotate(-22deg); }
+        .corner-hand.tr { top: 6px; right: 6px; transform: rotate(22deg) scaleX(-1); }
+        .corner-hand.bl { bottom: 6px; left: 6px; transform: rotate(-155deg); }
+        .corner-hand.br { bottom: 6px; right: 6px; transform: rotate(155deg) scaleX(-1); }
+
+        .handprint-panel {
+            background: var(--blanco);
+            border: 2px dashed #ff8fa3;
+            border-radius: 14px;
+            padding: 10px 8px;
+            margin: 12px 0;
+            text-align: center;
+        }
+
+        .handprint-colors {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 6px 0 8px;
+        }
+
+        .hand-color-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.22);
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .hand-color-btn.selected {
+            transform: scale(1.22);
+            outline: 2.5px solid var(--rojo-principal);
+        }
+
+        .corner-btns-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .corner-stamp-btn {
+            background: #fff5f8;
+            border: 1.5px solid #ff8fa3;
+            border-radius: 10px;
+            padding: 5px 6px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #c9184a;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.15s;
+        }
+        .corner-stamp-btn:hover {
+            background: #ffe5ec;
+            transform: translateY(-1px);
+        }
+        .corner-stamp-btn.stamped {
+            background: #d62828;
+            border-color: #9b111e;
+            color: #ffffff;
         }
 
         .santa-paper-header {
@@ -4170,9 +4247,60 @@
         // DIA 19: LA PRIMERA CARTA DE AITANA A SANTA
         // ========================================================
         const SANTA_STICKERS = ['👶', '👣', '❤️', '🎄', '⭐', '🧸', '🎀', '🎅', '✨'];
+        const HAND_COLORS = [
+            { hex: '#ff5c8a', nombre: 'Rosa' },
+            { hex: '#d62828', nombre: 'Rojo' },
+            { hex: '#9d4edd', nombre: 'Morado' },
+            { hex: '#118ab2', nombre: 'Celeste' },
+            { hex: '#f4a261', nombre: 'Durazno' },
+            { hex: '#2b9348', nombre: 'Verde' }
+        ];
+
         let d19CartaText = localStorage.getItem('d19CartaSantaText') || "";
         let d19Stickers = JSON.parse(localStorage.getItem('d19CartaSantaStickers')) || [];
         let d19Sent = JSON.parse(localStorage.getItem('d19CartaSantaSent')) || false;
+        let d19HandColor = localStorage.getItem('d19HandColor') || '#ff5c8a';
+        let d19CornerHands = JSON.parse(localStorage.getItem('d19CornerHands')) || { tl: null, tr: null, bl: null, br: null };
+
+        function createBabyHandSVG(color) {
+            return `
+                <svg viewBox="0 0 64 64" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="32" cy="40" rx="15" ry="13" fill="${color}"/>
+                    <circle cx="14" cy="34" r="5.5" fill="${color}"/>
+                    <rect x="13" y="34" width="12" height="7" rx="3.5" transform="rotate(28 13 34)" fill="${color}"/>
+                    <ellipse cx="22" cy="19" rx="4.5" ry="9" transform="rotate(-14 22 19)" fill="${color}"/>
+                    <ellipse cx="31" cy="14" rx="4.5" ry="10.5" transform="rotate(-3 31 14)" fill="${color}"/>
+                    <ellipse cx="40" cy="17" rx="4.2" ry="9.5" transform="rotate(8 40 17)" fill="${color}"/>
+                    <ellipse cx="47" cy="24" rx="3.8" ry="7.5" transform="rotate(22 47 24)" fill="${color}"/>
+                </svg>
+            `;
+        }
+
+        function renderCornerHandsHTML() {
+            return ['tl', 'tr', 'bl', 'br'].map(pos => {
+                const col = d19CornerHands[pos];
+                if (!col) return '';
+                return `<div class="corner-hand ${pos}">${createBabyHandSVG(col)}</div>`;
+            }).join('');
+        }
+
+        window.pickHandColor = function(hex) {
+            d19HandColor = hex;
+            localStorage.setItem('d19HandColor', hex);
+            const d19 = diasDiciembre.find(d => d.dia === 19);
+            renderDia19CartaUI(d19.mensaje);
+        };
+
+        window.toggleCornerHand = function(pos) {
+            if (d19CornerHands[pos] === d19HandColor) {
+                d19CornerHands[pos] = null;
+            } else {
+                d19CornerHands[pos] = d19HandColor;
+            }
+            localStorage.setItem('d19CornerHands', JSON.stringify(d19CornerHands));
+            const d19 = diasDiciembre.find(d => d.dia === 19);
+            renderDia19CartaUI(d19.mensaje);
+        };
 
         window.addSantaSticker = function(emoji) {
             d19Stickers.push(emoji);
@@ -4218,10 +4346,31 @@
 
         function renderDia19CartaUI(baseMessage) {
             let contentHTML = '';
+            const cornersHTML = renderCornerHandsHTML();
 
             if (!d19Sent) {
                 const stickersBtns = SANTA_STICKERS.map(s => `
                     <button class="santa-sticker-btn" onclick="addSantaSticker('${s}')" title="Agregar ${s}">${s}</button>
+                `).join('');
+
+                const colorSwatches = HAND_COLORS.map(c => `
+                    <button class="hand-color-btn ${d19HandColor === c.hex ? 'selected' : ''}"
+                            style="background:${c.hex};"
+                            onclick="pickHandColor('${c.hex}')"
+                            title="${c.nombre}"></button>
+                `).join('');
+
+                const cornerLabels = [
+                    { key: 'tl', label: '↖ Arriba izq.' },
+                    { key: 'tr', label: '↗ Arriba der.' },
+                    { key: 'bl', label: '↙ Abajo izq.' },
+                    { key: 'br', label: '↘ Abajo der.' }
+                ];
+                const cornerBtns = cornerLabels.map(c => `
+                    <button class="corner-stamp-btn ${d19CornerHands[c.key] ? 'stamped' : ''}"
+                            onclick="toggleCornerHand('${c.key}')">
+                        ${d19CornerHands[c.key] ? '✋ ' : ''}${c.label}
+                    </button>
                 `).join('');
 
                 const attachedHTML = d19Stickers.length > 0
@@ -4230,12 +4379,21 @@
 
                 contentHTML = `
                     <div class="santa-paper">
-                        <div class="santa-paper-header">Querido Santa Claus... 🎅</div>
+                        ${cornersHTML}
+                        <div class="santa-paper-header">Cartita de Aitana y María para Santa 🎅</div>
                         <p style="font-size:0.8rem; color:#666; margin-bottom:6px; text-align:center;">
-                            De: <b>Aitana y Mamá (María)</b> 👩‍👧
+                            Querido Santa Claus ❤️
                         </p>
                         <textarea id="santa-textarea" class="santa-textarea" oninput="saveSantaDraft(this.value)" placeholder="Escribe aquí lo que le quieres pedir a Santa para Aitana y para nuestra familia...">${d19CartaText}</textarea>
                         <div class="attached-stickers-box">${attachedHTML}</div>
+                    </div>
+
+                    <div class="handprint-panel">
+                        <p style="font-size:0.82rem; font-weight:700; color:#c9184a;">
+                            ✋ Manita chiquita de Aitana en las esquinas:
+                        </p>
+                        <div class="handprint-colors">${colorSwatches}</div>
+                        <div class="corner-btns-grid">${cornerBtns}</div>
                     </div>
 
                     <div class="stickers-tray">${stickersBtns}</div>
@@ -4257,11 +4415,13 @@
                             ¡Carta enviada al Polo Norte!
                         </h3>
                         <div class="santa-paper" style="margin:12px 0;">
+                            ${cornersHTML}
+                            <div class="santa-paper-header" style="font-size:1.2rem;">Cartita de Aitana y María para Santa 🎅</div>
                             <p style="font-size:0.85rem; line-height:1.5; color:#2b2b2b;">"${d19CartaText}"</p>
                             ${attachedHTML}
                         </div>
                         <p style="font-size:0.86rem; color:var(--rojo-oscuro); line-height:1.5;">
-                            <b>Alexis:</b> No le digas a Aitana, pero Santa y yo ya leímos tu cartita y estamos trabajando juntos para que todos esos deseos se hagan realidad en nuestra vida ❤️👨‍👩‍👧
+                            No le digas a Aitana, pero Santa y yo ya leímos tu cartita y estamos trabajando juntos para que todos esos deseos se hagan realidad en nuestra vida ❤️👨‍👩‍👧
                         </p>
                         <button class="cookie-tool-btn" style="margin-top:12px;" onclick="editSantaLetter()">✏️ Ver o editar carta</button>
                     </div>
