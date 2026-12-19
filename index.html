@@ -1601,6 +1601,98 @@
             100% { transform: translate(calc(-50% + var(--dx, 0px)), -140px) scale(1.4); opacity: 0; }
         }
 
+        /* =========================================
+           ESTILOS DIA 19: CARTA DE AITANA A SANTA
+           ========================================= */
+        .d19-wrap {
+            margin-top: 14px;
+            background: var(--crema);
+            border: 2px dashed var(--rojo-principal);
+            border-radius: 20px;
+            padding: 16px 14px;
+        }
+
+        .santa-paper {
+            background: #fffdf5;
+            border: 3px solid #d62828;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 8px 20px rgba(214, 40, 40, 0.14);
+            text-align: left;
+            position: relative;
+        }
+
+        .santa-paper-header {
+            text-align: center;
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.55rem;
+            color: var(--rojo-principal);
+            margin-bottom: 8px;
+        }
+
+        .santa-textarea {
+            width: 100%;
+            height: 95px;
+            border: 2px dashed #ff8fa3;
+            border-radius: 12px;
+            padding: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            background: #ffffff;
+            resize: none;
+            outline: none;
+            color: var(--texto);
+        }
+
+        .santa-textarea:focus {
+            border-color: var(--rojo-principal);
+        }
+
+        .stickers-tray {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .santa-sticker-btn {
+            background: var(--blanco);
+            border: 2px solid var(--rojo-suave);
+            border-radius: 12px;
+            padding: 6px 10px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+
+        .santa-sticker-btn:hover {
+            transform: scale(1.15);
+            border-color: var(--rojo-principal);
+        }
+
+        .attached-stickers-box {
+            min-height: 36px;
+            margin-top: 8px;
+            padding: 6px 8px;
+            background: #fff5f8;
+            border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .envelope-sent-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            border: 3px solid var(--rojo-principal);
+            border-radius: 18px;
+            padding: 18px 14px;
+            text-align: center;
+            animation: popIn 0.4s ease;
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -1836,7 +1928,13 @@
                 mensaje: "Amor Aitana se hizo popo jajaja, puedes cambiarla? Yo la cambie la ultima vez creo o no recuerdo bien te parece si hacemos un piedra, papel o tijera?",
                 esDiaPanal: true
             },
-            { dia: 19, sticker: "🦌", titulo: "Día 19: Ya casi es Navidad", mensaje: "Faltan muy pocos días para Navidad y mi corazón entero está contigo." },
+            { 
+                dia: 19, 
+                sticker: "✉️", 
+                titulo: "Dia 19: Carta de Aitana", 
+                mensaje: "Otro dia mas en el futuro jeje, mi amorcito le podrias ayudar a escribir y a decorar una cartita para que Aitana le envie a Papa Noel ❤️",
+                esDiaCartaSanta: true
+            },
             { dia: 20, sticker: "🎁", titulo: "Día 20: Vale VIP", mensaje: "🎟️ <b>CUPÓN VÁLIDO POR:</b> Un masaje relajante de 30 minutos sin quejas cuando nos veamos." },
             { dia: 21, sticker: "🌙", titulo: "Día 21: Bajo el mismo cielo", mensaje: "Cuando mires la luna esta noche, recuerda que yo estoy mirando exactamente la misma pensando en ti." },
             { dia: 22, sticker: "🔔", titulo: "Día 22: Espíritu navideño", mensaje: "Te amo hoy, mañana y todas las Navidades que nos quedan por construir juntos." },
@@ -3728,20 +3826,31 @@
         let rockListenerActive = false;
         let lastRockTime = 0;
 
+        let isBabyLaughPlaying = false;
+
         function playBabyLaughSound() {
             const audioEl = document.getElementById('baby-laugh-audio');
             if (audioEl) {
+                if (!audioEl.paused && !audioEl.ended) {
+                    return;
+                }
                 audioEl.currentTime = 0;
                 audioEl.volume = 0.9;
                 audioEl.play().catch(() => {
-                    playFallbackGiggle();
+                    if (!isBabyLaughPlaying) {
+                        playFallbackGiggle();
+                    }
                 });
             } else {
-                playFallbackGiggle();
+                if (!isBabyLaughPlaying) {
+                    playFallbackGiggle();
+                }
             }
         }
 
         function playFallbackGiggle() {
+            isBabyLaughPlaying = true;
+            setTimeout(() => { isBabyLaughPlaying = false; }, 800);
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 const ctx = new AudioCtx();
@@ -4058,6 +4167,116 @@
         }
 
         // ========================================================
+        // DIA 19: LA PRIMERA CARTA DE AITANA A SANTA
+        // ========================================================
+        const SANTA_STICKERS = ['👶', '👣', '❤️', '🎄', '⭐', '🧸', '🎀', '🎅', '✨'];
+        let d19CartaText = localStorage.getItem('d19CartaSantaText') || "";
+        let d19Stickers = JSON.parse(localStorage.getItem('d19CartaSantaStickers')) || [];
+        let d19Sent = JSON.parse(localStorage.getItem('d19CartaSantaSent')) || false;
+
+        window.addSantaSticker = function(emoji) {
+            d19Stickers.push(emoji);
+            localStorage.setItem('d19CartaSantaStickers', JSON.stringify(d19Stickers));
+            const d19 = diasDiciembre.find(d => d.dia === 19);
+            renderDia19CartaUI(d19.mensaje);
+        };
+
+        window.clearSantaStickers = function() {
+            d19Stickers = [];
+            localStorage.setItem('d19CartaSantaStickers', JSON.stringify(d19Stickers));
+            const d19 = diasDiciembre.find(d => d.dia === 19);
+            renderDia19CartaUI(d19.mensaje);
+        };
+
+        window.saveSantaDraft = function(val) {
+            d19CartaText = val;
+            localStorage.setItem('d19CartaSantaText', val);
+        };
+
+        window.sendSantaLetter = function() {
+            const ta = document.getElementById('santa-textarea');
+            if (ta) {
+                d19CartaText = ta.value.trim();
+                localStorage.setItem('d19CartaSantaText', d19CartaText);
+            }
+            if (!d19CartaText) {
+                alert("¡Escribe aunque sea un deseo cortito para que Santa lo pueda leer! 🎅❤️");
+                return;
+            }
+            d19Sent = true;
+            localStorage.setItem('d19CartaSantaSent', JSON.stringify(true));
+            const d19 = diasDiciembre.find(d => d.dia === 19);
+            renderDia19CartaUI(d19.mensaje);
+        };
+
+        window.editSantaLetter = function() {
+            d19Sent = false;
+            localStorage.setItem('d19CartaSantaSent', JSON.stringify(false));
+            const d19 = diasDiciembre.find(d => d.dia === 19);
+            renderDia19CartaUI(d19.mensaje);
+        };
+
+        function renderDia19CartaUI(baseMessage) {
+            let contentHTML = '';
+
+            if (!d19Sent) {
+                const stickersBtns = SANTA_STICKERS.map(s => `
+                    <button class="santa-sticker-btn" onclick="addSantaSticker('${s}')" title="Agregar ${s}">${s}</button>
+                `).join('');
+
+                const attachedHTML = d19Stickers.length > 0
+                    ? d19Stickers.map(s => `<span>${s}</span>`).join('')
+                    : `<span style="font-size:0.78rem; color:#999;">Toca los stickers de abajo para pegarlos aquí</span>`;
+
+                contentHTML = `
+                    <div class="santa-paper">
+                        <div class="santa-paper-header">Querido Santa Claus... 🎅</div>
+                        <p style="font-size:0.8rem; color:#666; margin-bottom:6px; text-align:center;">
+                            De: <b>Aitana y Mamá (María)</b> 👩‍👧
+                        </p>
+                        <textarea id="santa-textarea" class="santa-textarea" oninput="saveSantaDraft(this.value)" placeholder="Escribe aquí lo que le quieres pedir a Santa para Aitana y para nuestra familia...">${d19CartaText}</textarea>
+                        <div class="attached-stickers-box">${attachedHTML}</div>
+                    </div>
+
+                    <div class="stickers-tray">${stickersBtns}</div>
+
+                    <div class="cookie-controls-row">
+                        <button class="cookie-tool-btn" onclick="clearSantaStickers()">🗑️ Limpiar stickers</button>
+                        <button class="wish-btn" style="margin-top:0;" onclick="sendSantaLetter()">📮 Enviar al Polo Norte</button>
+                    </div>
+                `;
+            } else {
+                const attachedHTML = d19Stickers.length > 0
+                    ? `<div style="font-size:1.35rem; margin:8px 0;">${d19Stickers.join(' ')}</div>`
+                    : '';
+
+                contentHTML = `
+                    <div class="envelope-sent-box">
+                        <div style="font-size:3rem;">📨✨</div>
+                        <h3 style="font-family:'Mountains of Christmas', cursive; font-size:1.9rem; color:var(--rojo-principal); margin:6px 0;">
+                            ¡Carta enviada al Polo Norte!
+                        </h3>
+                        <div class="santa-paper" style="margin:12px 0;">
+                            <p style="font-size:0.85rem; line-height:1.5; color:#2b2b2b;">"${d19CartaText}"</p>
+                            ${attachedHTML}
+                        </div>
+                        <p style="font-size:0.86rem; color:var(--rojo-oscuro); line-height:1.5;">
+                            <b>Alexis:</b> No le digas a Aitana, pero Santa y yo ya leímos tu cartita y estamos trabajando juntos para que todos esos deseos se hagan realidad en nuestra vida ❤️👨‍👩‍👧
+                        </p>
+                        <button class="cookie-tool-btn" style="margin-top:12px;" onclick="editSantaLetter()">✏️ Ver o editar carta</button>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="d19-wrap">
+                    ${contentHTML}
+                </div>
+            `;
+        }
+
+        // ========================================================
         // DÍA 25: EL ARBOLITO QUE DECORAMOS + REGALITOS DE ABAJO
         // ========================================================
         function createPurpleRosesSVG(count) {
@@ -4260,6 +4479,8 @@
                 renderCocinaUI(item.mensaje);
             } else if (item.esDiaPanal) {
                 renderDia18PanalUI(item.mensaje);
+            } else if (item.esDiaCartaSanta) {
+                renderDia19CartaUI(item.mensaje);
             } else if (item.esDiaNavidad) {
                 renderNavidadUI(item.mensaje);
             } else {
