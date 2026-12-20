@@ -1770,6 +1770,253 @@
             animation: popIn 0.4s ease;
         }
 
+
+        /* =========================================
+           ESTILOS DIA 20: ARREGLA A AITANA
+           ========================================= */
+        .d20-wrap {
+            margin-top: 14px;
+            background: var(--crema);
+            border: 2px dashed var(--rojo-principal);
+            border-radius: 20px;
+            padding: 16px 14px;
+        }
+        .d20-steps {
+            display: flex;
+            gap: 6px;
+            margin: 10px 0 12px;
+        }
+        .d20-pill {
+            flex: 1;
+            height: 7px;
+            border-radius: 999px;
+            background: #f1dce3;
+            transition: background 0.35s ease;
+        }
+        .d20-pill.active { background: var(--rojo-principal); }
+        .d20-pill.done { background: #2b9348; }
+        .d20-stage {
+            position: relative;
+            height: 260px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #fff9fb 0%, #f5f9ff 100%);
+            border: 2.5px solid #f7dce4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 12px;
+            touch-action: none;
+            user-select: none;
+        }
+        .d20-stage.bath-mode {
+            background: linear-gradient(180deg, #e6f7ff 0%, #cceeff 100%);
+            border-color: #b6e3f8;
+        }
+        .d20-stage.photo-mode {
+            background: linear-gradient(180deg, #fff8e7 0%, #ffe8ee 100%);
+            border-color: #f6c967;
+        }
+        .d20-toast {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.95);
+            color: var(--rojo-oscuro);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            white-space: nowrap;
+            z-index: 20;
+        }
+        .d20-aitana {
+            position: relative;
+            width: 140px;
+            height: 162px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            margin-top: 20px;
+        }
+        .d20-aitana.bounce { animation: d20Bounce 0.55s ease; }
+        @keyframes d20Bounce {
+            0%, 100% { transform: scale(1); }
+            40% { transform: scale(1.07); }
+            70% { transform: scale(0.97); }
+        }
+        .d20-acc {
+            position: absolute;
+            top: -12px;
+            font-size: 36px;
+            z-index: 10;
+            filter: drop-shadow(0 3px 4px rgba(0,0,0,0.12));
+        }
+        .d20-head {
+            width: 82px;
+            height: 76px;
+            background: #ffdfd0;
+            border-radius: 50%;
+            position: relative;
+            border: 2px solid #f0beaa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 6;
+        }
+        .d20-hair {
+            position: absolute;
+            top: -3px;
+            width: 22px;
+            height: 13px;
+            border-top: 4px solid #5c3a2e;
+            border-radius: 50%;
+        }
+        .d20-eyes { display: flex; gap: 22px; margin-top: 6px; }
+        .d20-eye { width: 8px; height: 8px; background: #3a2323; border-radius: 50%; }
+        .d20-cheek {
+            position: absolute;
+            top: 44px;
+            width: 13px;
+            height: 7px;
+            background: rgba(244,114,148,0.38);
+            border-radius: 50%;
+        }
+        .d20-cheek.left { left: 11px; }
+        .d20-cheek.right { right: 11px; }
+        .d20-smile {
+            position: absolute;
+            bottom: 14px;
+            width: 17px;
+            height: 8px;
+            border-bottom: 3px solid #b85d6f;
+            border-radius: 0 0 18px 18px;
+        }
+        .d20-body {
+            width: 78px;
+            height: 72px;
+            margin-top: -10px;
+            border-radius: 24px 24px 20px 20px;
+            background: #ffdfd0;
+            border: 2px solid #f0beaa;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 4;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .d20-body.diaper::after {
+            content: "";
+            position: absolute;
+            bottom: 0; left: -2px; right: -2px; height: 32px;
+            background: #ffffff;
+            border-top: 3px solid #cbd5e1;
+            border-radius: 0 0 20px 20px;
+        }
+        .d20-body.santa { background: #dc2626; border-color: #b91c1c; }
+        .d20-body.santa::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 11px; background: #fff; }
+        .d20-body.santa::after { content: ""; position: absolute; top: 32px; left: 0; right: 0; height: 11px; background: #1f2937; }
+        .d20-body.dress { background: #166534; border-color: #14532d; width: 92px; border-radius: 24px 24px 12px 12px; }
+        .d20-body.dress::after { content: "🎀"; position: absolute; top: 8px; font-size: 24px; }
+        .d20-body.reindeer { background: #9a6b43; border-color: #7c5230; }
+        .d20-body.reindeer::after { content: "🔴"; position: absolute; top: 20px; font-size: 20px; }
+        .d20-tub {
+            position: absolute;
+            bottom: 12px;
+            width: 196px;
+            height: 68px;
+            background: linear-gradient(180deg, #ffffff, #e2e8f0);
+            border: 3px solid #94a3b8;
+            border-radius: 14px 14px 44px 44px;
+            z-index: 8;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 -10px 18px rgba(0,0,0,0.06);
+        }
+        .d20-tub.show { display: flex; }
+        .d20-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 15;
+            animation: d20FloatUp 1.05s ease-out forwards;
+        }
+        @keyframes d20FloatUp {
+            0% { transform: translateY(0) scale(0.7); opacity: 1; }
+            100% { transform: translateY(-60px) scale(1.25); opacity: 0; }
+        }
+        .d20-powder {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: rgba(255,255,255,0.92);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 14;
+            animation: d20Poof 0.85s ease-out forwards;
+        }
+        @keyframes d20Poof {
+            0% { transform: scale(0.4); opacity: 0.95; }
+            100% { transform: scale(2.3) translateY(-16px); opacity: 0; }
+        }
+        .d20-progress-wrap {
+            width: 100%;
+            height: 10px;
+            background: #f3e0e6;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+        .d20-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #fb7185, var(--rojo-principal));
+            transition: width 0.2s ease;
+        }
+        .d20-btn-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 8px;
+        }
+        .d20-chip {
+            background: var(--blanco);
+            color: var(--texto);
+            border: 2px solid #f7d0dc;
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            flex: 1;
+            min-width: 82px;
+        }
+        .d20-chip.selected {
+            background: var(--rojo-suave);
+            border-color: var(--rojo-principal);
+            color: var(--rojo-oscuro);
+        }
+        .d20-photo-card {
+            background: #fff7f9;
+            border: 2px dashed #f4a4b8;
+            border-radius: 16px;
+            padding: 12px;
+            margin-top: 8px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            font-style: italic;
+            animation: popIn 0.35s ease;
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -2012,7 +2259,13 @@
                 mensaje: "Otro dia mas en el futuro jeje, mi amorcito le podrias ayudar a escribir y a decorar una cartita para que Aitana le envie a Papa Noel ❤️",
                 esDiaCartaSanta: true
             },
-            { dia: 20, sticker: "🎁", titulo: "Día 20: Vale VIP", mensaje: "🎟️ <b>CUPÓN VÁLIDO POR:</b> Un masaje relajante de 30 minutos sin quejas cuando nos veamos." },
+            {
+                dia: 20,
+                sticker: "🛁",
+                titulo: "Día 20: Arregla a Aitana 🎄",
+                mensaje: "¡Hoy toca consentir a nuestra princesita! Báñala, ponle su talco y pañal limpio, y elige su conjunto navideño ❤️",
+                esDiaArreglaAitana: true
+            },
             { dia: 21, sticker: "🌙", titulo: "Día 21: Bajo el mismo cielo", mensaje: "Cuando mires la luna esta noche, recuerda que yo estoy mirando exactamente la misma pensando en ti." },
             { dia: 22, sticker: "🔔", titulo: "Día 22: Espíritu navideño", mensaje: "Te amo hoy, mañana y todas las Navidades que nos quedan por construir juntos." },
             { dia: 23, sticker: "🥂", titulo: "Día 23: Víspera", mensaje: "Mañana ya es Nochebuena. Gracias por hacer este año tan inolvidable para mí." },
@@ -4437,6 +4690,230 @@
         }
 
         // ========================================================
+
+        // ========================================================
+        // DÍA 20: ARREGLA A AITANA
+        // ========================================================
+        let d20Step = 1;
+        let d20Progress = 0;
+        let d20PowderDone = false;
+        let d20DiaperDone = false;
+        let d20Outfit = 'santa';
+        let d20Acc = '🎅';
+        let d20PhotoTaken = false;
+
+        function d20SpawnParticle(stage, emoji, x, y) {
+            const el = document.createElement('div');
+            el.className = 'd20-particle';
+            el.textContent = emoji;
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            el.style.fontSize = (18 + Math.random() * 14) + 'px';
+            stage.appendChild(el);
+            setTimeout(() => el.remove(), 1050);
+        }
+
+        function d20SpawnPowder(stage, x, y) {
+            const el = document.createElement('div');
+            el.className = 'd20-powder';
+            el.style.left = (x - 12) + 'px';
+            el.style.top = (y - 12) + 'px';
+            stage.appendChild(el);
+            setTimeout(() => el.remove(), 850);
+        }
+
+        function d20Bounce() {
+            const el = document.getElementById('d20-aitana');
+            if (!el) return;
+            el.classList.remove('bounce');
+            void el.offsetWidth;
+            el.classList.add('bounce');
+        }
+
+        function renderDia20UI(baseMessage) {
+            let p1 = d20Step > 1 ? 'done' : 'active';
+            let p2 = d20Step > 2 ? 'done' : (d20Step === 2 ? 'active' : '');
+            let p3 = d20PhotoTaken ? 'done' : (d20Step === 3 ? 'active' : '');
+
+            let stageClass = 'd20-stage';
+            if (d20Step === 1) stageClass += ' bath-mode';
+            if (d20PhotoTaken) stageClass += ' photo-mode';
+
+            let bodyClass = 'd20-body';
+            if (d20Step === 2 && d20DiaperDone) bodyClass += ' diaper';
+            if (d20Step === 3) bodyClass += ' ' + d20Outfit;
+
+            let accText = d20Step === 3 ? d20Acc : '';
+            let toastText = 'Cuidado con los ojitos';
+            if (d20Step === 1 && d20Progress >= 100) toastText = '¡Llena de burbujas! Ahora enjuágala 🚿';
+            if (d20Step === 2) {
+                toastText = (d20PowderDone && d20DiaperDone) ? '¡Listísima y suavecita! ✨' : 'Échale talco y ponle su pañal 🧴';
+            }
+            if (d20Step === 3) {
+                toastText = d20PhotoTaken ? '📸 ¡Lista para Navidad!' : 'Elige su look navideño 🎄';
+            }
+
+            let controlsHTML = '';
+            if (d20Step === 1) {
+                controlsHTML = `
+                    <div class="d20-progress-wrap"><div class="d20-progress-bar" id="d20-progress-bar" style="width:${d20Progress}%"></div></div>
+                    <p style="font-size:0.78rem; color:#666;">Desliza el dedo (o el mouse) sobre Aitana para hacer espuma 🫧</p>
+                    <div class="d20-btn-row">
+                        <button class="wish-btn" id="d20-rinse-btn" ${d20Progress < 100 ? 'disabled style="opacity:0.45; cursor:not-allowed;"' : ''} onclick="d20GoStep2()">Enjuagar y secar 🚿</button>
+                    </div>
+                `;
+            } else if (d20Step === 2) {
+                controlsHTML = `
+                    <p style="font-size:0.78rem; color:#666;">Usa los dos botoncitos para dejarla fresquecita</p>
+                    <div class="d20-btn-row">
+                        <button class="d20-chip ${d20PowderDone ? 'selected' : ''}" onclick="d20ApplyPowder()">🧴 Echar talco</button>
+                        <button class="d20-chip ${d20DiaperDone ? 'selected' : ''}" onclick="d20ApplyDiaper()">🩲 Poner pañal</button>
+                    </div>
+                    <div class="d20-btn-row">
+                        <button class="wish-btn" ${(d20PowderDone && d20DiaperDone) ? '' : 'disabled style="opacity:0.45; cursor:not-allowed;"'} onclick="d20GoStep3()">Ir al vestuario 👗</button>
+                    </div>
+                `;
+            } else if (!d20PhotoTaken) {
+                controlsHTML = `
+                    <p style="font-size:0.78rem; color:#666;">Combina su conjunto y su gorrito o moño</p>
+                    <div class="d20-btn-row">
+                        <button class="d20-chip ${d20Outfit === 'santa' ? 'selected' : ''}" onclick="d20SetOutfit('santa')">🎅 Santa</button>
+                        <button class="d20-chip ${d20Outfit === 'dress' ? 'selected' : ''}" onclick="d20SetOutfit('dress')">👗 Vestidito</button>
+                        <button class="d20-chip ${d20Outfit === 'reindeer' ? 'selected' : ''}" onclick="d20SetOutfit('reindeer')">🦌 Reno</button>
+                    </div>
+                    <div class="d20-btn-row">
+                        <button class="d20-chip ${d20Acc === '🎅' ? 'selected' : ''}" onclick="d20SetAcc('🎅')">Gorrito</button>
+                        <button class="d20-chip ${d20Acc === '🎀' ? 'selected' : ''}" onclick="d20SetAcc('🎀')">Moño</button>
+                        <button class="d20-chip ${d20Acc === '🎄' ? 'selected' : ''}" onclick="d20SetAcc('🎄')">Pin</button>
+                    </div>
+                    <div class="d20-btn-row">
+                        <button class="wish-btn" onclick="d20TakePhoto()">¡Foto para el recuerdo! 📸</button>
+                    </div>
+                `;
+            } else {
+                controlsHTML = `
+                    <div class="d20-photo-card">
+                        “Mira qué hermosa nos quedó nuestra princesa… igualita de linda a su mamá. Ya me muero de ganas de vivir esto de verdad contigo, mi amor ❤️👨‍👩‍👧”
+                    </div>
+                    <div class="d20-btn-row">
+                        <button class="cookie-tool-btn" onclick="d20Restart()">Volver a jugar ✨</button>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="d20-wrap">
+                    <div class="d20-steps">
+                        <div class="d20-pill ${p1}"></div>
+                        <div class="d20-pill ${p2}"></div>
+                        <div class="d20-pill ${p3}"></div>
+                    </div>
+                    <div class="${stageClass}" id="d20-stage">
+                        <div class="d20-toast" id="d20-toast">${toastText}</div>
+                        <div class="d20-aitana" id="d20-aitana">
+                            <div class="d20-acc">${accText}</div>
+                            <div class="d20-head">
+                                <div class="d20-hair"></div>
+                                <div class="d20-eyes"><div class="d20-eye"></div><div class="d20-eye"></div></div>
+                                <div class="d20-cheek left"></div>
+                                <div class="d20-cheek right"></div>
+                                <div class="d20-smile"></div>
+                            </div>
+                            <div class="${bodyClass}"></div>
+                        </div>
+                        <div class="d20-tub ${d20Step === 1 ? 'show' : ''}"><span style="font-size:26px;">🛁</span></div>
+                    </div>
+                    ${controlsHTML}
+                </div>
+            `;
+
+            if (d20Step === 1) {
+                const st = document.getElementById('d20-stage');
+                let rubbing = false;
+                const onMove = (e) => {
+                    if (!rubbing || d20Step !== 1) return;
+                    const rect = st.getBoundingClientRect();
+                    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+                    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+                    if (Math.random() < 0.45) {
+                        d20SpawnParticle(st, Math.random() < 0.7 ? '🫧' : '🧼', cx - rect.left, cy - rect.top);
+                    }
+                    if (d20Progress < 100) {
+                        d20Progress = Math.min(100, d20Progress + 2.5);
+                        const bar = document.getElementById('d20-progress-bar');
+                        if (bar) bar.style.width = d20Progress + '%';
+                        if (d20Progress >= 100) {
+                            const btn = document.getElementById('d20-rinse-btn');
+                            if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer'; }
+                            const t = document.getElementById('d20-toast');
+                            if (t) t.textContent = '¡Llena de burbujas! Ahora enjuágala 🚿';
+                        }
+                    }
+                };
+                st.addEventListener('pointerdown', (e) => { rubbing = true; onMove(e); });
+                st.addEventListener('pointermove', onMove);
+                window.addEventListener('pointerup', () => { rubbing = false; });
+                st.addEventListener('touchstart', (e) => { rubbing = true; onMove(e); }, { passive: true });
+                st.addEventListener('touchmove', onMove, { passive: true });
+                window.addEventListener('touchend', () => { rubbing = false; });
+            }
+        }
+
+        window.d20GoStep2 = function() {
+            d20Step = 2;
+            const d20 = diasDiciembre.find(d => d.dia === 20);
+            renderDia20UI(d20.mensaje);
+        };
+        window.d20ApplyPowder = function() {
+            d20PowderDone = true;
+            const d20 = diasDiciembre.find(d => d.dia === 20);
+            renderDia20UI(d20.mensaje);
+            const st = document.getElementById('d20-stage');
+            if (st) {
+                for (let i = 0; i < 10; i++) d20SpawnPowder(st, 110 + Math.random() * 110, 120 + Math.random() * 80);
+            }
+        };
+        window.d20ApplyDiaper = function() {
+            d20DiaperDone = true;
+            const d20 = diasDiciembre.find(d => d.dia === 20);
+            renderDia20UI(d20.mensaje);
+            d20Bounce();
+        };
+        window.d20GoStep3 = function() {
+            d20Step = 3;
+            const d20 = diasDiciembre.find(d => d.dia === 20);
+            renderDia20UI(d20.mensaje);
+        };
+        window.d20SetOutfit = function(o) {
+            d20Outfit = o;
+            const d20 = diasDiciembre.find(d => d.dia === 20);
+            renderDia20UI(d20.mensaje);
+            d20Bounce();
+        };
+        window.d20SetAcc = function(a) {
+            d20Acc = a;
+            const d20 = diasDiciembre.find(d => d.dia === 20);
+            renderDia20UI(d20.mensaje);
+            d20Bounce();
+        };
+        window.d20TakePhoto = function() {
+            d20PhotoTaken = true;
+            const d20 = diasDiciembre.find(d => d.dia === 20);
+            renderDia20UI(d20.mensaje);
+            d20Bounce();
+            const st = document.getElementById('d20-stage');
+            if (st) {
+                for (let i = 0; i < 16; i++) d20SpawnParticle(st, i % 2 === 0 ? '⭐' : '✨', 60 + Math.random() * 220, 80 + Math.random() * 130);
+            }
+        };
+        window.d20Restart = function() {
+            d20Step = 1; d20Progress = 0; d20PowderDone = false; d20DiaperDone = false;
+            d20Outfit = 'santa'; d20Acc = '🎅'; d20PhotoTaken = false;
+            const d20 = diasDiciembre.find(d => d.dia === 20);
+            renderDia20UI(d20.mensaje);
+        };
+
         // DÍA 25: EL ARBOLITO QUE DECORAMOS + REGALITOS DE ABAJO
         // ========================================================
         function createPurpleRosesSVG(count) {
@@ -4641,6 +5118,8 @@
                 renderDia18PanalUI(item.mensaje);
             } else if (item.esDiaCartaSanta) {
                 renderDia19CartaUI(item.mensaje);
+            } else if (item.esDiaArreglaAitana) {
+                renderDia20UI(item.mensaje);
             } else if (item.esDiaNavidad) {
                 renderNavidadUI(item.mensaje);
             } else {
