@@ -2017,6 +2017,140 @@
             animation: popIn 0.35s ease;
         }
 
+
+        /* =========================================
+           ESTILOS DIA 21: PREPARAR LA MESA
+           ========================================= */
+        .d21-wrap {
+            margin-top: 14px;
+            background: var(--crema);
+            border: 2px dashed var(--rojo-principal);
+            border-radius: 20px;
+            padding: 14px 12px;
+        }
+        .d21-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--blanco);
+            border: 2px solid var(--rojo-suave);
+            border-radius: 12px;
+            padding: 7px 12px;
+            margin-bottom: 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--rojo-oscuro);
+        }
+        .d21-canvas-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 6px 0 8px;
+        }
+        #d21-table-canvas {
+            background: #fff8f0;
+            border: 3px solid #d4a373;
+            border-radius: 18px;
+            touch-action: none;
+            cursor: grab;
+            max-width: 100%;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.06);
+        }
+        #d21-table-canvas:active {
+            cursor: grabbing;
+        }
+        .d21-hint {
+            font-size: 0.78rem;
+            color: #6f3b11;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .d21-tray-note {
+            font-size: 0.74rem;
+            color: #666;
+            margin-top: 4px;
+        }
+        .d21-done-card {
+            background: linear-gradient(180deg, #fffdf5 0%, #fff0f3 100%);
+            border: 2.5px solid var(--rojo-principal);
+            border-radius: 16px;
+            padding: 14px 12px;
+            margin-top: 10px;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: var(--texto);
+            animation: popIn 0.35s ease;
+        }
+        .d21-wine-btn {
+            background: linear-gradient(135deg, #9b111e, #d62828);
+            color: var(--blanco);
+            border: none;
+            padding: 9px 18px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            margin-top: 8px;
+            box-shadow: 0 4px 12px rgba(155, 17, 30, 0.3);
+        }
+        .d21-wine-btn:hover {
+            transform: scale(1.03);
+        }
+        .d21-candle-btn {
+            background: linear-gradient(135deg, #f4a261, #e76f51);
+            color: var(--blanco);
+            border: none;
+            padding: 9px 18px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            margin-top: 8px;
+            box-shadow: 0 4px 12px rgba(231, 111, 81, 0.35);
+        }
+        .d21-candle-btn:hover {
+            transform: scale(1.03);
+        }
+        .d21-toast-box {
+            margin-top: 10px;
+            background: var(--blanco);
+            border: 2.5px solid var(--rojo-principal);
+            border-radius: 16px;
+            padding: 12px;
+            animation: popIn 0.3s ease;
+        }
+        .d21-toast-box textarea {
+            width: 100%;
+            height: 70px;
+            border: 2px solid var(--rojo-suave);
+            border-radius: 10px;
+            padding: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            resize: none;
+            outline: none;
+            margin-top: 6px;
+        }
+        .d21-toast-box textarea:focus {
+            border-color: var(--rojo-principal);
+        }
+        .d21-toast-card {
+            background: linear-gradient(180deg, #fffdf5 0%, #fff0f3 100%);
+            border: 2px solid var(--rojo-principal);
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-top: 8px;
+            text-align: left;
+            font-size: 0.84rem;
+            line-height: 1.45;
+            animation: popIn 0.35s ease;
+        }
+        .d21-toast-card.alexis {
+            border-color: #9b111e;
+            background: linear-gradient(180deg, #fff5f5 0%, #ffe8e8 100%);
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -2266,7 +2400,13 @@
                 mensaje: "¡Hoy toca consentir a nuestra princesita! Báñala, ponle su talco y pañal limpio, y elige su conjunto navideño ❤️",
                 esDiaArreglaAitana: true
             },
-            { dia: 21, sticker: "🌙", titulo: "Día 21: Bajo el mismo cielo", mensaje: "Cuando mires la luna esta noche, recuerda que yo estoy mirando exactamente la misma pensando en ti." },
+            {
+                dia: 21,
+                sticker: "🍽️",
+                titulo: "Día 21: Preparar la mesa",
+                mensaje: "Mi princesa hermosa hoy prepararemos la mesa, con la comida tan rica que hiciste para nosotros y la comidita que hiciste para nuestra Aitana ❤️<br><b>Coloca los platos en la mesa y el platito de Aitana en su mesita</b> (desliza para colocar los platos, las velas y servir el vino para el brindis 🥂).",
+                esDiaPrepararMesa: true
+            },
             { dia: 22, sticker: "🔔", titulo: "Día 22: Espíritu navideño", mensaje: "Te amo hoy, mañana y todas las Navidades que nos quedan por construir juntos." },
             { dia: 23, sticker: "🥂", titulo: "Día 23: Víspera", mensaje: "Mañana ya es Nochebuena. Gracias por hacer este año tan inolvidable para mí." },
             { dia: 24, sticker: "🎄", titulo: "Día 24: ¡Nochebuena!", mensaje: "¡Feliz Nochebuena, mi vida! Brindo por ti, por nosotros y por el hermoso futuro que nos espera." },
@@ -4914,6 +5054,359 @@
             renderDia20UI(d20.mensaje);
         };
 
+
+        // ========================================================
+        // DÍA 21: PREPARAR LA MESA (VELAS + VINO + BRINDIS)
+        // ========================================================
+        let d21Placed = JSON.parse(localStorage.getItem('d21MesaPlaced_v2')) || {
+            platoAlexis: false,
+            platoMaria: false,
+            papillaAitana: false,
+            velas: false,
+            velasPrendidas: false,
+            copaAlexis: false,
+            copaMaria: false,
+            vinoServido: false,
+            brindisMaria: ""
+        };
+
+        const D21_BRINDIS_ALEXIS = "Brindo por nosotros, mi princesa hermosa. Por cada comida que soñamos preparar juntos, por nuestra pequeña Aitana y por todas las Navidades que nos esperan en nuestra propia casita. ¡Salud, mi amor, te amo infinito! 🥂❤️";
+
+        function d21CountDone() {
+            let c = 0;
+            ['platoAlexis', 'platoMaria', 'papillaAitana', 'velas', 'velasPrendidas', 'copaAlexis', 'copaMaria', 'vinoServido'].forEach(k => {
+                if (d21Placed[k]) c++;
+            });
+            if (d21Placed.brindisMaria && d21Placed.brindisMaria.trim().length > 0) c++;
+            return c;
+        }
+
+        function attachDia21Canvas() {
+            const canvas = document.getElementById('d21-table-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const items = [
+                { id: 'platoAlexis', label: 'Alexis', emoji: '🍽️', homeX: 46, homeY: 34, targetX: 98, targetY: 164, r: 34 },
+                { id: 'platoMaria', label: 'María', emoji: '🍽️', homeX: 102, homeY: 34, targetX: 202, targetY: 164, r: 34 },
+                { id: 'papillaAitana', label: 'Papilla', emoji: '🍓', homeX: 158, homeY: 34, targetX: 150, targetY: 268, r: 34 },
+                { id: 'velas', label: 'Velas', emoji: '🕯️', homeX: 214, homeY: 34, targetX: 150, targetY: 132, r: 28 },
+                { id: 'copaAlexis', label: 'Copa A', emoji: '🍷', homeX: 260, homeY: 34, targetX: 130, targetY: 196, r: 24 },
+                { id: 'copaMaria', label: 'Copa M', emoji: '🍷', homeX: 294, homeY: 34, targetX: 170, targetY: 196, r: 24 }
+            ];
+
+            let dragging = null;
+            let dragPos = null;
+
+            const drawScene = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Bandeja de objetos arriba
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#f3d5d5';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(10, 8, 300, 56, 14);
+                ctx.fill();
+                ctx.stroke();
+
+                // Mesa principal (Alexis y María)
+                ctx.fillStyle = '#9b111e';
+                ctx.strokeStyle = '#750d17';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.roundRect(38, 88, 224, 134, 22);
+                ctx.fill();
+                ctx.stroke();
+
+                // Mantel interior crema/rojo
+                ctx.fillStyle = '#d62828';
+                ctx.beginPath();
+                ctx.roundRect(48, 96, 204, 118, 16);
+                ctx.fill();
+
+                ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                ctx.font = 'bold 11px Poppins, Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('🎄 Nuestra Mesa (Alexis & María) 🎄', 150, 112);
+
+                // Mesita / silla alta de Aitana
+                ctx.fillStyle = '#ffe5ec';
+                ctx.strokeStyle = '#ff758f';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(88, 236, 124, 62, 16);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#c9184a';
+                ctx.font = 'bold 10px Poppins, Arial';
+                ctx.fillText('👶 Mesita de Aitana', 150, 250);
+
+                // Dibujar zonas destino
+                const drawSlot = (x, y, rad, text, placed) => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(x, y, rad, 0, Math.PI * 2);
+                    ctx.fillStyle = placed ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.28)';
+                    ctx.fill();
+                    if (!placed) {
+                        ctx.setLineDash([4, 4]);
+                        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = text === 'Papilla' ? '#c9184a' : '#ffffff';
+                    ctx.font = '600 9px Poppins, Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(text, x, y + rad + 10);
+                    ctx.restore();
+                };
+
+                drawSlot(98, 164, 24, 'Alexis', d21Placed.platoAlexis);
+                drawSlot(202, 164, 24, 'María', d21Placed.platoMaria);
+                drawSlot(150, 272, 19, 'Papilla', d21Placed.papillaAitana);
+                drawSlot(150, 134, 15, 'Velas', d21Placed.velas);
+                drawSlot(130, 196, 11, '', d21Placed.copaAlexis);
+                drawSlot(170, 196, 11, '', d21Placed.copaMaria);
+
+                // Elementos YA colocados en la mesa
+                if (d21Placed.platoAlexis) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath(); ctx.arc(98, 164, 22, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = '#e5e7eb'; ctx.lineWidth = 2; ctx.stroke();
+                    ctx.font = '15px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText('🍗', 90, 158);
+                    ctx.fillText('🥗', 106, 158);
+                    ctx.fillText('🥔', 98, 173);
+                }
+                if (d21Placed.platoMaria) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath(); ctx.arc(202, 164, 22, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = '#e5e7eb'; ctx.lineWidth = 2; ctx.stroke();
+                    ctx.font = '15px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText('🍗', 194, 158);
+                    ctx.fillText('🥗', 210, 158);
+                    ctx.fillText('🥔', 202, 173);
+                }
+                if (d21Placed.papillaAitana) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath(); ctx.arc(150, 272, 17, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#ff758f';
+                    ctx.beginPath(); ctx.arc(150, 272, 12, 0, Math.PI * 2); ctx.fill();
+                    ctx.font = '13px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText('🍓', 150, 272);
+                }
+                if (d21Placed.velas) {
+                    if (d21Placed.velasPrendidas) {
+                        const grad = ctx.createRadialGradient(150, 132, 4, 150, 132, 34);
+                        grad.addColorStop(0, 'rgba(255, 220, 100, 0.85)');
+                        grad.addColorStop(1, 'rgba(255, 160, 0, 0)');
+                        ctx.fillStyle = grad;
+                        ctx.beginPath(); ctx.arc(150, 132, 34, 0, Math.PI * 2); ctx.fill();
+                    }
+                    ctx.font = '24px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText('🕯️', 150, 134);
+                    if (d21Placed.velasPrendidas) {
+                        ctx.font = '13px Arial';
+                        ctx.fillText('🔥', 150, 120);
+                    }
+                }
+                if (d21Placed.copaAlexis) {
+                    ctx.font = '19px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(d21Placed.vinoServido ? '🍷' : '🥂', 130, 196);
+                }
+                if (d21Placed.copaMaria) {
+                    ctx.font = '19px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(d21Placed.vinoServido ? '🍷' : '🥂', 170, 196);
+                }
+
+                // Elementos aún en la bandeja superior
+                items.forEach(item => {
+                    if (d21Placed[item.id]) return;
+                    if (dragging && dragging.id === item.id) return;
+                    ctx.font = '22px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(item.emoji, item.homeX, item.homeY - 4);
+                    ctx.font = '600 8px Poppins, Arial';
+                    ctx.fillStyle = '#6f3b11';
+                    ctx.fillText(item.label, item.homeX, item.homeY + 18);
+                });
+
+                // Elemento siendo arrastrado
+                if (dragging && dragPos) {
+                    ctx.font = '32px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(dragging.emoji, dragPos.x, dragPos.y);
+                }
+            };
+
+            drawScene();
+
+            const getPos = (cx, cy) => {
+                const r = canvas.getBoundingClientRect();
+                return {
+                    x: (cx - r.left) * (canvas.width / r.width),
+                    y: (cy - r.top) * (canvas.height / r.height)
+                };
+            };
+
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                const pos = getPos(e.clientX, e.clientY);
+                const hit = items.find(it => !d21Placed[it.id] && Math.hypot(pos.x - it.homeX, pos.y - it.homeY) < 28);
+                if (hit) {
+                    dragging = hit;
+                    dragPos = pos;
+                    drawScene();
+                } else if (d21Placed.velas && !d21Placed.velasPrendidas && Math.hypot(pos.x - 150, pos.y - 134) < 26) {
+                    d21PrenderVelas();
+                }
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                e.preventDefault();
+                dragPos = getPos(e.clientX, e.clientY);
+                drawScene();
+            });
+
+            const finishDrag = () => {
+                if (dragging && dragPos) {
+                    const dist = Math.hypot(dragPos.x - dragging.targetX, dragPos.y - dragging.targetY);
+                    if (dist <= dragging.r + 18) {
+                        d21Placed[dragging.id] = true;
+                        localStorage.setItem('d21MesaPlaced_v2', JSON.stringify(d21Placed));
+                        const d21 = diasDiciembre.find(d => d.dia === 21);
+                        renderDia21MesaUI(d21.mensaje);
+                        return;
+                    }
+                }
+                dragging = null;
+                dragPos = null;
+                drawScene();
+            };
+
+            canvas.addEventListener('pointerup', finishDrag);
+            canvas.addEventListener('pointercancel', finishDrag);
+            canvas.addEventListener('pointerleave', finishDrag);
+        }
+
+        function renderDia21MesaUI(baseMessage) {
+            const doneCount = d21CountDone();
+            const allPlaced = ['platoAlexis', 'platoMaria', 'papillaAitana', 'velas', 'copaAlexis', 'copaMaria'].every(k => d21Placed[k]);
+            const hasBrindisMaria = d21Placed.brindisMaria && d21Placed.brindisMaria.trim().length > 0;
+
+            let hintText = 'Desliza cada objeto de la bandeja hacia su lugar en la mesa';
+            if (d21Placed.velas && !d21Placed.velasPrendidas) {
+                hintText = '🔥 ¡Toca las velas en la mesa o el botón de abajo para prenderlas!';
+            } else if (allPlaced && d21Placed.velasPrendidas && !d21Placed.vinoServido) {
+                hintText = 'Ahora toca el botón para servir el vino 🍷';
+            } else if (d21Placed.vinoServido && !hasBrindisMaria) {
+                hintText = '¡Copa lista! Escribe tu brindis de Nochebuena 🥂';
+            } else if (hasBrindisMaria) {
+                hintText = '✨ ¡Salud, mi amor! Todo listo en nuestra mesa ❤️';
+            }
+
+            let actionHTML = '';
+            if (d21Placed.velas && !d21Placed.velasPrendidas) {
+                actionHTML += `<button class="d21-candle-btn" onclick="d21PrenderVelas()">🔥 Prender las velas</button>`;
+            }
+            if (allPlaced && d21Placed.velasPrendidas && !d21Placed.vinoServido) {
+                actionHTML += `<button class="d21-wine-btn" onclick="d21ServirVino()">🍷 Servir el vino para el brindis</button>`;
+            }
+            if (d21Placed.vinoServido && !hasBrindisMaria) {
+                actionHTML += `
+                    <div class="d21-toast-box">
+                        <p style="font-size:0.84rem; font-weight:700; color:var(--rojo-principal);">🥂 Tu brindis, mi amor:</p>
+                        <textarea id="d21-brindis-input" placeholder="Escribe aquí tu brindis para nuestra cena..."></textarea>
+                        <button class="d21-wine-btn" onclick="d21GuardarBrindis()">✨ Decir mi brindis</button>
+                    </div>
+                `;
+            }
+            if (hasBrindisMaria) {
+                actionHTML += `
+                    <div class="d21-toast-card">
+                        <strong>🥂 Brindis de María:</strong><br>
+                        “${d21Placed.brindisMaria}”
+                    </div>
+                    <div class="d21-toast-card alexis">
+                        <strong>🍷 Brindis de Alexis:</strong><br>
+                        “${D21_BRINDIS_ALEXIS}”
+                    </div>
+                    <div style="margin-top:8px;">
+                        <button class="cookie-tool-btn" onclick="d21ResetMesa()">🔄 Volver a armar la mesa</button>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="d21-wrap">
+                    <div class="d21-status-bar">
+                        <span>🍽️ Mesa lista:</span>
+                        <span>${doneCount} / 9</span>
+                    </div>
+                    <p class="d21-hint">${hintText}</p>
+                    <div class="d21-canvas-wrap">
+                        <canvas id="d21-table-canvas" width="320" height="310"></canvas>
+                    </div>
+                    ${actionHTML}
+                    <p class="d21-tray-note">Incluye los 2 platos del Día 17 (🍗 🥗 🥔) y la papilla de fresita de Aitana (🍓).</p>
+                </div>
+            `;
+
+            attachDia21Canvas();
+        }
+
+        window.d21PrenderVelas = function() {
+            d21Placed.velasPrendidas = true;
+            localStorage.setItem('d21MesaPlaced_v2', JSON.stringify(d21Placed));
+            const d21 = diasDiciembre.find(d => d.dia === 21);
+            renderDia21MesaUI(d21.mensaje);
+        };
+
+        window.d21ServirVino = function() {
+            d21Placed.vinoServido = true;
+            localStorage.setItem('d21MesaPlaced_v2', JSON.stringify(d21Placed));
+            const d21 = diasDiciembre.find(d => d.dia === 21);
+            renderDia21MesaUI(d21.mensaje);
+        };
+
+        window.d21GuardarBrindis = function() {
+            const ta = document.getElementById('d21-brindis-input');
+            if (!ta) return;
+            const txt = ta.value.trim();
+            if (!txt) {
+                alert("¡Escribe aunque sea un brindis cortito, mi amor! 🥂❤️");
+                return;
+            }
+            d21Placed.brindisMaria = txt;
+            localStorage.setItem('d21MesaPlaced_v2', JSON.stringify(d21Placed));
+            const d21 = diasDiciembre.find(d => d.dia === 21);
+            renderDia21MesaUI(d21.mensaje);
+        };
+
+        window.d21ResetMesa = function() {
+            d21Placed = {
+                platoAlexis: false,
+                platoMaria: false,
+                papillaAitana: false,
+                velas: false,
+                velasPrendidas: false,
+                copaAlexis: false,
+                copaMaria: false,
+                vinoServido: false,
+                brindisMaria: ""
+            };
+            localStorage.setItem('d21MesaPlaced_v2', JSON.stringify(d21Placed));
+            const d21 = diasDiciembre.find(d => d.dia === 21);
+            renderDia21MesaUI(d21.mensaje);
+        };
+
         // DÍA 25: EL ARBOLITO QUE DECORAMOS + REGALITOS DE ABAJO
         // ========================================================
         function createPurpleRosesSVG(count) {
@@ -5120,6 +5613,8 @@
                 renderDia19CartaUI(item.mensaje);
             } else if (item.esDiaArreglaAitana) {
                 renderDia20UI(item.mensaje);
+            } else if (item.esDiaPrepararMesa) {
+                renderDia21MesaUI(item.mensaje);
             } else if (item.esDiaNavidad) {
                 renderNavidadUI(item.mensaje);
             } else {
