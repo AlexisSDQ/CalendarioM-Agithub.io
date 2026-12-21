@@ -5537,62 +5537,213 @@ Salud por nuestra familia`;
             let holdingPour = false;
             let lastPos = null;
 
+            const drawCrystalGlass = (g, idx) => {
+                const lvl = d21WineState.copas[idx]; // 0..100
+                const fillH = Math.min(1, lvl / 100) * 52;
+
+                // Sombra suave en la mesa
+                ctx.save();
+                ctx.fillStyle = 'rgba(0,0,0,0.08)';
+                ctx.beginPath();
+                ctx.ellipse(g.x, g.y + 54, 22, 4.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Base 3D de la copa
+                const baseGrad = ctx.createLinearGradient(g.x - 18, g.y + 52, g.x + 18, g.y + 52);
+                baseGrad.addColorStop(0, '#c8d6df');
+                baseGrad.addColorStop(0.5, '#f4f8fb');
+                baseGrad.addColorStop(1, '#a9bbc7');
+                ctx.fillStyle = baseGrad;
+                ctx.strokeStyle = '#8fa3b0';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.ellipse(g.x, g.y + 52, 18, 4, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Tallo de cristal
+                const stemGrad = ctx.createLinearGradient(g.x - 2.5, g.y, g.x + 2.5, g.y);
+                stemGrad.addColorStop(0, '#9fb2bf');
+                stemGrad.addColorStop(0.45, '#ffffff');
+                stemGrad.addColorStop(1, '#8fa3b0');
+                ctx.fillStyle = stemGrad;
+                ctx.fillRect(g.x - 2.2, g.y + 24, 4.4, 28);
+
+                // Forma del cáliz
+                const bowlPath = () => {
+                    ctx.beginPath();
+                    ctx.moveTo(g.x - 20, g.y - 26);
+                    ctx.lineTo(g.x + 20, g.y - 26);
+                    ctx.bezierCurveTo(g.x + 24, g.y + 2, g.x + 19, g.y + 24, g.x, g.y + 25);
+                    ctx.bezierCurveTo(g.x - 19, g.y + 24, g.x - 24, g.y + 2, g.x - 20, g.y - 26);
+                    ctx.closePath();
+                };
+
+                // Fondo de cristal
+                const glassGrad = ctx.createLinearGradient(g.x - 22, g.y, g.x + 22, g.y);
+                glassGrad.addColorStop(0, 'rgba(255,255,255,0.65)');
+                glassGrad.addColorStop(0.3, 'rgba(225,240,250,0.18)');
+                glassGrad.addColorStop(0.75, 'rgba(200,220,235,0.12)');
+                glassGrad.addColorStop(1, 'rgba(255,255,255,0.5)');
+                bowlPath();
+                ctx.fillStyle = glassGrad;
+                ctx.fill();
+
+                // Vino tinto recortado dentro del cáliz
+                if (fillH > 0.5) {
+                    ctx.save();
+                    bowlPath();
+                    ctx.clip();
+
+                    const wineY = g.y + 25 - fillH;
+                    const wineGrad = ctx.createLinearGradient(g.x - 22, wineY, g.x + 22, wineY);
+                    if (lvl > 80) {
+                        wineGrad.addColorStop(0, '#3c096c');
+                        wineGrad.addColorStop(0.45, '#7209b7');
+                        wineGrad.addColorStop(1, '#240046');
+                    } else {
+                        wineGrad.addColorStop(0, '#4a040d');
+                        wineGrad.addColorStop(0.35, '#8b1122');
+                        wineGrad.addColorStop(0.68, '#b01e34');
+                        wineGrad.addColorStop(1, '#3d030a');
+                    }
+                    ctx.fillStyle = wineGrad;
+                    ctx.fillRect(g.x - 26, wineY, 52, fillH + 4);
+
+                    // Superficie brillante del vino
+                    ctx.fillStyle = lvl > 80 ? '#9d4edd' : '#d6334c';
+                    ctx.beginPath();
+                    ctx.ellipse(g.x, wineY, 21, 3.2, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Contorno del cáliz
+                bowlPath();
+                ctx.strokeStyle = '#90a4b0';
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+
+                // Boca superior (elipse)
+                ctx.strokeStyle = '#90a4b0';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.ellipse(g.x, g.y - 26, 20, 3.5, 0, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Reflejos de luz curvos en el cristal
+                ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+                ctx.lineWidth = 2.2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(g.x - 15, g.y - 18);
+                ctx.bezierCurveTo(g.x - 17, g.y - 2, g.x - 14, g.y + 12, g.x - 7, g.y + 19);
+                ctx.stroke();
+
+                ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(g.x + 15, g.y - 15);
+                ctx.bezierCurveTo(g.x + 16, g.y - 2, g.x + 14, g.y + 9, g.x + 9, g.y + 16);
+                ctx.stroke();
+
+                // Línea verde objetivo (62%..78%)
+                const greenY = g.y + 25 - 0.7 * 52;
+                ctx.strokeStyle = '#16a34a';
+                ctx.lineWidth = 2.4;
+                ctx.setLineDash([4, 3]);
+                ctx.beginPath();
+                ctx.moveTo(g.x - 25, greenY);
+                ctx.lineTo(g.x + 25, greenY);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = lvl >= 62 && lvl <= 82 ? '#16a34a' : '#2b9348';
+                ctx.font = 'bold 9.5px Poppins, Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(lvl >= 62 && lvl <= 82 ? '✓ OK' : g.label, g.x, g.y + 68);
+                ctx.restore();
+            };
+
+            const drawWineBottle = () => {
+                ctx.save();
+                ctx.translate(bottle.x, bottle.y);
+                if (holdingPour && d21WineState.activePourIdx !== -1 && !d21WineState.spilled) {
+                    ctx.rotate(d21WineState.activePourIdx === 0 ? -0.52 : 0.52);
+                }
+
+                // Degradado del vidrio verde oscuro
+                const bodyGrad = ctx.createLinearGradient(-14, 0, 14, 0);
+                bodyGrad.addColorStop(0, '#091f13');
+                bodyGrad.addColorStop(0.28, '#1e4d33');
+                bodyGrad.addColorStop(0.55, '#2f734d');
+                bodyGrad.addColorStop(0.85, '#133622');
+                bodyGrad.addColorStop(1, '#07170e');
+
+                // Cuerpo y cuello (pico apuntando hacia abajo para servir)
+                ctx.fillStyle = bodyGrad;
+                ctx.strokeStyle = '#07170e';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(-13, -24);
+                ctx.lineTo(13, -24);
+                ctx.quadraticCurveTo(15, -24, 15, -20);
+                ctx.lineTo(15, 2);
+                ctx.bezierCurveTo(15, 11, 6, 13, 6, 20);
+                ctx.lineTo(6, 30);
+                ctx.lineTo(-6, 30);
+                ctx.lineTo(-6, 20);
+                ctx.bezierCurveTo(-6, 13, -15, 11, -15, 2);
+                ctx.lineTo(-15, -20);
+                ctx.quadraticCurveTo(-15, -24, -13, -24);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Cápsula / tapa vino tinto en el cuello con anillo dorado
+                const capGrad = ctx.createLinearGradient(-6, 0, 6, 0);
+                capGrad.addColorStop(0, '#4a0610');
+                capGrad.addColorStop(0.4, '#a81c2e');
+                capGrad.addColorStop(1, '#3d050d');
+                ctx.fillStyle = capGrad;
+                ctx.fillRect(-6, 21, 12, 9);
+                ctx.fillStyle = '#d4af37';
+                ctx.fillRect(-6.5, 20, 13, 2);
+
+                // Etiqueta elegante crema con borde dorado
+                ctx.fillStyle = '#fdf6e9';
+                ctx.strokeStyle = '#d4af37';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.roundRect(-12, -14, 24, 20, 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.strokeStyle = '#8b1e2e';
+                ctx.lineWidth = 0.7;
+                ctx.strokeRect(-10, -12, 20, 16);
+
+                ctx.fillStyle = '#8b1e2e';
+                ctx.font = 'bold 4.8px Georgia, serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('RESERVA', 0, -5);
+                ctx.fillStyle = '#4a3b32';
+                ctx.font = 'bold 4.2px Poppins, Arial';
+                ctx.fillText('A & M', 0, 1.5);
+
+                // Reflejo blanco vertical en el vidrio
+                ctx.fillStyle = 'rgba(255,255,255,0.38)';
+                ctx.beginPath();
+                ctx.roundRect(-11, -20, 3.2, 23, 1.5);
+                ctx.fill();
+                ctx.restore();
+            };
+
             const draw = () => {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                // Dos copas
-                glasses.forEach((g, idx) => {
-                    const lvl = d21WineState.copas[idx]; // 0..100
-                    const fillH = Math.min(1, lvl / 100) * 52;
-
-                    // Base y tallo
-                    ctx.strokeStyle = '#6c757d';
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.moveTo(g.x, g.y + 26);
-                    ctx.lineTo(g.x, g.y + 52);
-                    ctx.moveTo(g.x - 16, g.y + 52);
-                    ctx.lineTo(g.x + 16, g.y + 52);
-                    ctx.stroke();
-
-                    // Interior vino
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.moveTo(g.x - 22, g.y - 26);
-                    ctx.lineTo(g.x + 22, g.y - 26);
-                    ctx.lineTo(g.x + 18, g.y + 18);
-                    ctx.quadraticCurveTo(g.x, g.y + 30, g.x - 18, g.y + 18);
-                    ctx.closePath();
-                    ctx.clip();
-                    ctx.fillStyle = lvl > 80 ? '#7209b7' : '#800f2f';
-                    ctx.fillRect(g.x - 24, g.y + 26 - fillH, 48, fillH);
-                    ctx.restore();
-
-                    // Borde de la copa
-                    ctx.strokeStyle = '#495057';
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.moveTo(g.x - 22, g.y - 26);
-                    ctx.lineTo(g.x + 22, g.y - 26);
-                    ctx.lineTo(g.x + 18, g.y + 18);
-                    ctx.quadraticCurveTo(g.x, g.y + 30, g.x - 18, g.y + 18);
-                    ctx.closePath();
-                    ctx.stroke();
-
-                    // Línea verde objetivo (62%..78%)
-                    const greenY = g.y + 26 - 0.7 * 52;
-                    ctx.strokeStyle = '#2b9348';
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.moveTo(g.x - 26, greenY);
-                    ctx.lineTo(g.x + 26, greenY);
-                    ctx.stroke();
-
-                    ctx.fillStyle = '#2b9348';
-                    ctx.font = 'bold 9px Poppins, Arial';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(lvl >= 62 && lvl <= 82 ? '✓ OK' : g.label, g.x, g.y + 66);
-                });
+                // Dos copas detalladas
+                glasses.forEach((g, idx) => drawCrystalGlass(g, idx));
 
                 // Mancha moradita si sirvió de más
                 if (d21WineState.spilled) {
@@ -5629,32 +5780,20 @@ Salud por nuestra familia`;
                 // Chorro de vino si está sirviendo
                 if (holdingPour && d21WineState.activePourIdx !== -1 && !d21WineState.spilled) {
                     const tg = glasses[d21WineState.activePourIdx];
-                    ctx.strokeStyle = '#800f2f';
-                    ctx.lineWidth = 5;
+                    const streamGrad = ctx.createLinearGradient(bottle.x, bottle.y + 22, tg.x, tg.y);
+                    streamGrad.addColorStop(0, '#a81c2e');
+                    streamGrad.addColorStop(1, '#5c0a16');
+                    ctx.strokeStyle = streamGrad;
+                    ctx.lineWidth = 4.5;
+                    ctx.lineCap = 'round';
                     ctx.beginPath();
-                    ctx.moveTo(bottle.x, bottle.y + 18);
-                    ctx.lineTo(tg.x, tg.y - 4);
+                    ctx.moveTo(bottle.x + (d21WineState.activePourIdx === 0 ? 14 : -14), bottle.y + 24);
+                    ctx.quadraticCurveTo(tg.x, bottle.y + 38, tg.x, tg.y + 4);
                     ctx.stroke();
                 }
 
-                // Botella de vino deslizable
-                ctx.save();
-                ctx.translate(bottle.x, bottle.y);
-                if (holdingPour && d21WineState.activePourIdx !== -1 && !d21WineState.spilled) {
-                    ctx.rotate(d21WineState.activePourIdx === 0 ? -0.45 : 0.45);
-                }
-                ctx.fillStyle = '#2d6a4f';
-                ctx.strokeStyle = '#1b4332';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.roundRect(-14, -18, 28, 36, 8);
-                ctx.fill();
-                ctx.stroke();
-                ctx.fillStyle = '#740001';
-                ctx.fillRect(-10, -4, 20, 14);
-                ctx.fillStyle = '#1b4332';
-                ctx.fillRect(-6, 16, 12, 12);
-                ctx.restore();
+                // Botella de vino detallada
+                drawWineBottle();
             };
 
             draw();
@@ -5694,7 +5833,6 @@ Salud por nuestra familia`;
                     rag.y = Math.max(150, Math.min(canvas.height - 16, pos.y));
                     const onStain = Math.hypot(rag.x - 150, rag.y - 192) < 70;
                     if (onStain && dist > 1) {
-                        // Aproximadamente 5 segundos de limpieza continua
                         d21WineState.cleanProgress = Math.min(100, d21WineState.cleanProgress + Math.min(2.2, dist * 0.25));
                         const cbar = document.getElementById('d21-clean-bar');
                         const clbl = document.getElementById('d21-clean-lbl');
@@ -5776,7 +5914,7 @@ Salud por nuestra familia`;
             };
         }
 
-        function renderDia21MesaUI(baseMessage) {
+                function renderDia21MesaUI(baseMessage) {
             d21StopLoops();
             const doneCount = d21CountDone();
             const allPlaced = ['platoAlexis', 'platoMaria', 'papillaAitana', 'velas', 'copaAlexis', 'copaMaria'].every(k => d21Placed[k]);
