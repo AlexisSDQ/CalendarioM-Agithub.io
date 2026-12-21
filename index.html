@@ -2184,6 +2184,61 @@
             .pixel-candle-card { width: 100%; }
             .gifts-row { grid-template-columns: 1fr; }
         }
+
+        .d21-mini-stage {
+            background: #fff8f0;
+            border: 2.5px solid #d4a373;
+            border-radius: 16px;
+            padding: 10px;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: popIn 0.3s ease;
+        }
+        .d21-mini-stage canvas {
+            background: #ffffff;
+            border: 2px dashed #e6ccb2;
+            border-radius: 12px;
+            touch-action: none;
+            cursor: grab;
+            max-width: 100%;
+        }
+        .d21-mini-stage canvas:active { cursor: grabbing; }
+        .d21-prog-wrap {
+            width: 100%;
+            max-width: 280px;
+            height: 12px;
+            background: #f1e0d6;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 8px 0 4px;
+            border: 1.5px solid #d4a373;
+        }
+        .d21-prog-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f4a261, #d62828);
+            transition: width 0.08s linear;
+        }
+        .d21-prog-bar.green {
+            background: linear-gradient(90deg, #52b788, #2b9348);
+        }
+        .d21-prog-bar.purple {
+            background: linear-gradient(90deg, #c77dff, #7b2cbf);
+        }
+        .d21-spill-alert {
+            background: #f3e8ff;
+            border: 2px solid #9d4edd;
+            color: #5a189a;
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 8px;
+            animation: popIn 0.25s ease;
+        }
+
     </style>
 </head>
 <body>
@@ -5056,9 +5111,9 @@
 
 
         // ========================================================
-        // DÍA 21: PREPARAR LA MESA (VELAS + VINO + BRINDIS)
+        // DÍA 21: PREPARAR LA MESA (VELAS CON ENCENDEDOR + VINO CON LÍNEA VERDE + DERRAME + BRINDIS)
         // ========================================================
-        let d21Placed = JSON.parse(localStorage.getItem('d21MesaPlaced_v2')) || {
+        let d21Placed = JSON.parse(localStorage.getItem('d21MesaPlaced_v3')) || {
             platoAlexis: false,
             platoMaria: false,
             papillaAitana: false,
@@ -5070,7 +5125,27 @@
             brindisMaria: ""
         };
 
-        const D21_BRINDIS_ALEXIS = "Brindo por nosotros, mi princesa hermosa. Por cada comida que soñamos preparar juntos, por nuestra pequeña Aitana y por todas las Navidades que nos esperan en nuestra propia casita. ¡Salud, mi amor, te amo infinito! 🥂❤️";
+        const D21_BRINDIS_ALEXIS = `Hoy brindamos por el regalo mas grande que la vida nos pudo dar
+Gracias amor por caminar conmigo y esperame, por construir este hogar tan bonito y por darme motivacion dia a dia para seguir adelante, tambien por darme el regalo mas hermoso de toda mi vida mi pequeña Aitana
+Y tambien brindo por ti mi pequeña Aitana porque llegaste a llenarlo todo de amor y a demostrarnos como valio la pena cada segundo de espera, te agradecemos Mami y Papi por ser la alegria del hogar te amamos demasiado
+Salud por nuestra familia`;
+
+        // Estado temporal de los mini-juegos (encendedor y vino)
+        let d21MiniMode = null; // null | 'velas' | 'vino'
+        let d21LighterTimer = null;
+        let d21WineState = {
+            copas: [0, 0], // 0..100 (línea verde = 62..78)
+            spilled: false,
+            cleanProgress: 0, // 0..100 (5 segundos)
+            activePourIdx: -1
+        };
+        let d21PourRaf = null;
+        let d21LastFrame = 0;
+
+        function d21StopLoops() {
+            if (d21LighterTimer) { clearInterval(d21LighterTimer); d21LighterTimer = null; }
+            if (d21PourRaf) { cancelAnimationFrame(d21PourRaf); d21PourRaf = null; }
+        }
 
         function d21CountDone() {
             let c = 0;
@@ -5101,7 +5176,6 @@
             const drawScene = () => {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                // Bandeja de objetos arriba
                 ctx.fillStyle = '#ffffff';
                 ctx.strokeStyle = '#f3d5d5';
                 ctx.lineWidth = 2;
@@ -5110,7 +5184,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Mesa principal (Alexis y María)
                 ctx.fillStyle = '#9b111e';
                 ctx.strokeStyle = '#750d17';
                 ctx.lineWidth = 4;
@@ -5119,7 +5192,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Mantel interior crema/rojo
                 ctx.fillStyle = '#d62828';
                 ctx.beginPath();
                 ctx.roundRect(48, 96, 204, 118, 16);
@@ -5130,7 +5202,6 @@
                 ctx.textAlign = 'center';
                 ctx.fillText('🎄 Nuestra Mesa (Alexis & María) 🎄', 150, 112);
 
-                // Mesita / silla alta de Aitana
                 ctx.fillStyle = '#ffe5ec';
                 ctx.strokeStyle = '#ff758f';
                 ctx.lineWidth = 3;
@@ -5143,7 +5214,6 @@
                 ctx.font = 'bold 10px Poppins, Arial';
                 ctx.fillText('👶 Mesita de Aitana', 150, 250);
 
-                // Dibujar zonas destino
                 const drawSlot = (x, y, rad, text, placed) => {
                     ctx.save();
                     ctx.beginPath();
@@ -5171,24 +5241,19 @@
                 drawSlot(130, 196, 11, '', d21Placed.copaAlexis);
                 drawSlot(170, 196, 11, '', d21Placed.copaMaria);
 
-                // Elementos YA colocados en la mesa
                 if (d21Placed.platoAlexis) {
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath(); ctx.arc(98, 164, 22, 0, Math.PI * 2); ctx.fill();
                     ctx.strokeStyle = '#e5e7eb'; ctx.lineWidth = 2; ctx.stroke();
                     ctx.font = '15px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                    ctx.fillText('🍗', 90, 158);
-                    ctx.fillText('🥗', 106, 158);
-                    ctx.fillText('🥔', 98, 173);
+                    ctx.fillText('🍗', 90, 158); ctx.fillText('🥗', 106, 158); ctx.fillText('🥔', 98, 173);
                 }
                 if (d21Placed.platoMaria) {
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath(); ctx.arc(202, 164, 22, 0, Math.PI * 2); ctx.fill();
                     ctx.strokeStyle = '#e5e7eb'; ctx.lineWidth = 2; ctx.stroke();
                     ctx.font = '15px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                    ctx.fillText('🍗', 194, 158);
-                    ctx.fillText('🥗', 210, 158);
-                    ctx.fillText('🥔', 202, 173);
+                    ctx.fillText('🍗', 194, 158); ctx.fillText('🥗', 210, 158); ctx.fillText('🥔', 202, 173);
                 }
                 if (d21Placed.papillaAitana) {
                     ctx.fillStyle = '#ffffff';
@@ -5222,7 +5287,6 @@
                     ctx.fillText(d21Placed.vinoServido ? '🍷' : '🥂', 170, 196);
                 }
 
-                // Elementos aún en la bandeja superior
                 items.forEach(item => {
                     if (d21Placed[item.id]) return;
                     if (dragging && dragging.id === item.id) return;
@@ -5235,7 +5299,6 @@
                     ctx.fillText(item.label, item.homeX, item.homeY + 18);
                 });
 
-                // Elemento siendo arrastrado
                 if (dragging && dragPos) {
                     ctx.font = '32px Arial';
                     ctx.textAlign = 'center';
@@ -5248,10 +5311,7 @@
 
             const getPos = (cx, cy) => {
                 const r = canvas.getBoundingClientRect();
-                return {
-                    x: (cx - r.left) * (canvas.width / r.width),
-                    y: (cy - r.top) * (canvas.height / r.height)
-                };
+                return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) };
             };
 
             canvas.addEventListener('pointerdown', (e) => {
@@ -5263,7 +5323,7 @@
                     dragPos = pos;
                     drawScene();
                 } else if (d21Placed.velas && !d21Placed.velasPrendidas && Math.hypot(pos.x - 150, pos.y - 134) < 26) {
-                    d21PrenderVelas();
+                    window.d21AbrirVelas();
                 }
             });
 
@@ -5279,7 +5339,7 @@
                     const dist = Math.hypot(dragPos.x - dragging.targetX, dragPos.y - dragging.targetY);
                     if (dist <= dragging.r + 18) {
                         d21Placed[dragging.id] = true;
-                        localStorage.setItem('d21MesaPlaced_v2', JSON.stringify(d21Placed));
+                        localStorage.setItem('d21MesaPlaced_v3', JSON.stringify(d21Placed));
                         const d21 = diasDiciembre.find(d => d.dia === 21);
                         renderDia21MesaUI(d21.mensaje);
                         return;
@@ -5295,29 +5355,484 @@
             canvas.addEventListener('pointerleave', finishDrag);
         }
 
+        // -------- MINI-JUEGO 1: ENCENDEDOR + VELA (3 SEGUNDOS) --------
+        function attachDia21LighterCanvas() {
+            const canvas = document.getElementById('d21-lighter-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const candleX = 195, candleY = 128;
+            const wickX = 195, wickY = 74;
+            let lighter = { x: 64, y: 122 };
+            let dragging = false;
+            let holdMs = 0;
+
+            const draw = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Zona objetivo alrededor de la mecha
+                const near = Math.hypot(lighter.x - wickX, lighter.y - wickY) < 42;
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(wickX, wickY, 34, 0, Math.PI * 2);
+                ctx.fillStyle = near ? 'rgba(255, 183, 3, 0.25)' : 'rgba(244, 162, 97, 0.12)';
+                ctx.fill();
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = near ? '#e76f51' : '#d4a373';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.restore();
+
+                // Vela
+                ctx.fillStyle = '#fff3e0';
+                ctx.strokeStyle = '#d4a373';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.roundRect(candleX - 20, candleY - 46, 40, 72, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                // Mecha
+                ctx.strokeStyle = '#333';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(wickX, candleY - 46);
+                ctx.lineTo(wickX, wickY - 4);
+                ctx.stroke();
+
+                // Flama si ya prendió o mientras se calienta
+                if (d21Placed.velasPrendidas || holdMs > 400) {
+                    const scale = d21Placed.velasPrendidas ? 1.15 : (0.5 + holdMs / 4000);
+                    ctx.save();
+                    ctx.translate(wickX, wickY - 6);
+                    ctx.scale(scale, scale);
+                    ctx.fillStyle = '#ff9f1c';
+                    ctx.beginPath();
+                    ctx.moveTo(0, -24);
+                    ctx.quadraticCurveTo(14, -4, 0, 8);
+                    ctx.quadraticCurveTo(-14, -4, 0, -24);
+                    ctx.fill();
+                    ctx.fillStyle = '#fff3b0';
+                    ctx.beginPath();
+                    ctx.moveTo(0, -14);
+                    ctx.quadraticCurveTo(7, -2, 0, 6);
+                    ctx.quadraticCurveTo(-7, -2, 0, -14);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Encendedor deslizable
+                ctx.save();
+                ctx.translate(lighter.x, lighter.y);
+                // Cuerpo
+                ctx.fillStyle = '#d62828';
+                ctx.strokeStyle = '#9b111e';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(-14, -18, 28, 42, 6);
+                ctx.fill();
+                ctx.stroke();
+                // Tapa metálica
+                ctx.fillStyle = '#adb5bd';
+                ctx.beginPath();
+                ctx.roundRect(-12, -28, 24, 12, 3);
+                ctx.fill();
+                // Llamita del encendedor
+                ctx.fillStyle = '#ff9f1c';
+                ctx.beginPath();
+                ctx.moveTo(0, -48);
+                ctx.quadraticCurveTo(9, -34, 0, -26);
+                ctx.quadraticCurveTo(-9, -34, 0, -48);
+                ctx.fill();
+                ctx.fillStyle = '#ffec59';
+                ctx.beginPath();
+                ctx.arc(0, -34, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                ctx.fillStyle = '#6f3b11';
+                ctx.font = '600 10px Poppins, Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Arrastra el encendedor aquí ↑', wickX, 168);
+            };
+
+            draw();
+
+            const getPos = (cx, cy) => {
+                const r = canvas.getBoundingClientRect();
+                return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) };
+            };
+
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                const pos = getPos(e.clientX, e.clientY);
+                if (Math.hypot(pos.x - lighter.x, pos.y - lighter.y) < 42) {
+                    dragging = true;
+                }
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                e.preventDefault();
+                const pos = getPos(e.clientX, e.clientY);
+                lighter.x = Math.max(24, Math.min(canvas.width - 24, pos.x));
+                lighter.y = Math.max(46, Math.min(canvas.height - 28, pos.y));
+                draw();
+            });
+
+            const stopDrag = () => { dragging = false; };
+            canvas.addEventListener('pointerup', stopDrag);
+            canvas.addEventListener('pointercancel', stopDrag);
+            canvas.addEventListener('pointerleave', stopDrag);
+
+            if (d21LighterTimer) clearInterval(d21LighterTimer);
+            d21LighterTimer = setInterval(() => {
+                if (!document.getElementById('d21-lighter-canvas')) {
+                    clearInterval(d21LighterTimer);
+                    d21LighterTimer = null;
+                    return;
+                }
+                const near = Math.hypot(lighter.x - wickX, lighter.y - wickY) < 42;
+                if (near && !d21Placed.velasPrendidas) {
+                    holdMs = Math.min(3000, holdMs + 100);
+                    const pct = Math.round((holdMs / 3000) * 100);
+                    const bar = document.getElementById('d21-lighter-bar');
+                    const lbl = document.getElementById('d21-lighter-lbl');
+                    if (bar) bar.style.width = pct + '%';
+                    if (lbl) lbl.textContent = `Prendiendo vela... ${((3000 - holdMs) / 1000).toFixed(1)}s`;
+                    if (holdMs >= 3000) {
+                        clearInterval(d21LighterTimer);
+                        d21LighterTimer = null;
+                        d21Placed.velasPrendidas = true;
+                        d21MiniMode = null;
+                        localStorage.setItem('d21MesaPlaced_v3', JSON.stringify(d21Placed));
+                        const d21 = diasDiciembre.find(d => d.dia === 21);
+                        renderDia21MesaUI(d21.mensaje);
+                        return;
+                    }
+                    draw();
+                } else if (!near && holdMs > 0 && !d21Placed.velasPrendidas) {
+                    holdMs = Math.max(0, holdMs - 80);
+                    const bar = document.getElementById('d21-lighter-bar');
+                    if (bar) bar.style.width = Math.round((holdMs / 3000) * 100) + '%';
+                    draw();
+                }
+            }, 100);
+        }
+
+        // -------- MINI-JUEGO 2: BOTELLA DE VINO + LÍNEA VERDE + DERRAME + TRAPO (5s) --------
+        function attachDia21WineCanvas() {
+            const canvas = document.getElementById('d21-wine-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const glasses = [
+                { x: 96, y: 124, label: 'Alexis' },
+                { x: 204, y: 124, label: 'María' }
+            ];
+            let bottle = { x: 150, y: 42 };
+            let rag = { x: 54, y: 192 };
+            let draggingBottle = false;
+            let draggingRag = false;
+            let holdingPour = false;
+            let lastPos = null;
+
+            const draw = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Dos copas
+                glasses.forEach((g, idx) => {
+                    const lvl = d21WineState.copas[idx]; // 0..100
+                    const fillH = Math.min(1, lvl / 100) * 52;
+
+                    // Base y tallo
+                    ctx.strokeStyle = '#6c757d';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(g.x, g.y + 26);
+                    ctx.lineTo(g.x, g.y + 52);
+                    ctx.moveTo(g.x - 16, g.y + 52);
+                    ctx.lineTo(g.x + 16, g.y + 52);
+                    ctx.stroke();
+
+                    // Interior vino
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.moveTo(g.x - 22, g.y - 26);
+                    ctx.lineTo(g.x + 22, g.y - 26);
+                    ctx.lineTo(g.x + 18, g.y + 18);
+                    ctx.quadraticCurveTo(g.x, g.y + 30, g.x - 18, g.y + 18);
+                    ctx.closePath();
+                    ctx.clip();
+                    ctx.fillStyle = lvl > 80 ? '#7209b7' : '#800f2f';
+                    ctx.fillRect(g.x - 24, g.y + 26 - fillH, 48, fillH);
+                    ctx.restore();
+
+                    // Borde de la copa
+                    ctx.strokeStyle = '#495057';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(g.x - 22, g.y - 26);
+                    ctx.lineTo(g.x + 22, g.y - 26);
+                    ctx.lineTo(g.x + 18, g.y + 18);
+                    ctx.quadraticCurveTo(g.x, g.y + 30, g.x - 18, g.y + 18);
+                    ctx.closePath();
+                    ctx.stroke();
+
+                    // Línea verde objetivo (62%..78%)
+                    const greenY = g.y + 26 - 0.7 * 52;
+                    ctx.strokeStyle = '#2b9348';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(g.x - 26, greenY);
+                    ctx.lineTo(g.x + 26, greenY);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#2b9348';
+                    ctx.font = 'bold 9px Poppins, Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(lvl >= 62 && lvl <= 82 ? '✓ OK' : g.label, g.x, g.y + 66);
+                });
+
+                // Mancha moradita si sirvió de más
+                if (d21WineState.spilled) {
+                    const alpha = Math.max(0.08, 1 - d21WineState.cleanProgress / 100);
+                    ctx.save();
+                    ctx.fillStyle = `rgba(123, 44, 191, ${alpha * 0.75})`;
+                    ctx.beginPath();
+                    ctx.ellipse(150, 192, 56, 18, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = `rgba(157, 78, 221, ${alpha * 0.65})`;
+                    ctx.beginPath();
+                    ctx.ellipse(122, 186, 22, 11, -0.2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    // Trapo deslizable
+                    ctx.save();
+                    ctx.translate(rag.x, rag.y);
+                    ctx.fillStyle = '#fff3b0';
+                    ctx.strokeStyle = '#e09f3e';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(-22, -14, 44, 28, 6);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.fillStyle = '#7f4f24';
+                    ctx.font = 'bold 9px Poppins, Arial';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('TRAPO', 0, 0);
+                    ctx.restore();
+                }
+
+                // Chorro de vino si está sirviendo
+                if (holdingPour && d21WineState.activePourIdx !== -1 && !d21WineState.spilled) {
+                    const tg = glasses[d21WineState.activePourIdx];
+                    ctx.strokeStyle = '#800f2f';
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.moveTo(bottle.x, bottle.y + 18);
+                    ctx.lineTo(tg.x, tg.y - 4);
+                    ctx.stroke();
+                }
+
+                // Botella de vino deslizable
+                ctx.save();
+                ctx.translate(bottle.x, bottle.y);
+                if (holdingPour && d21WineState.activePourIdx !== -1 && !d21WineState.spilled) {
+                    ctx.rotate(d21WineState.activePourIdx === 0 ? -0.45 : 0.45);
+                }
+                ctx.fillStyle = '#2d6a4f';
+                ctx.strokeStyle = '#1b4332';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(-14, -18, 28, 36, 8);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#740001';
+                ctx.fillRect(-10, -4, 20, 14);
+                ctx.fillStyle = '#1b4332';
+                ctx.fillRect(-6, 16, 12, 12);
+                ctx.restore();
+            };
+
+            draw();
+
+            const getPos = (cx, cy) => {
+                const r = canvas.getBoundingClientRect();
+                return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) };
+            };
+
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                const pos = getPos(e.clientX, e.clientY);
+                lastPos = pos;
+
+                if (d21WineState.spilled) {
+                    if (Math.hypot(pos.x - rag.x, pos.y - rag.y) < 38) {
+                        draggingRag = true;
+                    }
+                    return;
+                }
+
+                if (Math.hypot(pos.x - bottle.x, pos.y - bottle.y) < 38) {
+                    draggingBottle = true;
+                    holdingPour = true;
+                    d21LastFrame = performance.now();
+                    startPourLoop();
+                }
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                e.preventDefault();
+                const pos = getPos(e.clientX, e.clientY);
+
+                if (draggingRag && d21WineState.spilled) {
+                    const dist = lastPos ? Math.hypot(pos.x - lastPos.x, pos.y - lastPos.y) : 0;
+                    rag.x = Math.max(24, Math.min(canvas.width - 24, pos.x));
+                    rag.y = Math.max(150, Math.min(canvas.height - 16, pos.y));
+                    const onStain = Math.hypot(rag.x - 150, rag.y - 192) < 70;
+                    if (onStain && dist > 1) {
+                        // Aproximadamente 5 segundos de limpieza continua
+                        d21WineState.cleanProgress = Math.min(100, d21WineState.cleanProgress + Math.min(2.2, dist * 0.25));
+                        const cbar = document.getElementById('d21-clean-bar');
+                        const clbl = document.getElementById('d21-clean-lbl');
+                        if (cbar) cbar.style.width = Math.round(d21WineState.cleanProgress) + '%';
+                        if (clbl) clbl.textContent = `Limpiando mancha... ${Math.round(d21WineState.cleanProgress)}%`;
+                        if (d21WineState.cleanProgress >= 100) {
+                            d21WineState.spilled = false;
+                            d21WineState.cleanProgress = 0;
+                            d21WineState.copas = [0, 0];
+                            draggingRag = false;
+                            const d21 = diasDiciembre.find(d => d.dia === 21);
+                            renderDia21MesaUI(d21.mensaje);
+                            return;
+                        }
+                    }
+                    draw();
+                } else if (draggingBottle && !d21WineState.spilled) {
+                    bottle.x = Math.max(30, Math.min(canvas.width - 30, pos.x));
+                    bottle.y = Math.max(28, Math.min(90, pos.y));
+                    draw();
+                }
+                lastPos = pos;
+            });
+
+            const stopAll = () => {
+                draggingBottle = false;
+                draggingRag = false;
+                holdingPour = false;
+                d21WineState.activePourIdx = -1;
+                if (d21PourRaf) { cancelAnimationFrame(d21PourRaf); d21PourRaf = null; }
+                draw();
+                checkBothGlassesReady();
+            };
+
+            canvas.addEventListener('pointerup', stopAll);
+            canvas.addEventListener('pointercancel', stopAll);
+            canvas.addEventListener('pointerleave', stopAll);
+
+            const checkBothGlassesReady = () => {
+                if (d21WineState.spilled) return;
+                const ok0 = d21WineState.copas[0] >= 62 && d21WineState.copas[0] <= 82;
+                const ok1 = d21WineState.copas[1] >= 62 && d21WineState.copas[1] <= 82;
+                if (ok0 && ok1) {
+                    d21Placed.vinoServido = true;
+                    d21MiniMode = null;
+                    localStorage.setItem('d21MesaPlaced_v3', JSON.stringify(d21Placed));
+                    const d21 = diasDiciembre.find(d => d.dia === 21);
+                    renderDia21MesaUI(d21.mensaje);
+                }
+            };
+
+            const startPourLoop = () => {
+                if (d21PourRaf) cancelAnimationFrame(d21PourRaf);
+                const step = (now) => {
+                    if (!holdingPour || d21WineState.spilled) return;
+                    const dt = Math.min(0.08, (now - d21LastFrame) / 1000);
+                    d21LastFrame = now;
+
+                    let idx = -1;
+                    if (Math.abs(bottle.x - glasses[0].x) < 38) idx = 0;
+                    else if (Math.abs(bottle.x - glasses[1].x) < 38) idx = 1;
+                    d21WineState.activePourIdx = idx;
+
+                    if (idx !== -1) {
+                        d21WineState.copas[idx] += dt * 36;
+                        if (d21WineState.copas[idx] > 84) {
+                            d21WineState.spilled = true;
+                            holdingPour = false;
+                            draggingBottle = false;
+                            const d21 = diasDiciembre.find(d => d.dia === 21);
+                            renderDia21MesaUI(d21.mensaje);
+                            return;
+                        }
+                    }
+                    draw();
+                    d21PourRaf = requestAnimationFrame(step);
+                };
+                d21PourRaf = requestAnimationFrame(step);
+            };
+        }
+
         function renderDia21MesaUI(baseMessage) {
+            d21StopLoops();
             const doneCount = d21CountDone();
             const allPlaced = ['platoAlexis', 'platoMaria', 'papillaAitana', 'velas', 'copaAlexis', 'copaMaria'].every(k => d21Placed[k]);
             const hasBrindisMaria = d21Placed.brindisMaria && d21Placed.brindisMaria.trim().length > 0;
 
             let hintText = 'Desliza cada objeto de la bandeja hacia su lugar en la mesa';
             if (d21Placed.velas && !d21Placed.velasPrendidas) {
-                hintText = '🔥 ¡Toca las velas en la mesa o el botón de abajo para prenderlas!';
+                hintText = '🔥 Primero las velas: toca el botón para abrir el encendedor';
             } else if (allPlaced && d21Placed.velasPrendidas && !d21Placed.vinoServido) {
-                hintText = 'Ahora toca el botón para servir el vino 🍷';
+                hintText = '🍷 Luego el vino: toca el botón para servir las dos copas hasta la línea verde';
             } else if (d21Placed.vinoServido && !hasBrindisMaria) {
-                hintText = '¡Copa lista! Escribe tu brindis de Nochebuena 🥂';
+                hintText = '¡Copas servidas! Escribe tu brindis de Nochebuena 🥂';
             } else if (hasBrindisMaria) {
-                hintText = '✨ ¡Salud, mi amor! Todo listo en nuestra mesa ❤️';
+                hintText = '✨ ¡Salud por nuestra familia! Todo listo en nuestra mesa ❤️';
             }
 
             let actionHTML = '';
-            if (d21Placed.velas && !d21Placed.velasPrendidas) {
-                actionHTML += `<button class="d21-candle-btn" onclick="d21PrenderVelas()">🔥 Prender las velas</button>`;
+            if (d21Placed.velas && !d21Placed.velasPrendidas && d21MiniMode !== 'velas') {
+                actionHTML += `<button class="d21-candle-btn" onclick="d21AbrirVelas()">🔥 Prender las velas con encendedor</button>`;
             }
-            if (allPlaced && d21Placed.velasPrendidas && !d21Placed.vinoServido) {
-                actionHTML += `<button class="d21-wine-btn" onclick="d21ServirVino()">🍷 Servir el vino para el brindis</button>`;
+            if (d21MiniMode === 'velas' && !d21Placed.velasPrendidas) {
+                actionHTML += `
+                    <div class="d21-mini-stage">
+                        <p style="font-size:0.8rem; font-weight:700; color:#9b111e; margin-bottom:6px;">
+                            Acerca el encendedor a la vela y déjalo ahí 3 segundos 🔥
+                        </p>
+                        <canvas id="d21-lighter-canvas" width="290" height="180"></canvas>
+                        <div class="d21-prog-wrap"><div class="d21-prog-bar" id="d21-lighter-bar"></div></div>
+                        <span id="d21-lighter-lbl" style="font-size:0.75rem; font-weight:600; color:#6f3b11;">Listo para encender (3.0s)</span>
+                    </div>
+                `;
             }
+
+            if (allPlaced && d21Placed.velasPrendidas && !d21Placed.vinoServido && d21MiniMode !== 'vino') {
+                actionHTML += `<button class="d21-wine-btn" onclick="d21AbrirVino()">🍷 Servir el vino en las dos copas</button>`;
+            }
+            if (d21MiniMode === 'vino' && !d21Placed.vinoServido) {
+                actionHTML += `
+                    <div class="d21-mini-stage">
+                        <p style="font-size:0.79rem; font-weight:700; color:#7209b7; margin-bottom:6px;">
+                            Desliza la botella sobre cada copa y mantén aplastado hasta la línea verde
+                        </p>
+                        <canvas id="d21-wine-canvas" width="300" height="220"></canvas>
+                        ${d21WineState.spilled ? `
+                            <div class="d21-spill-alert">
+                                sirvio de mas amor tendra que limpiar jejeje 💜
+                            </div>
+                            <div class="d21-prog-wrap"><div class="d21-prog-bar purple" id="d21-clean-bar" style="width:${d21WineState.cleanProgress}%"></div></div>
+                            <span id="d21-clean-lbl" style="font-size:0.75rem; font-weight:600; color:#5a189a;">Desliza el trapo por la mancha moradita (~5s)</span>
+                        ` : `
+                            <span style="font-size:0.73rem; color:#2b9348; font-weight:600; margin-top:6px;">¡Cuidado! Si te pasas de la línea verde se derrama</span>
+                        `}
+                    </div>
+                `;
+            }
+
             if (d21Placed.vinoServido && !hasBrindisMaria) {
                 actionHTML += `
                     <div class="d21-toast-box">
@@ -5333,8 +5848,8 @@
                         <strong>🥂 Brindis de María:</strong><br>
                         “${d21Placed.brindisMaria}”
                     </div>
-                    <div class="d21-toast-card alexis">
-                        <strong>🍷 Brindis de Alexis:</strong><br>
+                    <div class="d21-toast-card alexis" style="white-space:pre-line;">
+                        <strong>🍷 Brindis de Alexis:</strong>
                         “${D21_BRINDIS_ALEXIS}”
                     </div>
                     <div style="margin-top:8px;">
@@ -5360,18 +5875,19 @@
             `;
 
             attachDia21Canvas();
+            if (d21MiniMode === 'velas' && !d21Placed.velasPrendidas) attachDia21LighterCanvas();
+            if (d21MiniMode === 'vino' && !d21Placed.vinoServido) attachDia21WineCanvas();
         }
 
-        window.d21PrenderVelas = function() {
-            d21Placed.velasPrendidas = true;
-            localStorage.setItem('d21MesaPlaced_v2', JSON.stringify(d21Placed));
+        window.d21AbrirVelas = function() {
+            d21MiniMode = 'velas';
             const d21 = diasDiciembre.find(d => d.dia === 21);
             renderDia21MesaUI(d21.mensaje);
         };
 
-        window.d21ServirVino = function() {
-            d21Placed.vinoServido = true;
-            localStorage.setItem('d21MesaPlaced_v2', JSON.stringify(d21Placed));
+        window.d21AbrirVino = function() {
+            d21MiniMode = 'vino';
+            d21WineState = { copas: [0, 0], spilled: false, cleanProgress: 0, activePourIdx: -1 };
             const d21 = diasDiciembre.find(d => d.dia === 21);
             renderDia21MesaUI(d21.mensaje);
         };
@@ -5385,12 +5901,15 @@
                 return;
             }
             d21Placed.brindisMaria = txt;
-            localStorage.setItem('d21MesaPlaced_v2', JSON.stringify(d21Placed));
+            localStorage.setItem('d21MesaPlaced_v3', JSON.stringify(d21Placed));
             const d21 = diasDiciembre.find(d => d.dia === 21);
             renderDia21MesaUI(d21.mensaje);
         };
 
         window.d21ResetMesa = function() {
+            d21StopLoops();
+            d21MiniMode = null;
+            d21WineState = { copas: [0, 0], spilled: false, cleanProgress: 0, activePourIdx: -1 };
             d21Placed = {
                 platoAlexis: false,
                 platoMaria: false,
@@ -5402,7 +5921,7 @@
                 vinoServido: false,
                 brindisMaria: ""
             };
-            localStorage.setItem('d21MesaPlaced_v2', JSON.stringify(d21Placed));
+            localStorage.setItem('d21MesaPlaced_v3', JSON.stringify(d21Placed));
             const d21 = diasDiciembre.find(d => d.dia === 21);
             renderDia21MesaUI(d21.mensaje);
         };
