@@ -2163,7 +2163,7 @@
         }
         .d22-tabs {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 6px;
             margin-bottom: 12px;
         }
@@ -6572,7 +6572,7 @@ Salud por nuestra familia`;
         }
 
                 // ========================================================
-        // DÍA 22: ESPÍRITU NAVIDEÑO (PIJAMAS + RASPA + NOCHE/CUNITA/CIERRE)
+        // DÍA 22: ESPÍRITU NAVIDEÑO (PIJAMAS + NOCHE/CUNITA/CIERRE)
         // ========================================================
         const D22_PIJAMAS = [
             { id: 'cuadros', nombre: 'Cuadros Rojos', emoji: '🟥', color: '#d62828' },
@@ -6586,17 +6586,11 @@ Salud por nuestra familia`;
             { id: 'polar', nombre: 'El Expreso Polar' },
             { id: 'klaus', nombre: 'Klaus' }
         ];
-        const D22_VALES = [
-            "Vale por una cita de película 🎬🍿",
-            "Vale por un masaje 💆‍♀️✨",
-            "Vale por cocinarte en nuestra casita 🍝❤️"
-        ];
 
-        let d22Tab = 'pijamas'; // 'pijamas' | 'vales' | 'noche'
+        let d22Tab = 'pijamas'; // 'pijamas' | 'noche'
         let d22State = JSON.parse(localStorage.getItem('d22State_v1')) || {
             pj: null,
             peli: null,
-            valesRaspados: [false, false, false],
             luzApagada: false,
             velasSopladas: false,
             arbolSuave: false,
@@ -6645,49 +6639,6 @@ Salud por nuestra familia`;
                     osc.stop(ctx.currentTime + n.t + n.d + 0.02);
                 });
             } catch (e) {}
-        }
-
-        function attachD22ScratchCards() {
-            D22_VALES.forEach((_, idx) => {
-                const canvas = document.getElementById(`d22-scratch-${idx}`);
-                if (!canvas || d22State.valesRaspados[idx]) return;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#adb5bd';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.fillStyle = '#495057';
-                ctx.font = 'bold 13px Poppins, Arial';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('✨ Raspa aquí con tu dedito ✨', canvas.width / 2, canvas.height / 2);
-
-                let scratching = false;
-                let scratchedPts = 0;
-
-                const scratch = (cx, cy) => {
-                    const r = canvas.getBoundingClientRect();
-                    const x = (cx - r.left) * (canvas.width / r.width);
-                    const y = (cy - r.top) * (canvas.height / r.height);
-                    ctx.globalCompositeOperation = 'destination-out';
-                    ctx.beginPath();
-                    ctx.arc(x, y, 22, 0, Math.PI * 2);
-                    ctx.fill();
-                    scratchedPts++;
-                    if (scratchedPts > 18) {
-                        d22State.valesRaspados[idx] = true;
-                        d22Save();
-                        canvas.classList.add('revealed');
-                        const btn = document.getElementById('d22-tab-vales');
-                        if (btn && d22State.valesRaspados.every(Boolean)) btn.classList.add('done');
-                    }
-                };
-
-                canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); scratching = true; scratch(e.clientX, e.clientY); });
-                canvas.addEventListener('pointermove', (e) => { if (!scratching) return; e.preventDefault(); scratch(e.clientX, e.clientY); });
-                const stop = () => { scratching = false; };
-                canvas.addEventListener('pointerup', stop);
-                canvas.addEventListener('pointercancel', stop);
-                canvas.addEventListener('pointerleave', stop);
-            });
         }
 
         function attachD22CandlesSwipe() {
@@ -6850,7 +6801,6 @@ Salud por nuestra familia`;
         function renderDia22UI(mensaje) {
             const modalBody = document.getElementById('modal-body');
             const pjDone = Boolean(d22State.pj && d22State.peli);
-            const valesDone = d22State.valesRaspados.every(Boolean);
             const nightDone = d22State.nocheCompletada;
 
             const pjObj = D22_PIJAMAS.find(p => p.id === d22State.pj);
@@ -6886,19 +6836,6 @@ Salud por nuestra familia`;
                             ✨ ¡Listos para ver <strong>${peliObj.nombre}</strong> combinados con <strong>${pjObj.nombre}</strong>! ❤️
                         </div>
                     ` : ''}
-                `;
-            } else if (d22Tab === 'vales') {
-                contentHtml = `
-                    <p style="font-size:0.84rem; margin-bottom:8px;">Raspa las 3 tarjetitas con tu dedito para descubrir tus vales navideños:</p>
-                    <div class="d22-scratch-list">
-                        ${D22_VALES.map((txt, idx) => `
-                            <div class="d22-scratch-card">
-                                <div class="d22-scratch-secret">${txt}</div>
-                                <canvas id="d22-scratch-${idx}" class="d22-scratch-canvas ${d22State.valesRaspados[idx] ? 'revealed' : ''}" width="300" height="76"></canvas>
-                            </div>
-                        `).join('')}
-                    </div>
-                    ${valesDone ? `<div class="d22-note-box">🎉 ¡Desbloqueaste los 3 vales! Válidos cuando tú quieras, mi amor.</div>` : ''}
                 `;
             } else if (d22Tab === 'noche') {
                 const roomReady = d22State.luzApagada && d22State.velasSopladas && d22State.arbolSuave;
@@ -6967,14 +6904,12 @@ Salud por nuestra familia`;
                 <div class="d22-wrap">
                     <div class="d22-tabs">
                         <button id="d22-tab-pijamas" class="d22-tab-btn ${d22Tab === 'pijamas' ? 'active' : ''} ${pjDone ? 'done' : ''}" onclick="d22SetTab('pijamas')">${pjDone ? '✅' : '1.'} Pijamas</button>
-                        <button id="d22-tab-vales" class="d22-tab-btn ${d22Tab === 'vales' ? 'active' : ''} ${valesDone ? 'done' : ''}" onclick="d22SetTab('vales')">${valesDone ? '✅' : '2.'} Vales</button>
-                        <button id="d22-tab-noche" class="d22-tab-btn ${d22Tab === 'noche' ? 'active' : ''} ${nightDone ? 'done' : ''}" onclick="d22SetTab('noche')">${nightDone ? '✅' : '3.'} Noche</button>
+                        <button id="d22-tab-noche" class="d22-tab-btn ${d22Tab === 'noche' ? 'active' : ''} ${nightDone ? 'done' : ''}" onclick="d22SetTab('noche')">${nightDone ? '✅' : '2.'} Noche</button>
                     </div>
                     ${contentHtml}
                 </div>
             `;
 
-            if (d22Tab === 'vales') attachD22ScratchCards();
             if (d22Tab === 'noche') {
                 attachD22CandlesSwipe();
                 attachD22BlanketAndKiss();
