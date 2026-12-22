@@ -2151,6 +2151,324 @@
             background: linear-gradient(180deg, #fff5f5 0%, #ffe8e8 100%);
         }
 
+                /* =========================================
+           ESTILOS DÍA 22: ESPÍRITU NAVIDEÑO
+           ========================================= */
+        .d22-wrap {
+            margin-top: 14px;
+            background: var(--crema);
+            border: 2px dashed var(--rojo-principal);
+            border-radius: 20px;
+            padding: 16px 14px;
+        }
+        .d22-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .d22-tab-btn {
+            background: var(--blanco);
+            border: 2px solid var(--rojo-suave);
+            border-radius: 12px;
+            padding: 8px 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--rojo-oscuro);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .d22-tab-btn.active {
+            background: var(--rojo-principal);
+            border-color: var(--rojo-oscuro);
+            color: var(--blanco);
+        }
+        .d22-tab-btn.done {
+            border-color: #2b9348;
+            color: #2b9348;
+        }
+        .d22-tab-btn.done.active {
+            background: #2b9348;
+            color: var(--blanco);
+        }
+        .d22-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .d22-option-card {
+            background: var(--blanco);
+            border: 2px solid #f3d5d5;
+            border-radius: 14px;
+            padding: 10px 8px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .d22-option-card.selected {
+            background: var(--rojo-suave);
+            border-color: var(--rojo-principal);
+            color: var(--rojo-oscuro);
+            transform: translateY(-2px);
+        }
+        .d22-family-preview {
+            background: var(--blanco);
+            border: 2px solid var(--rojo-principal);
+            border-radius: 16px;
+            padding: 12px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .d22-pj-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.76rem;
+            font-weight: 700;
+            gap: 4px;
+        }
+        .d22-scratch-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .d22-scratch-card {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            height: 76px;
+            margin: 0 auto;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2.5px solid var(--rojo-principal);
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            box-shadow: 0 4px 10px rgba(214,40,40,0.12);
+        }
+        .d22-scratch-secret {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--rojo-oscuro);
+            text-align: center;
+        }
+        .d22-scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            touch-action: none;
+            transition: opacity 0.4s ease;
+        }
+        .d22-scratch-canvas.revealed {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .d22-night-stage {
+            position: relative;
+            border-radius: 18px;
+            border: 3px solid #d4a373;
+            background: linear-gradient(180deg, #fff7e6 0%, #ffe4b5 68%, #d4a373 68%, #a47148 100%);
+            padding: 18px 12px;
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            transition: background 0.6s ease, border-color 0.6s ease;
+            touch-action: none;
+        }
+        .d22-night-stage.lights-off {
+            background: linear-gradient(180deg, #1b1d36 0%, #26294a 68%, #3d2c2e 68%, #261b1c 100%);
+            border-color: #4f5485;
+            color: #f8f9fa;
+        }
+        .d22-night-stage.soft-glow {
+            background: linear-gradient(180deg, #0f1123 0%, #1c1f38 68%, #2b1d1d 68%, #1a1111 100%);
+            border-color: #ffd166;
+            box-shadow: inset 0 0 36px rgba(255, 209, 102, 0.22);
+            color: #fff3b0;
+        }
+        .d22-room-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            margin-top: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        .d22-room-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 14px;
+            transition: transform 0.2s, filter 0.3s;
+            background: rgba(255,255,255,0.14);
+        }
+        .d22-room-item:hover { transform: scale(1.06); }
+        .d22-switch-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #fff8f0;
+            border: 2px solid #999;
+            border-radius: 10px;
+            padding: 5px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: #333;
+            z-index: 5;
+        }
+        .d22-smoke {
+            position: absolute;
+            font-size: 1.2rem;
+            pointer-events: none;
+            animation: d22SmokeUp 1.2s ease-out forwards;
+        }
+        @keyframes d22SmokeUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0.9; }
+            100% { transform: translateY(-48px) scale(1.6); opacity: 0; }
+        }
+        .d22-crib-stage {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            height: 220px;
+            margin: 8px auto;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #1b1d36 0%, #2c2f57 100%);
+            border: 3px solid #8e9aaf;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: none;
+            user-select: none;
+        }
+        .d22-baby-bed {
+            position: relative;
+            width: 180px;
+            height: 170px;
+            background: #fff5f8;
+            border: 5px solid #e6ccb2;
+            border-radius: 26px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .d22-pillow {
+            width: 120px;
+            height: 40px;
+            background: #ffffff;
+            border-radius: 18px;
+            margin-top: 12px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .d22-baby-head {
+            position: relative;
+            width: 68px;
+            height: 62px;
+            background: #ffdfd0;
+            border: 2px solid #f0beaa;
+            border-radius: 50%;
+            margin-top: -18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            cursor: pointer;
+        }
+        .d22-baby-cheek {
+            position: absolute;
+            top: 34px;
+            width: 14px;
+            height: 9px;
+            background: rgba(255, 92, 138, 0.45);
+            border-radius: 50%;
+        }
+        .d22-baby-cheek.l { left: 10px; }
+        .d22-baby-cheek.r { right: 10px; }
+        .d22-sleep-eyes {
+            display: flex;
+            gap: 18px;
+            margin-top: 4px;
+            font-size: 0.75rem;
+            color: #5c3a2e;
+            font-weight: 700;
+        }
+        .d22-blanket {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 112px;
+            background: linear-gradient(180deg, #ff758f 0%, #d62828 100%);
+            border-top: 6px solid #fff0f3;
+            border-radius: 16px 16px 0 0;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.92);
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: grab;
+            touch-action: none;
+            transition: transform 0.15s ease;
+        }
+        .d22-blanket:active { cursor: grabbing; }
+        .d22-kiss-ring {
+            position: absolute;
+            bottom: 8px;
+            width: 82%;
+            height: 8px;
+            background: rgba(255,255,255,0.22);
+            border-radius: 999px;
+            overflow: hidden;
+            z-index: 6;
+        }
+        .d22-kiss-fill {
+            height: 100%;
+            width: 0%;
+            background: #ffd166;
+            transition: width 0.08s linear;
+        }
+        .d22-note-box {
+            background: var(--blanco);
+            border: 2.5px solid var(--rojo-principal);
+            border-radius: 16px;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            animation: popIn 0.35s ease;
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -2462,7 +2780,13 @@
                 mensaje: "Mi princesa hermosa hoy prepararemos la mesa, con la comida tan rica que hiciste para nosotros y la comidita que hiciste para nuestra Aitana ❤️<br><b>Coloca los platos en la mesa y el platito de Aitana en su mesita</b> (desliza para colocar los platos, las velas y servir el vino para el brindis 🥂).",
                 esDiaPrepararMesa: true
             },
-            { dia: 22, sticker: "🔔", titulo: "Día 22: Espíritu navideño", mensaje: "Te amo hoy, mañana y todas las Navidades que nos quedan por construir juntos." },
+            { 
+                dia: 22, 
+                sticker: "🔔", 
+                titulo: "Día 22: Espíritu navideño", 
+                mensaje: "Te amo hoy, mañana y todas las Navidades que nos quedan por construir juntos. Esta noche nos preparamos en familia para esperar la víspera ❤️",
+                esDiaEspiritu: true
+            },
             { dia: 23, sticker: "🥂", titulo: "Día 23: Víspera", mensaje: "Mañana ya es Nochebuena. Gracias por hacer este año tan inolvidable para mí." },
             { dia: 24, sticker: "🎄", titulo: "Día 24: ¡Nochebuena!", mensaje: "¡Feliz Nochebuena, mi vida! Brindo por ti, por nosotros y por el hermoso futuro que nos espera." },
             { 
@@ -6247,6 +6571,416 @@ Salud por nuestra familia`;
             updateProgress();
         }
 
+                // ========================================================
+        // DÍA 22: ESPÍRITU NAVIDEÑO (PIJAMAS + RASPA + NOCHE/CUNITA/CIERRE)
+        // ========================================================
+        const D22_PIJAMAS = [
+            { id: 'cuadros', nombre: 'Cuadros Rojos', emoji: '🟥', color: '#d62828' },
+            { id: 'renos', nombre: 'Renos Navideños', emoji: '🦌', color: '#9a6b43' },
+            { id: 'nieve', nombre: 'Copitos y Azul', emoji: '❄️', color: '#118ab2' },
+            { id: 'santa', nombre: 'Estilo Santa', emoji: '🎅', color: '#b5171e' }
+        ];
+        const D22_PELICULAS = [
+            { id: 'grinch', nombre: 'El Grinch' },
+            { id: 'mi_pobre', nombre: 'Mi Pobre Angelito' },
+            { id: 'polar', nombre: 'El Expreso Polar' },
+            { id: 'klaus', nombre: 'Klaus' }
+        ];
+        const D22_VALES = [
+            "Vale por una cita de película 🎬🍿",
+            "Vale por un masaje 💆‍♀️✨",
+            "Vale por cocinarte en nuestra casita 🍝❤️"
+        ];
+
+        let d22Tab = 'pijamas'; // 'pijamas' | 'vales' | 'noche'
+        let d22State = JSON.parse(localStorage.getItem('d22State_v1')) || {
+            pj: null,
+            peli: null,
+            valesRaspados: [false, false, false],
+            luzApagada: false,
+            velasSopladas: false,
+            arbolSuave: false,
+            aitanaArropada: false,
+            aitanaBesito: false,
+            nocheCompletada: false
+        };
+        let d22KissTimer = null;
+        let d22KissMs = 0;
+
+        function d22Save() {
+            localStorage.setItem('d22State_v1', JSON.stringify(d22State));
+        }
+
+        function playLullaby() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const melody = [
+                    { f: 523.25, t: 0.0, d: 0.45 },
+                    { f: 523.25, t: 0.5, d: 0.45 },
+                    { f: 783.99, t: 1.0, d: 0.45 },
+                    { f: 783.99, t: 1.5, d: 0.45 },
+                    { f: 880.00, t: 2.0, d: 0.45 },
+                    { f: 880.00, t: 2.5, d: 0.45 },
+                    { f: 783.99, t: 3.0, d: 0.90 },
+                    { f: 698.46, t: 4.0, d: 0.45 },
+                    { f: 698.46, t: 4.5, d: 0.45 },
+                    { f: 659.25, t: 5.0, d: 0.45 },
+                    { f: 659.25, t: 5.5, d: 0.45 },
+                    { f: 587.33, t: 6.0, d: 0.45 },
+                    { f: 587.33, t: 6.5, d: 0.45 },
+                    { f: 523.25, t: 7.0, d: 0.95 }
+                ];
+                melody.forEach(n => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(n.f, ctx.currentTime + n.t);
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + n.t);
+                    gain.gain.exponentialRampToValueAtTime(0.09, ctx.currentTime + n.t + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.t + n.d);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + n.t);
+                    osc.stop(ctx.currentTime + n.t + n.d + 0.02);
+                });
+            } catch (e) {}
+        }
+
+        function attachD22ScratchCards() {
+            D22_VALES.forEach((_, idx) => {
+                const canvas = document.getElementById(`d22-scratch-${idx}`);
+                if (!canvas || d22State.valesRaspados[idx]) return;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#adb5bd';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#495057';
+                ctx.font = 'bold 13px Poppins, Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('✨ Raspa aquí con tu dedito ✨', canvas.width / 2, canvas.height / 2);
+
+                let scratching = false;
+                let scratchedPts = 0;
+
+                const scratch = (cx, cy) => {
+                    const r = canvas.getBoundingClientRect();
+                    const x = (cx - r.left) * (canvas.width / r.width);
+                    const y = (cy - r.top) * (canvas.height / r.height);
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.beginPath();
+                    ctx.arc(x, y, 22, 0, Math.PI * 2);
+                    ctx.fill();
+                    scratchedPts++;
+                    if (scratchedPts > 18) {
+                        d22State.valesRaspados[idx] = true;
+                        d22Save();
+                        canvas.classList.add('revealed');
+                        const btn = document.getElementById('d22-tab-vales');
+                        if (btn && d22State.valesRaspados.every(Boolean)) btn.classList.add('done');
+                    }
+                };
+
+                canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); scratching = true; scratch(e.clientX, e.clientY); });
+                canvas.addEventListener('pointermove', (e) => { if (!scratching) return; e.preventDefault(); scratch(e.clientX, e.clientY); });
+                const stop = () => { scratching = false; };
+                canvas.addEventListener('pointerup', stop);
+                canvas.addEventListener('pointercancel', stop);
+                canvas.addEventListener('pointerleave', stop);
+            });
+        }
+
+        function attachD22CandlesSwipe() {
+            const el = document.getElementById('d22-room-candles');
+            if (!el || d22State.velasSopladas) return;
+            let startX = null;
+            el.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+            el.addEventListener('pointermove', (e) => {
+                if (startX === null) return;
+                if (Math.abs(e.clientX - startX) > 22) {
+                    startX = null;
+                    d22BlowCandles();
+                }
+            });
+            el.addEventListener('pointerup', () => { startX = null; });
+        }
+
+        window.d22BlowCandles = function() {
+            if (d22State.velasSopladas) return;
+            const stage = document.getElementById('d22-night-stage');
+            if (stage) {
+                for (let i = 0; i < 4; i++) {
+                    const s = document.createElement('span');
+                    s.className = 'd22-smoke';
+                    s.textContent = '💨';
+                    s.style.left = (42 + Math.random() * 16) + '%';
+                    s.style.top = '52%';
+                    stage.appendChild(s);
+                    setTimeout(() => s.remove(), 1200);
+                }
+            }
+            d22State.velasSopladas = true;
+            d22Save();
+            setTimeout(() => {
+                const d22 = diasDiciembre.find(d => d.dia === 22);
+                renderDia22UI(d22.mensaje);
+            }, 350);
+        };
+
+        function attachD22BlanketAndKiss() {
+            const blanket = document.getElementById('d22-blanket');
+            if (blanket && !d22State.aitanaArropada) {
+                let startY = null;
+                let currentDelta = 0;
+                blanket.addEventListener('pointerdown', (e) => {
+                    e.preventDefault();
+                    startY = e.clientY;
+                    currentDelta = 0;
+                    blanket.style.transition = 'none';
+                });
+                blanket.addEventListener('pointermove', (e) => {
+                    if (startY === null) return;
+                    e.preventDefault();
+                    currentDelta = Math.max(-52, Math.min(0, e.clientY - startY));
+                    blanket.style.transform = `translateY(${currentDelta}px)`;
+                });
+                const finish = () => {
+                    if (startY === null) return;
+                    blanket.style.transition = 'transform 0.25s ease';
+                    if (currentDelta < -32) {
+                        d22State.aitanaArropada = true;
+                        d22Save();
+                        const d22 = diasDiciembre.find(d => d.dia === 22);
+                        renderDia22UI(d22.mensaje);
+                    } else {
+                        blanket.style.transform = 'translateY(0)';
+                    }
+                    startY = null;
+                };
+                blanket.addEventListener('pointerup', finish);
+                blanket.addEventListener('pointercancel', finish);
+                blanket.addEventListener('pointerleave', finish);
+            }
+
+            const head = document.getElementById('d22-baby-head');
+            if (head && d22State.aitanaArropada && !d22State.aitanaBesito) {
+                const startHold = (e) => {
+                    e.preventDefault();
+                    d22KissMs = 0;
+                    if (d22KissTimer) clearInterval(d22KissTimer);
+                    d22KissTimer = setInterval(() => {
+                        d22KissMs += 100;
+                        const fill = document.getElementById('d22-kiss-fill');
+                        if (fill) fill.style.width = Math.min(100, (d22KissMs / 2000) * 100) + '%';
+                        if (d22KissMs >= 2000) {
+                            clearInterval(d22KissTimer);
+                            d22KissTimer = null;
+                            d22State.aitanaBesito = true;
+                            d22Save();
+                            spawnScreenHearts(8);
+                            const d22 = diasDiciembre.find(d => d.dia === 22);
+                            renderDia22UI(d22.mensaje);
+                        }
+                    }, 100);
+                };
+                const stopHold = () => {
+                    if (d22KissTimer) { clearInterval(d22KissTimer); d22KissTimer = null; }
+                    d22KissMs = 0;
+                    const fill = document.getElementById('d22-kiss-fill');
+                    if (fill) fill.style.width = '0%';
+                };
+                head.addEventListener('pointerdown', startHold);
+                head.addEventListener('pointerup', stopHold);
+                head.addEventListener('pointercancel', stopHold);
+                head.addEventListener('pointerleave', stopHold);
+            }
+        }
+
+        window.d22SetTab = function(tab) {
+            d22Tab = tab;
+            const d22 = diasDiciembre.find(d => d.dia === 22);
+            renderDia22UI(d22.mensaje);
+        };
+        window.d22PickPj = function(id) {
+            d22State.pj = id;
+            d22Save();
+            const d22 = diasDiciembre.find(d => d.dia === 22);
+            renderDia22UI(d22.mensaje);
+        };
+        window.d22PickPeli = function(id) {
+            d22State.peli = id;
+            d22Save();
+            const d22 = diasDiciembre.find(d => d.dia === 22);
+            renderDia22UI(d22.mensaje);
+        };
+        window.d22ToggleLights = function() {
+            d22State.luzApagada = !d22State.luzApagada;
+            d22Save();
+            const d22 = diasDiciembre.find(d => d.dia === 22);
+            renderDia22UI(d22.mensaje);
+        };
+        window.d22SoftTree = function() {
+            d22State.arbolSuave = true;
+            d22Save();
+            const d22 = diasDiciembre.find(d => d.dia === 22);
+            renderDia22UI(d22.mensaje);
+        };
+        window.d22FinishNight = function() {
+            d22State.nocheCompletada = true;
+            d22Save();
+            spawnScreenHearts(16);
+            const d22 = diasDiciembre.find(d => d.dia === 22);
+            renderDia22UI(d22.mensaje);
+        };
+        window.d22PlayLullaby = function() {
+            playLullaby();
+        };
+        window.d22ResetNight = function() {
+            d22State.luzApagada = false;
+            d22State.velasSopladas = false;
+            d22State.arbolSuave = false;
+            d22State.aitanaArropada = false;
+            d22State.aitanaBesito = false;
+            d22State.nocheCompletada = false;
+            d22Save();
+            const d22 = diasDiciembre.find(d => d.dia === 22);
+            renderDia22UI(d22.mensaje);
+        };
+
+        function renderDia22UI(mensaje) {
+            const modalBody = document.getElementById('modal-body');
+            const pjDone = Boolean(d22State.pj && d22State.peli);
+            const valesDone = d22State.valesRaspados.every(Boolean);
+            const nightDone = d22State.nocheCompletada;
+
+            const pjObj = D22_PIJAMAS.find(p => p.id === d22State.pj);
+            const peliObj = D22_PELICULAS.find(p => p.id === d22State.peli);
+
+            let contentHtml = '';
+            if (d22Tab === 'pijamas') {
+                contentHtml = `
+                    <p style="font-size:0.84rem; margin-bottom:6px;"><strong>1. Elige la pijama familiar:</strong></p>
+                    <div class="d22-grid-2">
+                        ${D22_PIJAMAS.map(p => `
+                            <div class="d22-option-card ${d22State.pj === p.id ? 'selected' : ''}" onclick="d22PickPj('${p.id}')">
+                                <span style="font-size:1.5rem;">${p.emoji}</span>
+                                <span>${p.nombre}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <p style="font-size:0.84rem; margin:10px 0 6px;"><strong>2. Elige la peli de hoy:</strong></p>
+                    <div class="d22-grid-2">
+                        ${D22_PELICULAS.map(p => `
+                            <div class="d22-option-card ${d22State.peli === p.id ? 'selected' : ''}" onclick="d22PickPeli('${p.id}')">
+                                <span>🎬 ${p.nombre}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${pjDone ? `
+                        <div class="d22-family-preview">
+                            <div class="d22-pj-badge"><span>👨</span><span>${pjObj.emoji} Papá</span></div>
+                            <div class="d22-pj-badge"><span>👩</span><span>${pjObj.emoji} Mamá</span></div>
+                            <div class="d22-pj-badge"><span>👶</span><span>${pjObj.emoji} Aitana</span></div>
+                        </div>
+                        <div class="d22-note-box">
+                            ✨ ¡Listos para ver <strong>${peliObj.nombre}</strong> combinados con <strong>${pjObj.nombre}</strong>! ❤️
+                        </div>
+                    ` : ''}
+                `;
+            } else if (d22Tab === 'vales') {
+                contentHtml = `
+                    <p style="font-size:0.84rem; margin-bottom:8px;">Raspa las 3 tarjetitas con tu dedito para descubrir tus vales navideños:</p>
+                    <div class="d22-scratch-list">
+                        ${D22_VALES.map((txt, idx) => `
+                            <div class="d22-scratch-card">
+                                <div class="d22-scratch-secret">${txt}</div>
+                                <canvas id="d22-scratch-${idx}" class="d22-scratch-canvas ${d22State.valesRaspados[idx] ? 'revealed' : ''}" width="300" height="76"></canvas>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${valesDone ? `<div class="d22-note-box">🎉 ¡Desbloqueaste los 3 vales! Válidos cuando tú quieras, mi amor.</div>` : ''}
+                `;
+            } else if (d22Tab === 'noche') {
+                const roomReady = d22State.luzApagada && d22State.velasSopladas && d22State.arbolSuave;
+                if (!roomReady) {
+                    const cls = d22State.arbolSuave ? 'soft-glow' : (d22State.luzApagada ? 'lights-off' : '');
+                    contentHtml = `
+                        <p style="font-size:0.83rem; margin-bottom:8px;">Prepara la casita para dormir: apaga la luz, sopla las velas y deja el arbolito en modo suave.</p>
+                        <div id="d22-night-stage" class="d22-night-stage ${cls}">
+                            <button class="d22-switch-btn" onclick="d22ToggleLights()">${d22State.luzApagada ? '🌙 Luz apagada' : '💡 Apagar luz'}</button>
+                            <div style="font-size:0.78rem; margin-top:26px; font-weight:600;">
+                                ${d22State.luzApagada ? 'La sala está tranquilita...' : 'Toca el interruptor para apagar la luz'}
+                            </div>
+                            <div class="d22-room-row">
+                                <div id="d22-room-candles" class="d22-room-item" onclick="d22BlowCandles()">
+                                    <span style="font-size:2rem;">${d22State.velasSopladas ? '🕯️' : '🔥'}</span>
+                                    <span style="font-size:0.7rem;">${d22State.velasSopladas ? 'Velas apagadas' : 'Sopla velas'}</span>
+                                </div>
+                                <div class="d22-room-item" onclick="d22SoftTree()">
+                                    <span style="font-size:2rem;">${d22State.arbolSuave ? '🎄' : '✨'}</span>
+                                    <span style="font-size:0.7rem;">${d22State.arbolSuave ? 'Luz suave' : 'Arbolito suave'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (!d22State.nocheCompletada) {
+                    contentHtml = `
+                        <p style="font-size:0.83rem; margin-bottom:6px;">
+                            ${!d22State.aitanaArropada ? 'Desliza la cobijita hacia arriba para arropar a Aitana.' : (!d22State.aitanaBesito ? 'Mantén presionada su carita 2 segundos para darle un besito de buenas noches.' : '¡Aitana ya está dormidita y feliz!')}
+                        </p>
+                        <div class="d22-crib-stage">
+                            <div class="d22-baby-bed">
+                                <div class="d22-pillow"></div>
+                                <div id="d22-baby-head" class="d22-baby-head">
+                                    <div class="d22-baby-cheek l"></div>
+                                    <div class="d22-baby-cheek r"></div>
+                                    <div class="d22-sleep-eyes"><span>︶</span><span>︶</span></div>
+                                </div>
+                                <div id="d22-blanket" class="d22-blanket" style="transform: ${d22State.aitanaArropada ? 'translateY(-44px)' : 'translateY(0)'};">
+                                    ${d22State.aitanaArropada ? '❤️ Arropadita' : '⬆️ Arropar'}
+                                </div>
+                                ${d22State.aitanaArropada && !d22State.aitanaBesito ? `<div class="d22-kiss-ring"><div id="d22-kiss-fill" class="d22-kiss-fill"></div></div>` : ''}
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+                            <button class="game-btn" style="font-size:0.78rem;" onclick="d22PlayLullaby()">🎵 Canción de cuna</button>
+                            ${d22State.aitanaBesito ? `<button class="game-btn" style="font-size:0.78rem; background:#2b9348;" onclick="d22FinishNight()">✨ Cerrar la noche</button>` : ''}
+                        </div>
+                    `;
+                } else {
+                    contentHtml = `
+                        <div class="d22-note-box">
+                            <div style="font-size:1.8rem; margin-bottom:6px;">🌙✨</div>
+                            <strong>¡Buenas noches, familia!</strong><br>
+                            Todo está apagadito, las velas descansan y Aitana duerme tranquila. Mañana seguimos celebrando el amor más bonito del mundo.
+                        </div>
+                        <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;">
+                            <button class="game-btn" style="font-size:0.78rem;" onclick="d22PlayLullaby()">🎵 Repetir nana</button>
+                            <button class="game-btn" style="font-size:0.78rem; background:#6c757d;" onclick="d22ResetNight()">🔄 Repetir noche</button>
+                        </div>
+                    `;
+                }
+            }
+
+            modalBody.innerHTML = `
+                <p style="margin-bottom:10px;">${mensaje}</p>
+                <div class="d22-wrap">
+                    <div class="d22-tabs">
+                        <button id="d22-tab-pijamas" class="d22-tab-btn ${d22Tab === 'pijamas' ? 'active' : ''} ${pjDone ? 'done' : ''}" onclick="d22SetTab('pijamas')">${pjDone ? '✅' : '1.'} Pijamas</button>
+                        <button id="d22-tab-vales" class="d22-tab-btn ${d22Tab === 'vales' ? 'active' : ''} ${valesDone ? 'done' : ''}" onclick="d22SetTab('vales')">${valesDone ? '✅' : '2.'} Vales</button>
+                        <button id="d22-tab-noche" class="d22-tab-btn ${d22Tab === 'noche' ? 'active' : ''} ${nightDone ? 'done' : ''}" onclick="d22SetTab('noche')">${nightDone ? '✅' : '3.'} Noche</button>
+                    </div>
+                    ${contentHtml}
+                </div>
+            `;
+
+            if (d22Tab === 'vales') attachD22ScratchCards();
+            if (d22Tab === 'noche') {
+                attachD22CandlesSwipe();
+                attachD22BlanketAndKiss();
+            }
+        }
+
         function openDay(item, cardElement) {
             document.getElementById('modal-sticker').textContent = item.sticker;
             document.getElementById('modal-title').textContent = item.titulo;
@@ -6272,6 +7006,8 @@ Salud por nuestra familia`;
                 renderDia20UI(item.mensaje);
             } else if (item.esDiaPrepararMesa) {
                 renderDia21MesaUI(item.mensaje);
+            } else if (item.esDiaEspiritu) {
+                renderDia22UI(item.mensaje);
             } else if (item.esDiaNavidad) {
                 renderNavidadUI(item.mensaje);
             } else {
