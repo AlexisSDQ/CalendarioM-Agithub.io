@@ -2782,9 +2782,9 @@
             },
             { 
                 dia: 22, 
-                sticker: "🔔", 
-                titulo: "Día 22: Espíritu navideño", 
-                mensaje: "Te amo hoy, mañana y todas las Navidades que nos quedan por construir juntos. Esta noche nos preparamos en familia para esperar la víspera ❤️",
+                sticker: "👨‍👩‍👧", 
+                titulo: "Día 22: Noche en familia", 
+                mensaje: "Me gustaron mucho los días en el futuro jejeje. Hoy imaginaremos que tendremos una noche familiar, una víspera navideña junto a nuestra pequeña Aitana ❤️",
                 esDiaEspiritu: true
             },
             { dia: 23, sticker: "🥂", titulo: "Día 23: Víspera", mensaje: "Mañana ya es Nochebuena. Gracias por hacer este año tan inolvidable para mí." },
@@ -6572,13 +6572,11 @@ Salud por nuestra familia`;
         }
 
                 // ========================================================
-        // DÍA 22: ESPÍRITU NAVIDEÑO (PIJAMAS + NOCHE/CUNITA/CIERRE)
+        // DÍA 22: NOCHE EN FAMILIA (COPITOS / RENO + 4 IMÁGENES + BESITOS + 30s MECER + COBIJITA + NANA)
         // ========================================================
         const D22_PIJAMAS = [
-            { id: 'cuadros', nombre: 'Cuadros Rojos', emoji: '🟥', color: '#d62828' },
-            { id: 'renos', nombre: 'Renos Navideños', emoji: '🦌', color: '#9a6b43' },
-            { id: 'nieve', nombre: 'Copitos y Azul', emoji: '❄️', color: '#118ab2' },
-            { id: 'santa', nombre: 'Estilo Santa', emoji: '🎅', color: '#b5171e' }
+            { id: 'nieve', nombre: 'Copitos de nieve', emoji: '❄️', color: '#118ab2', imgAwake: 'Copito1.png', imgSleep: 'Copito2.jpg' },
+            { id: 'renos', nombre: 'Reno', emoji: '🦌', color: '#9a6b43', imgAwake: 'Reno1.jpg', imgSleep: 'Reno2.jpg' }
         ];
         const D22_PELICULAS = [
             { id: 'grinch', nombre: 'El Grinch' },
@@ -6588,21 +6586,23 @@ Salud por nuestra familia`;
         ];
 
         let d22Tab = 'pijamas'; // 'pijamas' | 'noche'
-        let d22State = JSON.parse(localStorage.getItem('d22State_v1')) || {
-            pj: null,
+        let d22State = JSON.parse(localStorage.getItem('d22State_v2')) || {
+            pj: 'nieve',
             peli: null,
             luzApagada: false,
             velasSopladas: false,
             arbolSuave: false,
+            besitos: 0,
+            debeMecer: false,
             aitanaArropada: false,
-            aitanaBesito: false,
             nocheCompletada: false
         };
-        let d22KissTimer = null;
-        let d22KissMs = 0;
+        let d22RockSeconds = 30;
+        let d22RockTimer = null;
+        let d22LastMoveTs = 0;
 
         function d22Save() {
-            localStorage.setItem('d22State_v1', JSON.stringify(d22State));
+            localStorage.setItem('d22State_v2', JSON.stringify(d22State));
         }
 
         function playLullaby() {
@@ -6631,7 +6631,7 @@ Salud por nuestra familia`;
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(n.f, ctx.currentTime + n.t);
                     gain.gain.setValueAtTime(0.001, ctx.currentTime + n.t);
-                    gain.gain.exponentialRampToValueAtTime(0.09, ctx.currentTime + n.t + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.04, ctx.currentTime + n.t + 0.05);
                     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.t + n.d);
                     osc.connect(gain);
                     gain.connect(ctx.destination);
@@ -6678,9 +6678,78 @@ Salud por nuestra familia`;
             }, 350);
         };
 
-        function attachD22BlanketAndKiss() {
+        window.d22GiveKiss = function() {
+            if (d22State.aitanaArropada || d22State.debeMecer) return;
+            d22State.besitos = (d22State.besitos || 0) + 1;
+            const badge = document.getElementById('d22-kiss-badge');
+            if (badge) {
+                badge.textContent = '💋';
+                badge.style.opacity = '1';
+                badge.style.transform = 'scale(1.25)';
+                setTimeout(() => {
+                    if (badge) badge.style.transform = 'scale(1)';
+                }, 250);
+            }
+            spawnScreenHearts(3);
+
+            if (d22State.besitos > 8) {
+                d22State.debeMecer = true;
+                d22RockSeconds = 30;
+            }
+            d22Save();
+            const d22 = diasDiciembre.find(d => d.dia === 22);
+            renderDia22UI(d22.mensaje);
+        };
+
+        function attachD22RockAndBlanket() {
+            // Si tiene que mecerla por 30 segundos
+            const rockArea = document.getElementById('d22-rock-area');
+            if (rockArea && d22State.debeMecer) {
+                let lastX = null;
+                const onMove = (clientX) => {
+                    if (lastX !== null && Math.abs(clientX - lastX) > 6) {
+                        d22LastMoveTs = Date.now();
+                    }
+                    lastX = clientX;
+                };
+                rockArea.addEventListener('pointerdown', (e) => { lastX = e.clientX; d22LastMoveTs = Date.now(); });
+                rockArea.addEventListener('pointermove', (e) => { onMove(e.clientX); });
+                rockArea.addEventListener('touchmove', (e) => {
+                    if (e.touches && e.touches[0]) onMove(e.touches[0].clientX);
+                }, { passive: true });
+
+                if (d22RockTimer) clearInterval(d22RockTimer);
+                d22RockTimer = setInterval(() => {
+                    if (!d22State.debeMecer || !document.getElementById('d22-rock-countdown')) {
+                        clearInterval(d22RockTimer);
+                        d22RockTimer = null;
+                        return;
+                    }
+                    if (Date.now() - d22LastMoveTs < 1200) {
+                        d22RockSeconds = Math.max(0, d22RockSeconds - 1);
+                        const el = document.getElementById('d22-rock-countdown');
+                        if (el) el.textContent = d22RockSeconds + 's';
+                        const status = document.getElementById('d22-rock-status');
+                        if (status) status.textContent = '¡Así mi amor, sigue meciéndola suave! 🥰';
+                        if (d22RockSeconds <= 0) {
+                            clearInterval(d22RockTimer);
+                            d22RockTimer = null;
+                            d22State.debeMecer = false;
+                            d22State.besitos = 0;
+                            d22Save();
+                            const d22 = diasDiciembre.find(d => d.dia === 22);
+                            renderDia22UI(d22.mensaje);
+                        }
+                    } else {
+                        const status = document.getElementById('d22-rock-status');
+                        if (status) status.textContent = 'Mueve tu dedito de lado a lado sobre Aitana para mecerla';
+                    }
+                }, 1000);
+            }
+
+            // Deslizar la cobijita a la altura del pecho
             const blanket = document.getElementById('d22-blanket');
-            if (blanket && !d22State.aitanaArropada) {
+            if (blanket && !d22State.aitanaArropada && !d22State.debeMecer) {
                 let startY = null;
                 let currentDelta = 0;
                 blanket.addEventListener('pointerdown', (e) => {
@@ -6692,15 +6761,18 @@ Salud por nuestra familia`;
                 blanket.addEventListener('pointermove', (e) => {
                     if (startY === null) return;
                     e.preventDefault();
-                    currentDelta = Math.max(-52, Math.min(0, e.clientY - startY));
+                    currentDelta = Math.max(-72, Math.min(0, e.clientY - startY));
                     blanket.style.transform = `translateY(${currentDelta}px)`;
                 });
                 const finish = () => {
                     if (startY === null) return;
                     blanket.style.transition = 'transform 0.25s ease';
-                    if (currentDelta < -32) {
+                    if (currentDelta < -34) {
                         d22State.aitanaArropada = true;
+                        d22State.nocheCompletada = true;
                         d22Save();
+                        playLullaby();
+                        spawnScreenHearts(12);
                         const d22 = diasDiciembre.find(d => d.dia === 22);
                         renderDia22UI(d22.mensaje);
                     } else {
@@ -6711,39 +6783,6 @@ Salud por nuestra familia`;
                 blanket.addEventListener('pointerup', finish);
                 blanket.addEventListener('pointercancel', finish);
                 blanket.addEventListener('pointerleave', finish);
-            }
-
-            const head = document.getElementById('d22-baby-head');
-            if (head && d22State.aitanaArropada && !d22State.aitanaBesito) {
-                const startHold = (e) => {
-                    e.preventDefault();
-                    d22KissMs = 0;
-                    if (d22KissTimer) clearInterval(d22KissTimer);
-                    d22KissTimer = setInterval(() => {
-                        d22KissMs += 100;
-                        const fill = document.getElementById('d22-kiss-fill');
-                        if (fill) fill.style.width = Math.min(100, (d22KissMs / 2000) * 100) + '%';
-                        if (d22KissMs >= 2000) {
-                            clearInterval(d22KissTimer);
-                            d22KissTimer = null;
-                            d22State.aitanaBesito = true;
-                            d22Save();
-                            spawnScreenHearts(8);
-                            const d22 = diasDiciembre.find(d => d.dia === 22);
-                            renderDia22UI(d22.mensaje);
-                        }
-                    }, 100);
-                };
-                const stopHold = () => {
-                    if (d22KissTimer) { clearInterval(d22KissTimer); d22KissTimer = null; }
-                    d22KissMs = 0;
-                    const fill = document.getElementById('d22-kiss-fill');
-                    if (fill) fill.style.width = '0%';
-                };
-                head.addEventListener('pointerdown', startHold);
-                head.addEventListener('pointerup', stopHold);
-                head.addEventListener('pointercancel', stopHold);
-                head.addEventListener('pointerleave', stopHold);
             }
         }
 
@@ -6776,23 +6815,19 @@ Salud por nuestra familia`;
             const d22 = diasDiciembre.find(d => d.dia === 22);
             renderDia22UI(d22.mensaje);
         };
-        window.d22FinishNight = function() {
-            d22State.nocheCompletada = true;
-            d22Save();
-            spawnScreenHearts(16);
-            const d22 = diasDiciembre.find(d => d.dia === 22);
-            renderDia22UI(d22.mensaje);
-        };
         window.d22PlayLullaby = function() {
             playLullaby();
         };
         window.d22ResetNight = function() {
+            if (d22RockTimer) { clearInterval(d22RockTimer); d22RockTimer = null; }
             d22State.luzApagada = false;
             d22State.velasSopladas = false;
             d22State.arbolSuave = false;
+            d22State.besitos = 0;
+            d22State.debeMecer = false;
             d22State.aitanaArropada = false;
-            d22State.aitanaBesito = false;
             d22State.nocheCompletada = false;
+            d22RockSeconds = 30;
             d22Save();
             const d22 = diasDiciembre.find(d => d.dia === 22);
             renderDia22UI(d22.mensaje);
@@ -6803,8 +6838,9 @@ Salud por nuestra familia`;
             const pjDone = Boolean(d22State.pj && d22State.peli);
             const nightDone = d22State.nocheCompletada;
 
-            const pjObj = D22_PIJAMAS.find(p => p.id === d22State.pj);
+            const pjObj = D22_PIJAMAS.find(p => p.id === d22State.pj) || D22_PIJAMAS[0];
             const peliObj = D22_PELICULAS.find(p => p.id === d22State.peli);
+            const currentImg = d22State.aitanaArropada ? pjObj.imgSleep : pjObj.imgAwake;
 
             let contentHtml = '';
             if (d22Tab === 'pijamas') {
@@ -6860,41 +6896,59 @@ Salud por nuestra familia`;
                             </div>
                         </div>
                     `;
-                } else if (!d22State.nocheCompletada) {
-                    contentHtml = `
-                        <p style="font-size:0.83rem; margin-bottom:6px;">
-                            ${!d22State.aitanaArropada ? 'Desliza la cobijita hacia arriba para arropar a Aitana.' : (!d22State.aitanaBesito ? 'Mantén presionada su carita 2 segundos para darle un besito de buenas noches.' : '¡Aitana ya está dormidita y feliz!')}
-                        </p>
-                        <div class="d22-crib-stage">
-                            <div class="d22-baby-bed">
-                                <div class="d22-pillow"></div>
-                                <div id="d22-baby-head" class="d22-baby-head">
-                                    <div class="d22-baby-cheek l"></div>
-                                    <div class="d22-baby-cheek r"></div>
-                                    <div class="d22-sleep-eyes"><span>︶</span><span>︶</span></div>
-                                </div>
-                                <div id="d22-blanket" class="d22-blanket" style="transform: ${d22State.aitanaArropada ? 'translateY(-44px)' : 'translateY(0)'};">
-                                    ${d22State.aitanaArropada ? '❤️ Arropadita' : '⬆️ Arropar'}
-                                </div>
-                                ${d22State.aitanaArropada && !d22State.aitanaBesito ? `<div class="d22-kiss-ring"><div id="d22-kiss-fill" class="d22-kiss-fill"></div></div>` : ''}
-                            </div>
-                        </div>
-                        <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
-                            <button class="game-btn" style="font-size:0.78rem;" onclick="d22PlayLullaby()">🎵 Canción de cuna</button>
-                            ${d22State.aitanaBesito ? `<button class="game-btn" style="font-size:0.78rem; background:#2b9348;" onclick="d22FinishNight()">✨ Cerrar la noche</button>` : ''}
-                        </div>
-                    `;
                 } else {
                     contentHtml = `
-                        <div class="d22-note-box">
-                            <div style="font-size:1.8rem; margin-bottom:6px;">🌙✨</div>
-                            <strong>¡Buenas noches, familia!</strong><br>
-                            Todo está apagadito, las velas descansan y Aitana duerme tranquila. Mañana seguimos celebrando el amor más bonito del mundo.
+                        <p style="font-size:0.83rem; margin-bottom:6px;">
+                            ${d22State.debeMecer
+                                ? '¡Ups! Se despertó con tantos besitos jajaja. Muévela suave por 30 segundos:'
+                                : (d22State.aitanaArropada
+                                    ? '💤 Aitana ya está dormidita con su pijama de ' + pjObj.nombre
+                                    : 'Dale besitos de buenas noches y luego desliza la cobijita hacia arriba hasta el pecho.')}
+                        </p>
+
+                        <div id="d22-rock-area" class="d22-crib-stage" style="height:260px; max-width:300px; position:relative;">
+                            <div style="position:relative; width:210px; height:235px; border-radius:20px; overflow:hidden; background:#0d0e1a; border:4px solid #e6ccb2; display:flex; align-items:center; justify-content:center;">
+                                <img src="${currentImg}" alt="Aitana en pijama ${pjObj.nombre}" style="width:100%; height:100%; object-fit:contain; pointer-events:none; margin:0; border:none; border-radius:0;">
+                                ${!d22State.aitanaArropada && !d22State.debeMecer ? `
+                                    <div id="d22-blanket" class="d22-blanket" style="height:98px;">
+                                        ⬆️ Desliza la cobijita al pecho
+                                    </div>
+                                ` : (d22State.aitanaArropada ? `
+                                    <div class="d22-blanket" style="height:112px; cursor:default; pointer-events:none;">
+                                        ❤️ Arropadita
+                                    </div>
+                                ` : '')}
+                            </div>
+                            <div id="d22-kiss-badge" style="position:absolute; right:14px; top:38%; font-size:2.1rem; transition:transform 0.2s, opacity 0.25s; opacity:${d22State.besitos > 0 ? '1' : '0'}; pointer-events:none;">
+                                💋
+                            </div>
                         </div>
-                        <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;">
-                            <button class="game-btn" style="font-size:0.78rem;" onclick="d22PlayLullaby()">🎵 Repetir nana</button>
-                            <button class="game-btn" style="font-size:0.78rem; background:#6c757d;" onclick="d22ResetNight()">🔄 Repetir noche</button>
-                        </div>
+
+                        ${d22State.debeMecer ? `
+                            <div class="d22-note-box" style="border-color:#ff758f; background:#fff0f3;">
+                                <div style="font-size:1.3rem; font-weight:700; color:#c9184a;" id="d22-rock-countdown">${d22RockSeconds}s</div>
+                                <div id="d22-rock-status" style="font-size:0.8rem; color:#555;">Mueve tu dedito de lado a lado sobre Aitana para mecerla</div>
+                            </div>
+                        ` : ''}
+
+                        ${!d22State.aitanaArropada && !d22State.debeMecer ? `
+                            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                                <button class="wish-btn" style="margin-top:0; font-size:0.82rem;" onclick="d22GiveKiss()">💋 Dar besito (${d22State.besitos})</button>
+                                <button class="cookie-tool-btn" style="font-size:0.78rem;" onclick="d22PlayLullaby()">🎵 Canción de cuna</button>
+                            </div>
+                        ` : ''}
+
+                        ${d22State.aitanaArropada ? `
+                            <div class="d22-note-box" style="background:linear-gradient(180deg, #fffdf5 0%, #fff0f3 100%);">
+                                <div style="font-size:1.5rem; margin-bottom:4px;">🌙✨</div>
+                                Nuestra princesita ya esta dormidita mi amor, Mirala que bonita se ve estoy tan orgulloso de nosotros y del amor que tenemos juntos<br><br>
+                                <strong>Ven vamos a sentarnos en la chimenea......</strong>
+                            </div>
+                            <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;">
+                                <button class="cookie-tool-btn" style="font-size:0.78rem;" onclick="d22PlayLullaby()">🎵 Repetir nana</button>
+                                <button class="cookie-tool-btn" style="font-size:0.78rem;" onclick="d22ResetNight()">🔄 Repetir noche</button>
+                            </div>
+                        ` : ''}
                     `;
                 }
             }
@@ -6912,7 +6966,7 @@ Salud por nuestra familia`;
 
             if (d22Tab === 'noche') {
                 attachD22CandlesSwipe();
-                attachD22BlanketAndKiss();
+                attachD22RockAndBlanket();
             }
         }
 
