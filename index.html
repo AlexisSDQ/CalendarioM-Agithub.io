@@ -7244,6 +7244,21 @@ Salud por nuestra familia`;
         // ========================================================
         // DÍA 23: NOCHE EN LA CHIMENEA (SOLO ALEXIS Y MARÍA)
         // ========================================================
+        const D23_PREGUNTAS = [
+            {
+                q: "¿Qué es lo que más te enamoró de mí?",
+                a: "Tu forma tan única de quererme, tu carita hermosa, tu risa contagiosa y cómo siempre sabes hacerme sentir en casa sin importar la distancia ❤️"
+            },
+            {
+                q: "¿Cómo te imaginas nuestra primera Navidad juntos en persona?",
+                a: "Despertar abrazados, cocinar juntos nuestra cena, decorar nuestro arbolito escuchando música y no soltarte en toda la noche porque al fin valió la pena la espera 🎄✨"
+            },
+            {
+                q: "¿Qué sueño quieres que cumplamos primero?",
+                a: "Abrazarnos por fin sin pantallas de por medio, construir nuestro hogar con tranquilidad y llenar de amor a nuestra pequeña Aitana 👨‍👩‍👧💕"
+            }
+        ];
+
         let d23State = JSON.parse(localStorage.getItem('d23State_v2')) || {
             fuego: 1,
             cobija: false,
@@ -7632,6 +7647,67 @@ Salud por nuestra familia`;
                 el.textContent = getEcuadorColombiaTime().text;
             }, 1000);
         }
+
+        function openDay(item, card) {
+            document.getElementById('modal-sticker').textContent = item.sticker;
+            document.getElementById('modal-title').textContent = item.titulo;
+
+            if (item.esDiaVelitas) {
+                renderVelitasUI(item.mensaje);
+            } else if (item.esDiaArbol) {
+                renderArbolUI(item.mensaje);
+            } else if (item.esDiaEsferas) {
+                renderEsferasUI(item.mensaje);
+            } else if (item.esDiaChimenea) {
+                renderChimeneaUI(item.mensaje);
+            } else if (item.esDiaGalletas) {
+                renderGalletasUI(item.mensaje);
+            } else if (item.esDiaCocina) {
+                renderCocinaUI(item.mensaje);
+            } else if (item.esDiaPanal) {
+                renderDia18PanalUI(item.mensaje);
+            } else if (item.esDiaCartaSanta) {
+                renderDia19CartaUI(item.mensaje);
+            } else if (item.esDiaArreglaAitana) {
+                renderDia20UI(item.mensaje);
+            } else if (item.esDiaPrepararMesa) {
+                renderDia21MesaUI(item.mensaje);
+            } else if (item.esDiaEspiritu) {
+                renderDia22UI(item.mensaje);
+            } else if (item.esDiaChimeneaPareja) {
+                renderDia23UI(item.mensaje);
+            } else if (item.esDiaNochebuena) {
+                renderDia24UI();
+            } else if (item.esDiaNavidad) {
+                renderNavidadUI(item.mensaje);
+            } else {
+                document.getElementById('modal-body').innerHTML = `<p>${item.mensaje}</p>`;
+            }
+
+            modal.classList.remove('hidden');
+
+            if (!openedDays.includes(item.dia)) {
+                openedDays.push(item.dia);
+                localStorage.setItem('openedDays', JSON.stringify(openedDays));
+                if (card) card.classList.add('opened');
+                updateProgress();
+            }
+        }
+
+        function closeModalHandler() {
+            modal.classList.add('hidden');
+            if (typeof d21StopLoops === 'function') d21StopLoops();
+            if (d24ClockTimer) { clearInterval(d24ClockTimer); d24ClockTimer = null; }
+            if (d24SparkTimer) { clearInterval(d24SparkTimer); d24SparkTimer = null; }
+            if (d22RockTimer) { clearInterval(d22RockTimer); d22RockTimer = null; }
+        }
+
+        closeModal.addEventListener('click', closeModalHandler);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModalHandler();
+            }
+        });
 
         function createSnowflake() {
             const snow = document.createElement('div');
