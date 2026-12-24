@@ -7244,31 +7244,17 @@ Salud por nuestra familia`;
         // ========================================================
         // DÍA 23: NOCHE EN LA CHIMENEA (SOLO ALEXIS Y MARÍA)
         // ========================================================
-        let d23State = JSON.parse(localStorage.getItem('d23State_v1')) || {
-            fuego: 1, // 1..3
+        let d23State = JSON.parse(localStorage.getItem('d23State_v2')) || {
+            fuego: 1,
             cobija: false,
             chocolate: false,
             beso: false,
-            pregunta: null
+            pregunta: null,
+            especial: null // null | 'SI' | 'NO'
         };
 
-        const D23_PREGUNTAS = [
-            {
-                q: "¿Qué fue lo primero que pensé al conocerte?",
-                a: "Que tenías algo súper especial. Desde el 24 de noviembre me di cuenta de que hablar contigo era distinto a todo lo demás… me encantó tu voz, tu risa y cómo me hacías sentir tranquilo y feliz."
-            },
-            {
-                q: "¿Qué es lo que más sueño hacer contigo cuando estemos juntos?",
-                a: "Despertar abrazado a ti sin tener que mirar el celular para verte. Cocinarte algo rico, salir a caminar de la mano y algún día ver a nuestra pequeña Aitana correr por nuestra casa."
-            },
-            {
-                q: "¿Qué te prometo frente a esta chimenea?",
-                a: "Que aunque hoy haya distancia, yo te elijo todos los días. Voy a cuidarte, respetarte, apoyarte en tus sueños y luchar para que esta Navidad en el futuro la vivamos así, pegaditos tú y yo."
-            }
-        ];
-
         function d23Save() {
-            localStorage.setItem('d23State_v1', JSON.stringify(d23State));
+            localStorage.setItem('d23State_v2', JSON.stringify(d23State));
         }
 
         window.d23AddLog = function() {
@@ -7307,8 +7293,21 @@ Salud por nuestra familia`;
             renderDia23UI(d23.mensaje);
         };
 
+        window.d23ChooseSpecial = function(opcion) {
+            d23State.especial = opcion;
+            d23Save();
+            if (opcion === 'SI') {
+                spawnScreenHearts(28);
+                setTimeout(() => spawnScreenHearts(18), 450);
+            } else {
+                spawnScreenHearts(6);
+            }
+            const d23 = diasDiciembre.find(d => d.dia === 23);
+            renderDia23UI(d23.mensaje);
+        };
+
         window.d23Reset = function() {
-            d23State = { fuego: 1, cobija: false, chocolate: false, beso: false, pregunta: null };
+            d23State = { fuego: 1, cobija: false, chocolate: false, beso: false, pregunta: null, especial: null };
             d23Save();
             const d23 = diasDiciembre.find(d => d.dia === 23);
             renderDia23UI(d23.mensaje);
@@ -7331,6 +7330,49 @@ Salud por nuestra familia`;
                 feedbackHTML = `
                     <div class="d23-note" style="margin-top:10px; border-color:#ff758f; background:#fff0f3;">
                         💋 Te doy un besito suave en la frente y te abrazo más fuerte… no sabes cuánto te amo, mi amor ❤️
+                    </div>
+                `;
+            }
+
+            let especialHTML = '';
+            if (d23State.especial === null) {
+                especialHTML = `
+                    <div class="d23-note" style="margin-top:12px; border:2px solid #c9184a; background:#fff0f3; text-align:left;">
+                        <p style="font-weight:700; color:#a4133c; margin-bottom:6px;">🔥 Noche especial....</p>
+                        <p style="font-size:0.88rem; line-height:1.5; margin-bottom:6px;">
+                            Amor como amo nuestra vida, tenemos lo que siempre soñamos tenemos a nuestra pequeña que deseamos desde jovenes, le podemos dar una buena vida, tambien nos amamos
+                        </p>
+                        <p style="font-size:0.88rem; line-height:1.5; margin-bottom:8px;">
+                            Amor sabia que valia la pena esperar por ti
+                        </p>
+                        <p style="font-style:italic; color:#c9184a; font-weight:600; margin-bottom:10px;">
+                            *Empiezo a acariciar tu pierna*
+                        </p>
+                        <p style="font-weight:700; text-align:center; margin-bottom:8px;">Continuar?</p>
+                        <div style="display:flex; gap:10px; justify-content:center;">
+                            <button class="d23-btn" style="background:#c9184a; color:#fff; border:none; min-width:90px;" onclick="d23ChooseSpecial('SI')">SI ❤️</button>
+                            <button class="d23-btn" style="background:#f8f9fa; color:#333; min-width:90px;" onclick="d23ChooseSpecial('NO')">NO</button>
+                        </div>
+                    </div>
+                `;
+            } else if (d23State.especial === 'SI') {
+                especialHTML = `
+                    <div class="d23-note" style="margin-top:12px; border:2px solid #ff4d6d; background:#fff0f3; text-align:center;">
+                        <div style="font-size:1.4rem; margin-bottom:6px;">❤️💖💕💗💓💞💝❤️</div>
+                        <p style="font-size:0.9rem; font-weight:600; color:#800f2f; line-height:1.5;">
+                            Quedamos acostados frente a la hoguera con cuerpos sudados y descansamos abrazados ❤️🔥
+                        </p>
+                    </div>
+                `;
+            } else if (d23State.especial === 'NO') {
+                especialHTML = `
+                    <div class="d23-note" style="margin-top:12px; border:2px solid #ffb703; background:#fff8e6; text-align:center;">
+                        <p style="font-size:0.9rem; color:#5c3d00; line-height:1.5; margin-bottom:6px;">
+                            No hay problema mi vida hermosa, Aitana y yo tenemos un regalito para ti jejeje se que te gustara mi vida
+                        </p>
+                        <p style="font-style:italic; color:#a4133c; font-weight:600;">
+                            *Te doy un besito y me quedo mirando el fuego contigo*
+                        </p>
                     </div>
                 `;
             }
@@ -7367,7 +7409,9 @@ Salud por nuestra familia`;
                         </button>
                     </div>
 
-                    <p style="font-size:0.8rem; font-weight:700; color:var(--rojo-oscuro); text-align:left; margin-top:6px;">
+                    ${especialHTML}
+
+                    <p style="font-size:0.8rem; font-weight:700; color:var(--rojo-oscuro); text-align:left; margin-top:10px;">
                         💬 Pregúntame lo que quieras frente al fuego:
                     </p>
                     <div class="d23-questions">
@@ -7388,176 +7432,206 @@ Salud por nuestra familia`;
         }
 
         // ========================================================
-        // DÍA 24: ¡NOCHEBUENA! (CUENTA A LAS 12 + MAGIA + CARTA DE ALEXIS)
+        // DÍA 24: NOCHE BUENA
         // ========================================================
-        let d24State = JSON.parse(localStorage.getItem('d24State_v1')) || {
-            sec: 55,
-            medianoche: false,
-            estrellas: false,
-            deseo: false,
-            brindis: false,
-            promesaAceptada: false
+        let d24ClockTimer = null;
+        let d24SparkTimer = null;
+        let d24State = JSON.parse(localStorage.getItem('d24State_v2')) || {
+            galletasComidas: 0,
+            bengalaPct: 100,
+            bengalaEncendida: false,
+            aitanaCargada: false,
+            mimos: 0,
+            verArbol: false
         };
 
         function d24Save() {
-            localStorage.setItem('d24State_v1', JSON.stringify(d24State));
+            localStorage.setItem('d24State_v2', JSON.stringify(d24State));
         }
 
-        window.d24AdvanceClock = function() {
-            if (d24State.medianoche) return;
-            d24State.sec += 1;
-            if (d24State.sec >= 60) {
-                d24State.sec = 0;
-                d24State.medianoche = true;
-                spawnScreenHearts(14);
-            }
+        function getEcuadorColombiaTime() {
+            const now = new Date();
+            const formatter = new Intl.DateTimeFormat('es-EC', {
+                timeZone: 'America/Guayaquil',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+            const hour24 = parseInt(new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/Guayaquil',
+                hour: '2-digit',
+                hour12: false
+            }).format(now), 10);
+            const dayNum = parseInt(new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/Guayaquil',
+                day: 'numeric'
+            }).format(now), 10);
+            const monthNum = parseInt(new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/Guayaquil',
+                month: 'numeric'
+            }).format(now), 10);
+            return { text: formatter.format(now), hour24, dayNum, monthNum };
+        }
+
+        window.d24EatCookie = function() {
+            d24State.galletasComidas = (d24State.galletasComidas || 0) + 1;
             d24Save();
-            const d24 = diasDiciembre.find(d => d.dia === 24);
-            renderDia24UI(d24.mensaje);
+            spawnScreenHearts(4);
+            renderDia24UI();
         };
 
-        window.d24ToggleSky = function(key) {
-            d24State[key] = true;
+        window.d24ToggleSparkler = function() {
+            if (d24State.bengalaPct <= 0) {
+                d24State.bengalaPct = 100;
+            }
+            d24State.bengalaEncendida = !d24State.bengalaEncendida;
+            d24Save();
+            if (d24SparkTimer) clearInterval(d24SparkTimer);
+            if (d24State.bengalaEncendida) {
+                d24SparkTimer = setInterval(() => {
+                    if (!document.getElementById('d24-spark-fill')) {
+                        clearInterval(d24SparkTimer);
+                        return;
+                    }
+                    d24State.bengalaPct = Math.max(0, d24State.bengalaPct - 2);
+                    const fill = document.getElementById('d24-spark-fill');
+                    const label = document.getElementById('d24-spark-label');
+                    if (fill) fill.style.width = d24State.bengalaPct + '%';
+                    if (label) label.textContent = d24State.bengalaPct > 0
+                        ? `✨ Bengala encendida (${d24State.bengalaPct}%)`
+                        : '✨ Se apagó la bengala — toca para prender otra';
+                    if (d24State.bengalaPct <= 0) {
+                        d24State.bengalaEncendida = false;
+                        clearInterval(d24SparkTimer);
+                    }
+                    d24Save();
+                }, 250);
+            }
+            renderDia24UI();
+        };
+
+        window.d24ToggleHoldAitana = function() {
+            d24State.aitanaCargada = !d24State.aitanaCargada;
             d24Save();
             spawnScreenHearts(6);
-            const d24 = diasDiciembre.find(d => d.dia === 24);
-            renderDia24UI(d24.mensaje);
+            renderDia24UI();
         };
 
-        window.d24AcceptPromise = function() {
-            d24State.promesaAceptada = true;
+        window.d24MimosAitana = function() {
+            d24State.mimos = (d24State.mimos || 0) + 1;
             d24Save();
-            spawnScreenHearts(12);
-            const d24 = diasDiciembre.find(d => d.dia === 24);
-            renderDia24UI(d24.mensaje);
+            spawnScreenHearts(10);
+            renderDia24UI();
         };
 
-        window.d24Reset = function() {
-            d24State = { sec: 55, medianoche: false, estrellas: false, deseo: false, brindis: false, promesaAceptada: false };
-            d24Save();
-            const d24 = diasDiciembre.find(d => d.dia === 24);
-            renderDia24UI(d24.mensaje);
+        window.d24ToggleTreeModal = function() {
+            d24State.verArbol = !d24State.verArbol;
+            renderDia24UI();
         };
 
-        function renderDia24UI(baseMessage) {
-            const clockStr = d24State.medianoche
-                ? '12:00:00 AM'
-                : `11:59:${String(d24State.sec).padStart(2, '0')} PM`;
+        function renderDia24UI() {
+            const timeInfo = getEcuadorColombiaTime();
+            const isMidnightOrAfter = timeInfo.hour24 === 0 || (timeInfo.monthNum === 12 && timeInfo.dayNum >= 25);
 
-            const allMagic = d24State.estrellas && d24State.deseo && d24State.brindis;
-
-            let letterHTML = '';
-            if (d24State.medianoche && allMagic) {
-                letterHTML = `
-                    <div class="d24-letter-box">
-                        <h4>Para mi amor, en esta Nochebuena ❤️</h4>
-                        <p>Hoy por fin llegamos a la víspera de Navidad. Si te soy sincero, hacer cada uno de estos días contigo me hizo sonreír muchísimo, porque aunque estemos lejos, imaginarnos juntos en nuestra casita y con nuestra pequeña Aitana se siente tan bonito y tan real.</p>
-                        <p>Gracias por elegirme cada día, por tu paciencia, por tu risa y por todo el cariño que me das. No hay regalo material que se compare con tenerte en mi vida.</p>
-                        <p>Esta noche brindo por ti, por nosotros y por el día en que ya no tengamos que mandarnos un mensaje por aquí, sino darnos el abrazo más fuerte del mundo a las 12 en punto.</p>
-                        <p style="text-align:right; font-weight:700; color:var(--rojo-principal); margin-bottom:4px;">— Con todo mi amor, Alexis ❤️</p>
-                        <div class="d24-promise-box">
-                            ${d24State.promesaAceptada
-                                ? '💍 ¡Promesa sellada! Te amo infinito, nos vemos en Navidad mañana (Día 25) 🎄❤️'
-                                : `¿Me prometes que la próxima Nochebuena la vamos a seguir construyendo juntos?<br>
-                                   <button class="wish-btn" style="margin-top:8px;" onclick="d24AcceptPromise()">Sí, te lo prometo ❤️</button>`}
-                        </div>
+            const treeZoomHTML = d24State.verArbol ? `
+                <div style="margin-top:10px; padding:12px; border-radius:14px; background:#14281d; color:#fff; border:2px solid #ffd166;">
+                    <p style="font-size:0.85rem; margin-bottom:8px; font-weight:700;">🎄 Nuestro Arbolito con fotitos</p>
+                    <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                        <img src="aitana.jpeg" onerror="this.style.display='none'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #ffd166;">
+                        <img src="foto1.jpeg" onerror="this.style.display='none'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #ff4d6d;">
+                        <img src="foto2.jpeg" onerror="this.style.display='none'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #ff4d6d;">
+                        <img src="foto3.jpeg" onerror="this.style.display='none'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #ff4d6d;">
+                        <img src="foto4.jpeg" onerror="this.style.display='none'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #ff4d6d;">
                     </div>
-                `;
-            }
+                    <button class="d23-btn" style="background:#ffd166; color:#222; border:none;" onclick="d24ToggleTreeModal()">Cerrar vista del árbol</button>
+                </div>
+            ` : '';
 
-            document.getElementById('modal-body').innerHTML = `
-                <p>${baseMessage}</p>
-                <div class="d24-wrap">
-                    <div class="d24-clock-stage">
-                        <div style="font-size:0.78rem; opacity:0.9;">
-                            ${d24State.medianoche ? '🎉 ¡¡ES MEDIANOCHE!! ¡¡FELIZ NAVIDAD MI AMOR!! 🎉' : 'Toca el botón para avanzar a las 12:00 AM:'}
-                        </div>
-                        <div class="d24-clock-display">${clockStr}</div>
-                        ${!d24State.medianoche ? `
-                            <button class="d24-hold-btn" onclick="d24AdvanceClock()">
-                                ⏰ Avanzar reloj (${60 - d24State.sec}s)
-                            </button>
-                        ` : `
-                            <p style="font-size:0.78rem; color:#fff3b0; margin-top:4px;">
-                                ✨ Enciende los 3 momentos de Nochebuena para abrir mi carta:
-                            </p>
-                            <div class="d24-sky-grid">
-                                <div class="d24-sky-item ${d24State.estrellas ? 'done' : ''}" onclick="d24ToggleSky('estrellas')">
-                                    <span style="font-size:1.4rem;">🎆</span>
-                                    <span>${d24State.estrellas ? 'Listo ✓' : 'Fuegos'}</span>
-                                </div>
-                                <div class="d24-sky-item ${d24State.deseo ? 'done' : ''}" onclick="d24ToggleSky('deseo')">
-                                    <span style="font-size:1.4rem;">⭐</span>
-                                    <span>${d24State.deseo ? 'Listo ✓' : 'Pedir deseo'}</span>
-                                </div>
-                                <div class="d24-sky-item ${d24State.brindis ? 'done' : ''}" onclick="d24ToggleSky('brindis')">
-                                    <span style="font-size:1.4rem;">🥂</span>
-                                    <span>${d24State.brindis ? 'Listo ✓' : 'Brindar'}</span>
-                                </div>
-                            </div>
-                        `}
-                    </div>
-
-                    ${letterHTML}
-
-                    <div style="margin-top:10px;">
-                        <button class="cookie-tool-btn" style="font-size:0.75rem;" onclick="d24Reset()">🔄 Repetir Nochebuena</button>
-                    </div>
+            const midnightBanner = isMidnightOrAfter ? `
+                <div style="margin-top:12px; padding:12px; border-radius:12px; background:linear-gradient(135deg,#c9184a,#ff4d6d); color:#fff; font-weight:700; text-align:center;">
+                    🎁 ¡Ya son las 12:00 AM! Puedes acercarte a abrir tu regalo (se desbloqueará el Día 25) ❤️
+                </div>
+            ` : `
+                <div style="margin-top:12px; padding:10px; border-radius:12px; background:#fff3cd; color:#664d03; font-size:0.82rem; text-align:center;">
+                    ⏳ Cuando el reloj marque las 12:00 AM (Ecuador-Colombia) podrás acercarte a abrir tu regalo (se desbloqueará el Día 25).
                 </div>
             `;
+
+            document.getElementById('modal-body').innerHTML = `
+                <p style="font-size:0.9rem; line-height:1.5; margin-bottom:10px;">
+                    Amooor al fin llego noche buena en nuestro calendario jsjsjs y en la vida real tambien asi que de paso te deseo que tengas una feliz noche buena en tu casita, no olvides que te amo demasiado y en el dia de hoy haremos nuestra noche buena en nuestro calendario
+                </p>
+
+                <div style="background:#1b1f2e; color:#fff; border-radius:14px; padding:10px; text-align:center; margin-bottom:10px; border:2px solid #ffd166;">
+                    <div style="font-size:0.75rem; opacity:0.85;">🕒 Hora exacta (Ecuador - Colombia)</div>
+                    <div id="d24-live-clock" style="font-size:1.35rem; font-weight:800; letter-spacing:1px; color:#ffd166;">
+                        ${timeInfo.text}
+                    </div>
+                </div>
+
+                <div style="background:linear-gradient(180deg,#2b1d1d,#3d2626); border-radius:16px; padding:14px; color:#fff; text-align:center;">
+                    <div style="display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+                        <div onclick="d24ToggleTreeModal()" style="cursor:pointer; background:rgba(255,255,255,0.08); padding:10px 14px; border-radius:12px;">
+                            <div style="font-size:2.4rem;">🎄</div>
+                            <div style="font-size:0.72rem; margin-top:4px;">Toca el árbol</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.08); padding:10px 14px; border-radius:12px;">
+                            <div style="font-size:2.2rem;">🔥🧦🧦🧦</div>
+                            <div style="font-size:0.72rem; margin-top:4px;">Chimenea y medias</div>
+                        </div>
+                    </div>
+
+                    ${treeZoomHTML}
+
+                    <div style="background:rgba(255,255,255,0.09); border-radius:12px; padding:10px; margin-top:10px;">
+                        <div style="font-size:1.9rem;">${d24State.aitanaCargada ? '🤱' : '👶'}</div>
+                        <div style="font-size:0.82rem; margin:4px 0 8px;">
+                            ${d24State.aitanaCargada ? 'Tienes a Aitana cargadita en tus brazos ❤️' : 'Nuestra pequeña Aitana está aquí'}
+                            <br><span style="font-size:0.74rem; opacity:0.85;">Mimos recibidos: ${d24State.mimos} 💕</span>
+                        </div>
+                        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                            <button class="d23-btn" style="background:#ffb703; color:#222; border:none;" onclick="d24ToggleHoldAitana()">
+                                ${d24State.aitanaCargada ? '🤱 Acostar a Aitana' : '🤲 Cargar a Aitana'}
+                            </button>
+                            <button class="d23-btn" style="background:#ff4d6d; color:#fff; border:none;" onclick="d24MimosAitana()">
+                                💕 Hacerle mimos
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                        <button class="d23-btn" style="background:#fff; color:#333; border:none;" onclick="d24EatCookie()">
+                            🍪 Comer galletita (${d24State.galletasComidas})
+                        </button>
+                        <button class="d23-btn" style="background:#ffd166; color:#222; border:none;" onclick="d24ToggleSparkler()">
+                            ${d24State.bengalaEncendida ? '✨ Apagar bengala' : '✨ Prender bengala'}
+                        </button>
+                    </div>
+
+                    <div style="margin-top:10px;">
+                        <div id="d24-spark-label" style="font-size:0.75rem; margin-bottom:4px;">
+                            ${d24State.bengalaEncendida ? `✨ Bengala encendida (${d24State.bengalaPct}%)` : `✨ Bengala lista (${d24State.bengalaPct}%)`}
+                        </div>
+                        <div style="width:100%; height:10px; background:rgba(255,255,255,0.2); border-radius:99px; overflow:hidden;">
+                            <div id="d24-spark-fill" style="height:100%; width:${d24State.bengalaPct}%; background:linear-gradient(90deg,#ffd166,#ff9f1c); transition:width 0.2s linear;"></div>
+                        </div>
+                    </div>
+
+                    ${midnightBanner}
+                </div>
+            `;
+
+            if (d24ClockTimer) clearInterval(d24ClockTimer);
+            d24ClockTimer = setInterval(() => {
+                const el = document.getElementById('d24-live-clock');
+                if (!el) {
+                    clearInterval(d24ClockTimer);
+                    return;
+                }
+                el.textContent = getEcuadorColombiaTime().text;
+            }, 1000);
         }
-
-        function openDay(item, cardElement) {
-            document.getElementById('modal-sticker').textContent = item.sticker;
-            document.getElementById('modal-title').textContent = item.titulo;
-            activeCandleIndex = null;
-
-            if (item.esDiaVelitas) {
-                renderVelitasUI(item.mensaje);
-            } else if (item.esDiaArbol) {
-                renderArbolUI(item.mensaje);
-            } else if (item.esDiaEsferas) {
-                renderEsferasUI(item.mensaje);
-            } else if (item.esDiaChimenea) {
-                renderChimeneaUI(item.mensaje);
-            } else if (item.esDiaGalletas) {
-                renderGalletasUI(item.mensaje);
-            } else if (item.esDiaCocina) {
-                renderCocinaUI(item.mensaje);
-            } else if (item.esDiaPanal) {
-                renderDia18PanalUI(item.mensaje);
-            } else if (item.esDiaCartaSanta) {
-                renderDia19CartaUI(item.mensaje);
-            } else if (item.esDiaArreglaAitana) {
-                renderDia20UI(item.mensaje);
-            } else if (item.esDiaPrepararMesa) {
-                renderDia21MesaUI(item.mensaje);
-            } else if (item.esDiaEspiritu) {
-                renderDia22UI(item.mensaje);
-            } else if (item.esDiaChimeneaPareja) {
-                renderDia23UI(item.mensaje);
-            } else if (item.esDiaNochebuena) {
-                renderDia24UI(item.mensaje);
-            } else if (item.esDiaNavidad) {
-                renderNavidadUI(item.mensaje);
-            } else {
-                document.getElementById('modal-body').innerHTML = item.mensaje;
-            }
-
-            modal.classList.remove('hidden');
-
-            if (!openedDays.includes(item.dia)) {
-                openedDays.push(item.dia);
-                localStorage.setItem('openedDays', JSON.stringify(openedDays));
-                cardElement.classList.add('opened');
-                updateProgress();
-            }
-        }
-
-        closeModal.addEventListener('click', () => modal.classList.add('hidden'));
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) modal.classList.add('hidden');
-        });
 
         function createSnowflake() {
             const snow = document.createElement('div');
