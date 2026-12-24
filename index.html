@@ -2469,6 +2469,264 @@
             animation: popIn 0.35s ease;
         }
 
+
+        /* =========================================
+           ESTILOS DÍA 23: CHIMENEA, VINO Y BESOS
+           ========================================= */
+        .d23-wrap {
+            margin-top: 14px;
+            background: var(--crema);
+            border: 2px dashed var(--rojo-principal);
+            border-radius: 20px;
+            padding: 16px 14px;
+        }
+        .d23-scene {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 220px;
+            margin: 0 auto 12px;
+            border-radius: 18px;
+            border: 3px solid #7f4f24;
+            background: linear-gradient(180deg, #1b1d36 0%, #2d1e2f 58%, #4a2c2a 58%, #2b1810 100%);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 14px;
+            box-shadow: inset 0 0 38px rgba(255, 130, 30, 0.25);
+        }
+        .d23-scene.glow-warm {
+            box-shadow: inset 0 0 60px rgba(255, 165, 0, 0.45), 0 0 18px rgba(255, 140, 0, 0.35);
+        }
+        .d23-fire-area {
+            position: relative;
+            width: 110px;
+            height: 70px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .d23-logs {
+            position: absolute;
+            bottom: 0;
+            font-size: 2.2rem;
+            z-index: 1;
+        }
+        .d23-flame {
+            position: relative;
+            z-index: 2;
+            font-size: 2.8rem;
+            transition: transform 0.3s ease;
+            transform-origin: center bottom;
+            animation: pixelFlicker 0.65s infinite alternate;
+        }
+        .d23-sofa {
+            position: relative;
+            z-index: 3;
+            background: #780000;
+            border: 2px solid #c1121f;
+            border-radius: 14px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 1.5rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+        }
+        .d23-blanket-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(214, 40, 40, 0.28);
+            border: 2px dashed rgba(255, 255, 255, 0.75);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #fff3b0;
+            pointer-events: none;
+        }
+        .d23-stars {
+            position: absolute;
+            top: 10px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .d23-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .d23-btn {
+            background: var(--blanco);
+            border: 2px solid var(--rojo-principal);
+            color: var(--rojo-oscuro);
+            border-radius: 14px;
+            padding: 9px 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .d23-btn:hover { background: var(--rojo-suave); transform: translateY(-2px); }
+        .d23-btn.done {
+            background: var(--rojo-principal);
+            color: #fff;
+        }
+        .d23-note {
+            background: var(--blanco);
+            border: 2px solid #f4a261;
+            border-radius: 14px;
+            padding: 12px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--texto);
+            text-align: left;
+            animation: popIn 0.3s ease;
+        }
+        .d23-questions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .d23-q-btn {
+            background: #fff5f5;
+            border: 2px solid #ff8fa3;
+            border-radius: 12px;
+            padding: 9px 10px;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #9b111e;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .d23-q-btn:hover { background: #ffe5ec; }
+        .d23-q-btn.active {
+            background: #d62828;
+            border-color: #9b111e;
+            color: #fff;
+        }
+
+        /* =========================================
+           ESTILOS DÍA 24: NOCHEBUENA Y CARTA DE ALEXIS
+           ========================================= */
+        .d24-wrap {
+            margin-top: 14px;
+            background: var(--crema);
+            border: 2px dashed #ffb703;
+            border-radius: 20px;
+            padding: 16px 14px;
+        }
+        .d24-clock-stage {
+            position: relative;
+            background: linear-gradient(180deg, #0b132b 0%, #1c2541 60%, #3a506b 100%);
+            border: 3px solid #ffd166;
+            border-radius: 18px;
+            padding: 18px 12px;
+            color: #fff;
+            overflow: hidden;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 22px rgba(11, 19, 43, 0.35);
+        }
+        .d24-clock-display {
+            font-family: 'Courier New', monospace;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #ffd166;
+            text-shadow: 0 0 12px rgba(255, 209, 102, 0.7);
+            margin: 6px 0;
+        }
+        .d24-hold-btn {
+            background: linear-gradient(135deg, #ffb703, #fb8500);
+            color: #fff;
+            border: 2px solid #fff3b0;
+            border-radius: 24px;
+            padding: 11px 22px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 183, 3, 0.4);
+            margin-top: 8px;
+            transition: transform 0.15s;
+        }
+        .d24-hold-btn:active { transform: scale(0.95); }
+        .d24-sky-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .d24-sky-item {
+            background: rgba(255,255,255,0.12);
+            border: 2px solid rgba(255, 209, 102, 0.45);
+            border-radius: 14px;
+            padding: 10px 6px;
+            cursor: pointer;
+            color: #fff3b0;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+        .d24-sky-item:hover { background: rgba(255,255,255,0.22); }
+        .d24-sky-item.done {
+            background: rgba(255, 209, 102, 0.28);
+            border-color: #ffd166;
+        }
+        .d24-letter-box {
+            background: #fffdf7;
+            border: 3px solid #d62828;
+            border-radius: 18px;
+            padding: 16px 14px;
+            text-align: left;
+            box-shadow: 0 10px 24px rgba(214, 40, 40, 0.16);
+            margin-top: 10px;
+            animation: popIn 0.4s ease;
+        }
+        .d24-letter-box h4 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.7rem;
+            color: var(--rojo-principal);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .d24-letter-box p {
+            font-size: 0.87rem;
+            line-height: 1.6;
+            color: #2b2b2b;
+            margin-bottom: 8px;
+        }
+        .d24-promise-box {
+            background: #fff0f3;
+            border: 2px dashed #ff758f;
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            font-size: 0.83rem;
+            color: #9b111e;
+            font-weight: 600;
+            text-align: center;
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -2787,8 +3045,20 @@
                 mensaje: "Me gustaron mucho los días en el futuro jejeje. Hoy imaginaremos que tendremos una noche familiar, una víspera navideña junto a nuestra pequeña Aitana ❤️",
                 esDiaEspiritu: true
             },
-            { dia: 23, sticker: "🥂", titulo: "Día 23: Víspera", mensaje: "Mañana ya es Nochebuena. Gracias por hacer este año tan inolvidable para mí." },
-            { dia: 24, sticker: "🎄", titulo: "Día 24: ¡Nochebuena!", mensaje: "¡Feliz Nochebuena, mi vida! Brindo por ti, por nosotros y por el hermoso futuro que nos espera." },
+            { 
+                dia: 23, 
+                sticker: "🔥❤️", 
+                titulo: "Día 23: Noche en la chimenea", 
+                mensaje: "Nuestra princesa ya está dormidita. Ven, siéntate conmigo frente a la chimenea, pongámonos una cobijita y hablemos un ratito solo tú y yo ❤️",
+                esDiaChimeneaPareja: true
+            },
+            { 
+                dia: 24, 
+                sticker: "🎄✨", 
+                titulo: "Día 24: ¡Nochebuena!", 
+                mensaje: "¡Llegó la víspera de Navidad, mi amor! Haz que el reloj llegue a las 12:00 AM, enciende la magia de esta noche y abre mi cartita para ti ❤️",
+                esDiaNochebuena: true
+            },
             { 
                 dia: 25, 
                 sticker: "🎅❤️", 
@@ -6970,6 +7240,273 @@ Salud por nuestra familia`;
             }
         }
 
+
+        // ========================================================
+        // DÍA 23: NOCHE EN LA CHIMENEA (SOLO ALEXIS Y MARÍA)
+        // ========================================================
+        let d23State = JSON.parse(localStorage.getItem('d23State_v1')) || {
+            fuego: 1, // 1..3
+            cobija: false,
+            chocolate: false,
+            beso: false,
+            pregunta: null
+        };
+
+        const D23_PREGUNTAS = [
+            {
+                q: "¿Qué fue lo primero que pensé al conocerte?",
+                a: "Que tenías algo súper especial. Desde el 24 de noviembre me di cuenta de que hablar contigo era distinto a todo lo demás… me encantó tu voz, tu risa y cómo me hacías sentir tranquilo y feliz."
+            },
+            {
+                q: "¿Qué es lo que más sueño hacer contigo cuando estemos juntos?",
+                a: "Despertar abrazado a ti sin tener que mirar el celular para verte. Cocinarte algo rico, salir a caminar de la mano y algún día ver a nuestra pequeña Aitana correr por nuestra casa."
+            },
+            {
+                q: "¿Qué te prometo frente a esta chimenea?",
+                a: "Que aunque hoy haya distancia, yo te elijo todos los días. Voy a cuidarte, respetarte, apoyarte en tus sueños y luchar para que esta Navidad en el futuro la vivamos así, pegaditos tú y yo."
+            }
+        ];
+
+        function d23Save() {
+            localStorage.setItem('d23State_v1', JSON.stringify(d23State));
+        }
+
+        window.d23AddLog = function() {
+            d23State.fuego = Math.min(3, (d23State.fuego || 1) + 1);
+            d23Save();
+            const d23 = diasDiciembre.find(d => d.dia === 23);
+            renderDia23UI(d23.mensaje);
+        };
+
+        window.d23ToggleBlanket = function() {
+            d23State.cobija = !d23State.cobija;
+            d23Save();
+            const d23 = diasDiciembre.find(d => d.dia === 23);
+            renderDia23UI(d23.mensaje);
+        };
+
+        window.d23DrinkCocoa = function() {
+            d23State.chocolate = true;
+            d23Save();
+            const d23 = diasDiciembre.find(d => d.dia === 23);
+            renderDia23UI(d23.mensaje);
+        };
+
+        window.d23GiveKiss = function() {
+            d23State.beso = true;
+            d23Save();
+            spawnScreenHearts(8);
+            const d23 = diasDiciembre.find(d => d.dia === 23);
+            renderDia23UI(d23.mensaje);
+        };
+
+        window.d23PickQ = function(idx) {
+            d23State.pregunta = idx;
+            d23Save();
+            const d23 = diasDiciembre.find(d => d.dia === 23);
+            renderDia23UI(d23.mensaje);
+        };
+
+        window.d23Reset = function() {
+            d23State = { fuego: 1, cobija: false, chocolate: false, beso: false, pregunta: null };
+            d23Save();
+            const d23 = diasDiciembre.find(d => d.dia === 23);
+            renderDia23UI(d23.mensaje);
+        };
+
+        function renderDia23UI(baseMessage) {
+            const fireScale = d23State.fuego === 1 ? 0.9 : (d23State.fuego === 2 ? 1.15 : 1.38);
+            const warmCls = d23State.fuego >= 2 ? 'glow-warm' : '';
+
+            let feedbackHTML = '';
+            if (d23State.pregunta !== null) {
+                const item = D23_PREGUNTAS[d23State.pregunta];
+                feedbackHTML = `
+                    <div class="d23-note" style="margin-top:10px;">
+                        <strong style="color:var(--rojo-principal);">Alexis:</strong><br>
+                        “${item.a}”
+                    </div>
+                `;
+            } else if (d23State.beso) {
+                feedbackHTML = `
+                    <div class="d23-note" style="margin-top:10px; border-color:#ff758f; background:#fff0f3;">
+                        💋 Te doy un besito suave en la frente y te abrazo más fuerte… no sabes cuánto te amo, mi amor ❤️
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="d23-wrap">
+                    <div class="d23-scene ${warmCls}">
+                        <div class="d23-stars"><span>✨</span><span>🌙</span><span>✨</span></div>
+                        <div class="d23-fire-area">
+                            <span class="d23-logs">🪵</span>
+                            <span class="d23-flame" style="transform: scale(${fireScale});">🔥</span>
+                        </div>
+                        <div class="d23-sofa">
+                            <span>👨</span>
+                            <span>${d23State.chocolate ? '☕' : '❤️'}</span>
+                            <span>👩</span>
+                            ${d23State.cobija ? '<div class="d23-blanket-overlay">🧶 Arropaditos</div>' : ''}
+                        </div>
+                    </div>
+
+                    <div class="d23-actions">
+                        <button class="d23-btn ${d23State.fuego >= 3 ? 'done' : ''}" onclick="d23AddLog()">
+                            🪵 Avivar fuego (${d23State.fuego}/3)
+                        </button>
+                        <button class="d23-btn ${d23State.cobija ? 'done' : ''}" onclick="d23ToggleBlanket()">
+                            🧶 ${d23State.cobija ? 'Cobija puesta ✓' : 'Taparnos con cobija'}
+                        </button>
+                        <button class="d23-btn ${d23State.chocolate ? 'done' : ''}" onclick="d23DrinkCocoa()">
+                            ☕ ${d23State.chocolate ? 'Chocolate caliente ✓' : 'Tomar chocolate'}
+                        </button>
+                        <button class="d23-btn ${d23State.beso ? 'done' : ''}" onclick="d23GiveKiss()">
+                            💋 ${d23State.beso ? 'Besito dado ✓' : 'Darme un besito'}
+                        </button>
+                    </div>
+
+                    <p style="font-size:0.8rem; font-weight:700; color:var(--rojo-oscuro); text-align:left; margin-top:6px;">
+                        💬 Pregúntame lo que quieras frente al fuego:
+                    </p>
+                    <div class="d23-questions">
+                        ${D23_PREGUNTAS.map((item, idx) => `
+                            <button class="d23-q-btn ${d23State.pregunta === idx ? 'active' : ''}" onclick="d23PickQ(${idx})">
+                                ${item.q}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    ${feedbackHTML}
+
+                    <div style="margin-top:10px;">
+                        <button class="cookie-tool-btn" style="font-size:0.75rem;" onclick="d23Reset()">🔄 Repetir momento</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ========================================================
+        // DÍA 24: ¡NOCHEBUENA! (CUENTA A LAS 12 + MAGIA + CARTA DE ALEXIS)
+        // ========================================================
+        let d24State = JSON.parse(localStorage.getItem('d24State_v1')) || {
+            sec: 55,
+            medianoche: false,
+            estrellas: false,
+            deseo: false,
+            brindis: false,
+            promesaAceptada: false
+        };
+
+        function d24Save() {
+            localStorage.setItem('d24State_v1', JSON.stringify(d24State));
+        }
+
+        window.d24AdvanceClock = function() {
+            if (d24State.medianoche) return;
+            d24State.sec += 1;
+            if (d24State.sec >= 60) {
+                d24State.sec = 0;
+                d24State.medianoche = true;
+                spawnScreenHearts(14);
+            }
+            d24Save();
+            const d24 = diasDiciembre.find(d => d.dia === 24);
+            renderDia24UI(d24.mensaje);
+        };
+
+        window.d24ToggleSky = function(key) {
+            d24State[key] = true;
+            d24Save();
+            spawnScreenHearts(6);
+            const d24 = diasDiciembre.find(d => d.dia === 24);
+            renderDia24UI(d24.mensaje);
+        };
+
+        window.d24AcceptPromise = function() {
+            d24State.promesaAceptada = true;
+            d24Save();
+            spawnScreenHearts(12);
+            const d24 = diasDiciembre.find(d => d.dia === 24);
+            renderDia24UI(d24.mensaje);
+        };
+
+        window.d24Reset = function() {
+            d24State = { sec: 55, medianoche: false, estrellas: false, deseo: false, brindis: false, promesaAceptada: false };
+            d24Save();
+            const d24 = diasDiciembre.find(d => d.dia === 24);
+            renderDia24UI(d24.mensaje);
+        };
+
+        function renderDia24UI(baseMessage) {
+            const clockStr = d24State.medianoche
+                ? '12:00:00 AM'
+                : `11:59:${String(d24State.sec).padStart(2, '0')} PM`;
+
+            const allMagic = d24State.estrellas && d24State.deseo && d24State.brindis;
+
+            let letterHTML = '';
+            if (d24State.medianoche && allMagic) {
+                letterHTML = `
+                    <div class="d24-letter-box">
+                        <h4>Para mi amor, en esta Nochebuena ❤️</h4>
+                        <p>Hoy por fin llegamos a la víspera de Navidad. Si te soy sincero, hacer cada uno de estos días contigo me hizo sonreír muchísimo, porque aunque estemos lejos, imaginarnos juntos en nuestra casita y con nuestra pequeña Aitana se siente tan bonito y tan real.</p>
+                        <p>Gracias por elegirme cada día, por tu paciencia, por tu risa y por todo el cariño que me das. No hay regalo material que se compare con tenerte en mi vida.</p>
+                        <p>Esta noche brindo por ti, por nosotros y por el día en que ya no tengamos que mandarnos un mensaje por aquí, sino darnos el abrazo más fuerte del mundo a las 12 en punto.</p>
+                        <p style="text-align:right; font-weight:700; color:var(--rojo-principal); margin-bottom:4px;">— Con todo mi amor, Alexis ❤️</p>
+                        <div class="d24-promise-box">
+                            ${d24State.promesaAceptada
+                                ? '💍 ¡Promesa sellada! Te amo infinito, nos vemos en Navidad mañana (Día 25) 🎄❤️'
+                                : `¿Me prometes que la próxima Nochebuena la vamos a seguir construyendo juntos?<br>
+                                   <button class="wish-btn" style="margin-top:8px;" onclick="d24AcceptPromise()">Sí, te lo prometo ❤️</button>`}
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <p>${baseMessage}</p>
+                <div class="d24-wrap">
+                    <div class="d24-clock-stage">
+                        <div style="font-size:0.78rem; opacity:0.9;">
+                            ${d24State.medianoche ? '🎉 ¡¡ES MEDIANOCHE!! ¡¡FELIZ NAVIDAD MI AMOR!! 🎉' : 'Toca el botón para avanzar a las 12:00 AM:'}
+                        </div>
+                        <div class="d24-clock-display">${clockStr}</div>
+                        ${!d24State.medianoche ? `
+                            <button class="d24-hold-btn" onclick="d24AdvanceClock()">
+                                ⏰ Avanzar reloj (${60 - d24State.sec}s)
+                            </button>
+                        ` : `
+                            <p style="font-size:0.78rem; color:#fff3b0; margin-top:4px;">
+                                ✨ Enciende los 3 momentos de Nochebuena para abrir mi carta:
+                            </p>
+                            <div class="d24-sky-grid">
+                                <div class="d24-sky-item ${d24State.estrellas ? 'done' : ''}" onclick="d24ToggleSky('estrellas')">
+                                    <span style="font-size:1.4rem;">🎆</span>
+                                    <span>${d24State.estrellas ? 'Listo ✓' : 'Fuegos'}</span>
+                                </div>
+                                <div class="d24-sky-item ${d24State.deseo ? 'done' : ''}" onclick="d24ToggleSky('deseo')">
+                                    <span style="font-size:1.4rem;">⭐</span>
+                                    <span>${d24State.deseo ? 'Listo ✓' : 'Pedir deseo'}</span>
+                                </div>
+                                <div class="d24-sky-item ${d24State.brindis ? 'done' : ''}" onclick="d24ToggleSky('brindis')">
+                                    <span style="font-size:1.4rem;">🥂</span>
+                                    <span>${d24State.brindis ? 'Listo ✓' : 'Brindar'}</span>
+                                </div>
+                            </div>
+                        `}
+                    </div>
+
+                    ${letterHTML}
+
+                    <div style="margin-top:10px;">
+                        <button class="cookie-tool-btn" style="font-size:0.75rem;" onclick="d24Reset()">🔄 Repetir Nochebuena</button>
+                    </div>
+                </div>
+            `;
+        }
+
         function openDay(item, cardElement) {
             document.getElementById('modal-sticker').textContent = item.sticker;
             document.getElementById('modal-title').textContent = item.titulo;
@@ -6997,6 +7534,10 @@ Salud por nuestra familia`;
                 renderDia21MesaUI(item.mensaje);
             } else if (item.esDiaEspiritu) {
                 renderDia22UI(item.mensaje);
+            } else if (item.esDiaChimeneaPareja) {
+                renderDia23UI(item.mensaje);
+            } else if (item.esDiaNochebuena) {
+                renderDia24UI(item.mensaje);
             } else if (item.esDiaNavidad) {
                 renderNavidadUI(item.mensaje);
             } else {
