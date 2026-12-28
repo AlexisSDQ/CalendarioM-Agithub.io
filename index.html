@@ -3234,6 +3234,253 @@
             color: var(--texto);
             animation: popIn 0.35s ease;
         }
+
+        /* =========================================
+           ESTILOS DÍA 28: DEL SUEÑO AL PRESENTE
+           ========================================= */
+        .d28-wrap {
+            margin-top: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: #0a0f24;
+            box-shadow: 0 12px 30px rgba(10, 15, 36, 0.35);
+            border: 2.5px solid #ffd166;
+        }
+        .d28-stage {
+            position: relative;
+            width: 100%;
+            min-height: 410px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 16px 20px;
+            color: #ffffff;
+            text-align: center;
+        }
+        /* Escena 1 y 2: Atardecer cálido (continuación del Día 27) */
+        .d28-sunset-layer {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #ff9a62 0%, #ffc371 38%, #ffe5b4 68%, #95d5b2 68%, #52b788 100%);
+            transition: filter 2.4s ease, opacity 2.4s ease, transform 2.6s ease;
+            z-index: 1;
+        }
+        .d28-sunset-layer.blurring {
+            filter: blur(18px) brightness(0.45);
+            opacity: 0;
+            transform: scale(1.09);
+            pointer-events: none;
+        }
+        .d28-sun {
+            position: absolute;
+            top: 34px;
+            right: 48px;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff8d6 0%, #ffd166 55%, rgba(255,154,98,0) 75%);
+            box-shadow: 0 0 40px rgba(255, 209, 102, 0.75);
+            animation: d28SunPulse 4s ease-in-out infinite alternate;
+        }
+        @keyframes d28SunPulse {
+            from { transform: scale(0.96); opacity: 0.9; }
+            to { transform: scale(1.05); opacity: 1; }
+        }
+        .d28-cloud {
+            position: absolute;
+            background: rgba(255, 248, 240, 0.65);
+            border-radius: 999px;
+            animation: d28CloudDrift 18s linear infinite;
+        }
+        .d28-cloud.c1 { top: 28px; left: -60px; width: 90px; height: 22px; }
+        .d28-cloud.c2 { top: 68px; left: -90px; width: 120px; height: 26px; animation-duration: 24s; animation-delay: 4s; }
+        @keyframes d28CloudDrift {
+            from { transform: translateX(-100px); }
+            to { transform: translateX(520px); }
+        }
+        /* Escena 3 y 4: Noche serena real */
+        .d28-night-layer {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 30%, #1c2754 0%, #0d1433 55%, #070b1a 100%);
+            opacity: 0;
+            transition: opacity 2.2s ease;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .d28-night-layer.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .d28-star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: d28Twinkle 2.6s ease-in-out infinite alternate;
+        }
+        @keyframes d28Twinkle {
+            from { opacity: 0.25; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.25); }
+        }
+        .d28-content {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            flex: 1;
+            gap: 12px;
+        }
+        .d28-text-card {
+            background: rgba(255, 252, 245, 0.9);
+            color: #4a2c2a;
+            border: 2px solid rgba(255, 209, 102, 0.85);
+            border-radius: 18px;
+            padding: 13px 16px;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+            max-width: 96%;
+            animation: popIn 0.45s ease;
+        }
+        .d28-text-card.night {
+            background: rgba(18, 25, 58, 0.78);
+            color: #f8f9fa;
+            border-color: rgba(255, 209, 102, 0.45);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+        }
+        .d28-first-word {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2.35rem;
+            color: #9b111e;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(255, 209, 102, 0.75);
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 4px 0;
+        }
+        .d28-word-part {
+            opacity: 0;
+            transform: translateY(8px) scale(0.94);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+            display: inline-block;
+            margin: 0 4px;
+        }
+        .d28-word-part.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .d28-btn {
+            background: linear-gradient(135deg, #d62828, #9b111e);
+            color: #ffffff;
+            border: 2px solid #fff3b0;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .d28-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 22px rgba(255, 209, 102, 0.45);
+        }
+        .d28-btn.soft {
+            background: linear-gradient(135deg, #ff758f, #d62828);
+            border-color: #ffe5ec;
+        }
+        .d28-btn.night-btn {
+            background: linear-gradient(135deg, #ffd166, #f4a261);
+            color: #1c2541;
+            border-color: #ffffff;
+        }
+        .d28-walk-svg {
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.18));
+        }
+        .d28-hand-wave {
+            transform-origin: center bottom;
+            animation: d28Wave 1.1s ease-in-out infinite alternate;
+        }
+        @keyframes d28Wave {
+            from { transform: rotate(-12deg); }
+            to { transform: rotate(16deg); }
+        }
+        .d28-map-wrap {
+            width: 100%;
+            max-width: 340px;
+            margin: 4px auto;
+        }
+        .d28-arc-line {
+            stroke-dasharray: 7 7;
+            animation: d28Dash 1.8s linear infinite;
+        }
+        @keyframes d28Dash {
+            to { stroke-dashoffset: -28; }
+        }
+        .d28-light-dot {
+            animation: d28DotGlow 1.9s ease-in-out infinite alternate;
+        }
+        @keyframes d28DotGlow {
+            from { r: 6.5; opacity: 0.85; }
+            to { r: 9.5; opacity: 1; }
+        }
+        .d28-quote {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.7rem;
+            color: #ffd166;
+            line-height: 1.25;
+            text-shadow: 0 2px 14px rgba(255, 209, 102, 0.4);
+            margin: 4px 0;
+        }
+        .d28-note-small {
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: #e2e8f0;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.07);
+            border-left: 3px solid #ffd166;
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+        .d28-fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 1.1s ease, transform 1.1s ease;
+        }
+        .d28-fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .d28-replay-btn {
+            background: transparent;
+            color: #ffd166;
+            border: 1.5px solid rgba(255, 209, 102, 0.6);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .d28-replay-btn:hover {
+            background: rgba(255, 209, 102, 0.14);
+        }
+
     </style>
 </head>
 <body>
@@ -3487,7 +3734,7 @@
             },
             { dia: 26, sticker: "🍳", titulo: "Día 26: Desayuno posterior a la navidad", mensaje: "", esDiaDesayuno: true },
             { dia: 27, sticker: "👶", titulo: "Día 27: Paseo juntos", mensaje: "Hoy saldremos a dar una vuelta con nuestra pequeña Aitana mi reina hermosa, levantala y alistala para salir<br><b>Te amo demasiado mi princesa hermosa ❤️</b>", esDiaPaseo: true },
-            { dia: 28, sticker: "😂", titulo: "Día 28: Día de los Inocentes", mensaje: "¡Inocente palomita! Hoy no hay broma, solo recordarte lo mucho que me encantas." },
+            { dia: 28, sticker: "🌅✨", titulo: "Día 28: Del sueño al presente", mensaje: "Ven conmigo, sigamos caminando un ratito más...", esDia28: true },
             { dia: 29, sticker: "📝", titulo: "Día 29: Lo mejor del año", mensaje: "Si hago un resumen de todo mi año, mis momentos favoritos tienen tu nombre y tu sonrisa." },
             { dia: 30, sticker: "✨", titulo: "Día 30: Casi se acaba el año", mensaje: "Gracias por estar a mi lado en las buenas y en las difíciles durante todo este año." },
             { dia: 31, sticker: "🎆", titulo: "Día 31: ¡Feliz Año Nuevo!", mensaje: "¡Feliz Año Nuevo, mi amor! Que este nuevo año nos regale miles de momentos juntos y cero distancia. ¡Te amo infinito!" }
@@ -9163,6 +9410,8 @@ Salud por nuestra familia`;
                 renderDia26DesayunoUI();
             } else if (item.esDiaPaseo) {
                 renderDia27UI();
+            } else if (item.esDia28) {
+                renderDia28UI();
             } else {
                 document.getElementById('modal-body').innerHTML = `<p>${item.mensaje}</p>`;
             }
@@ -9208,6 +9457,378 @@ Salud por nuestra familia`;
         setInterval(createSnowflake, 450);
         setInterval(renderCalendar, 15000);
         renderCalendar();
+
+        // ========================================================
+        // DÍA 28: DEL SUEÑO AL PRESENTE (CONTINUACIÓN DEL DÍA 27)
+        // ========================================================
+        let d28State = {
+            scene: 1, // 1: paseo, 2: banquita + escucharla, 3: despertar blur/noche, 4: presente
+            listened: false,
+            savedMusicVol: null
+        };
+        let d28Timers = [];
+
+        function d28ClearTimers() {
+            d28Timers.forEach(t => clearTimeout(t));
+            d28Timers = [];
+        }
+
+        function d28RestoreMusic() {
+            if (typeof bgMusic !== 'undefined' && bgMusic && d28State.savedMusicVol !== null) {
+                bgMusic.volume = d28State.savedMusicVol;
+                d28State.savedMusicVol = null;
+            }
+        }
+
+        function d28LowerMusicSoftly() {
+            if (typeof bgMusic !== 'undefined' && bgMusic) {
+                if (d28State.savedMusicVol === null) {
+                    d28State.savedMusicVol = bgMusic.volume;
+                }
+                const target = 0.08;
+                const step = () => {
+                    if (bgMusic.volume > target + 0.02) {
+                        bgMusic.volume = Math.max(target, bgMusic.volume - 0.05);
+                        d28Timers.push(setTimeout(step, 80));
+                    } else {
+                        bgMusic.volume = target;
+                    }
+                };
+                step();
+            }
+        }
+
+        function d28BuildStarsHTML() {
+            const coords = [
+                [8,12,2],[16,28,1.5],[24,8,2.5],[33,22,1.5],[41,14,2],[52,6,1.8],
+                [61,19,2.2],[72,11,1.6],[81,24,2.4],[89,9,1.8],[94,32,2],[11,48,1.5],
+                [22,62,2],[35,54,1.6],[48,44,1.4],[66,58,2],[78,46,1.6],[88,68,2.2],
+                [14,82,1.8],[29,76,1.5],[55,84,2],[74,78,1.7],[85,88,1.5],[44,92,1.6]
+            ];
+            return coords.map(([l, t, s], i) =>
+                `<div class="d28-star" style="left:${l}%; top:${t}%; width:${s}px; height:${s}px; animation-delay:${(i*0.18).toFixed(2)}s;"></div>`
+            ).join('');
+        }
+
+        function d28WalkSVG() {
+            return `
+                <svg class="d28-walk-svg" viewBox="0 0 340 165" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Camino cálido -->
+                    <ellipse cx="170" cy="148" rx="165" ry="22" fill="#e6ccb2" opacity="0.72"/>
+                    <path d="M0 138 Q170 124 340 138 L340 165 L0 165 Z" fill="#ddb892"/>
+                    <!-- Árboles suaves al fondo -->
+                    <circle cx="38" cy="96" r="24" fill="#40916c" opacity="0.85"/>
+                    <rect x="35" y="112" width="6" height="22" rx="2" fill="#6f4e37"/>
+                    <circle cx="304" cy="92" r="28" fill="#2d6a4f" opacity="0.82"/>
+                    <rect x="301" y="112" width="6" height="24" rx="2" fill="#6f4e37"/>
+                    <!-- Alexis -->
+                    <g transform="translate(115,48)">
+                        <circle cx="20" cy="14" r="12" fill="#f1c27d"/>
+                        <path d="M9 12 C9 2, 31 2, 31 12 C27 8, 13 8, 9 12 Z" fill="#2b2b2b"/>
+                        <rect x="9" y="27" width="22" height="38" rx="9" fill="#9b111e"/>
+                        <line x1="15" y1="65" x2="12" y2="88" stroke="#1d3557" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="25" y1="65" x2="29" y2="88" stroke="#1d3557" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Brazo hacia la mano de María -->
+                        <line x1="30" y1="36" x2="46" y2="46" stroke="#9b111e" stroke-width="5.5" stroke-linecap="round"/>
+                    </g>
+                    <!-- María -->
+                    <g transform="translate(160,52)">
+                        <circle cx="18" cy="13" r="11.5" fill="#f1c27d"/>
+                        <path d="M6 12 C6 0, 30 0, 30 14 L31 32 L5 32 Z" fill="#3a2318"/>
+                        <path d="M8 26 L28 26 L34 62 L2 62 Z" fill="#ff758f"/>
+                        <line x1="13" y1="62" x2="11" y2="84" stroke="#4a2c2a" stroke-width="5.5" stroke-linecap="round"/>
+                        <line x1="23" y1="62" x2="26" y2="84" stroke="#4a2c2a" stroke-width="5.5" stroke-linecap="round"/>
+                        <!-- Brazo empujando cochecito -->
+                        <line x1="28" y1="36" x2="48" y2="46" stroke="#ff758f" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                    <!-- Cochecito con Aitana -->
+                    <g transform="translate(206,74)">
+                        <path d="M0 18 L12 18 L18 42 L48 42 L54 22 L16 22" fill="none" stroke="#495057" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 22 C18 8, 46 8, 48 22 Z" fill="#ffd6e0" stroke="#c9184a" stroke-width="1.8"/>
+                        <!-- Carita de Aitana -->
+                        <circle cx="34" cy="21" r="7.5" fill="#ffdfd0"/>
+                        <circle cx="31.5" cy="20" r="1.2" fill="#2b2b2b"/>
+                        <circle cx="36.5" cy="20" r="1.2" fill="#2b2b2b"/>
+                        <path d="M31.5 23.5 Q34 26 36.5 23.5" fill="none" stroke="#c9184a" stroke-width="1.2" stroke-linecap="round"/>
+                        <!-- Rueditas -->
+                        <circle cx="22" cy="48" r="7" fill="#2b2b2b"/>
+                        <circle cx="22" cy="48" r="3" fill="#e9ecef"/>
+                        <circle cx="46" cy="48" r="7" fill="#2b2b2b"/>
+                        <circle cx="46" cy="48" r="3" fill="#e9ecef"/>
+                    </g>
+                    <!-- Corazoncito sutil flotando -->
+                    <text x="166" y="42" font-size="14" text-anchor="middle">❤️</text>
+                </svg>
+            `;
+        }
+
+        function d28BenchSVG() {
+            return `
+                <svg class="d28-walk-svg" viewBox="0 0 340 165" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Respaldo y asiento de la banquita -->
+                    <rect x="64" y="86" width="212" height="14" rx="5" fill="#9c6644" stroke="#6f4e37" stroke-width="2"/>
+                    <rect x="64" y="106" width="212" height="12" rx="5" fill="#b08968" stroke="#6f4e37" stroke-width="2"/>
+                    <rect x="82" y="118" width="10" height="34" rx="3" fill="#495057"/>
+                    <rect x="248" y="118" width="10" height="34" rx="3" fill="#495057"/>
+                    <!-- Alexis sentado -->
+                    <g transform="translate(106,50)">
+                        <circle cx="22" cy="14" r="12.5" fill="#f1c27d"/>
+                        <path d="M10 12 C10 1, 34 1, 34 12 C29 7, 15 7, 10 12 Z" fill="#2b2b2b"/>
+                        <circle cx="18" cy="14" r="1.4" fill="#2b2b2b"/>
+                        <circle cx="26" cy="14" r="1.4" fill="#2b2b2b"/>
+                        <path d="M18 19 Q22 22.5 26 19" fill="none" stroke="#6f3b11" stroke-width="1.5" stroke-linecap="round"/>
+                        <rect x="9" y="28" width="26" height="36" rx="10" fill="#9b111e"/>
+                    </g>
+                    <!-- María sentada -->
+                    <g transform="translate(192,52)">
+                        <circle cx="20" cy="13.5" r="12" fill="#f1c27d"/>
+                        <path d="M7 12 C7 -1, 33 -1, 33 14 L34 34 L6 34 Z" fill="#3a2318"/>
+                        <circle cx="16" cy="14" r="1.4" fill="#2b2b2b"/>
+                        <circle cx="24" cy="14" r="1.4" fill="#2b2b2b"/>
+                        <path d="M16 19 Q20 22.5 24 19" fill="none" stroke="#c9184a" stroke-width="1.5" stroke-linecap="round"/>
+                        <rect x="7" y="27" width="26" height="35" rx="10" fill="#ff758f"/>
+                    </g>
+                    <!-- Aitana en medio mirando y moviendo sus manitas -->
+                    <g transform="translate(150,70)">
+                        <!-- Manitas animadas -->
+                        <g class="d28-hand-wave">
+                            <circle cx="2" cy="30" r="5" fill="#ffdfd0" stroke="#f0beaa" stroke-width="1"/>
+                        </g>
+                        <g class="d28-hand-wave" style="animation-delay:0.4s;">
+                            <circle cx="38" cy="30" r="5" fill="#ffdfd0" stroke="#f0beaa" stroke-width="1"/>
+                        </g>
+                        <rect x="7" y="26" width="26" height="28" rx="11" fill="#18181b"/>
+                        <circle cx="20" cy="16" r="13.5" fill="#ffdfd0" stroke="#f0beaa" stroke-width="1.2"/>
+                        <!-- Moñito -->
+                        <path d="M14 4 C10 0, 8 6, 15 6 Z" fill="#ff758f"/>
+                        <path d="M26 4 C30 0, 32 6, 25 6 Z" fill="#ff758f"/>
+                        <circle cx="20" cy="5" r="2.4" fill="#d62828"/>
+                        <!-- Ojitos brillantes y sonrisa -->
+                        <circle cx="15.5" cy="15.5" r="2" fill="#2b2b2b"/>
+                        <circle cx="24.5" cy="15.5" r="2" fill="#2b2b2b"/>
+                        <circle cx="16.2" cy="14.8" r="0.7" fill="#ffffff"/>
+                        <circle cx="25.2" cy="14.8" r="0.7" fill="#ffffff"/>
+                        <ellipse cx="11.5" cy="19.5" rx="3" ry="1.8" fill="rgba(255,92,138,0.45)"/>
+                        <ellipse cx="28.5" cy="19.5" rx="3" ry="1.8" fill="rgba(255,92,138,0.45)"/>
+                        <path d="M16 21.5 Q20 26.5 24 21.5" fill="#ff8fa3" stroke="#c9184a" stroke-width="1.3"/>
+                    </g>
+                </svg>
+            `;
+        }
+
+        function d28NightMapSVG() {
+            return `
+                <svg class="d28-walk-svg" viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="d28GlowEC" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffd166" stop-opacity="0.95"/>
+                            <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="d28GlowCO" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ff758f" stop-opacity="0.95"/>
+                            <stop offset="100%" stop-color="#ff758f" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <!-- Línea suave uniendo Ecuador y Colombia -->
+                    <path id="d28ArcPath" class="d28-arc-line" d="M 88 94 Q 170 20 252 68" fill="none" stroke="rgba(255,209,102,0.85)" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Corazoncito viajando de ida y vuelta -->
+                    <text font-size="15">
+                        <animateMotion dur="4.2s" repeatCount="indefinite" rotate="0">
+                            <mpath href="#d28ArcPath"/>
+                        </animateMotion>
+                        ❤️
+                    </text>
+                    <!-- Luz Ecuador (Alexis) -->
+                    <circle cx="88" cy="94" r="24" fill="url(#d28GlowEC)"/>
+                    <circle class="d28-light-dot" cx="88" cy="94" r="7" fill="#ffd166"/>
+                    <text x="88" y="122" fill="#fff3b0" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Poppins, sans-serif">Ecuador 🇪🇨</text>
+                    <text x="88" y="137" fill="#cbd5e1" font-size="10" text-anchor="middle" font-family="Poppins, sans-serif">Alexis</text>
+                    <!-- Luz Colombia (María) -->
+                    <circle cx="252" cy="68" r="24" fill="url(#d28GlowCO)"/>
+                    <circle class="d28-light-dot" cx="252" cy="68" r="7" fill="#ff758f" style="animation-delay:0.8s;"/>
+                    <text x="252" y="96" fill="#ffccd5" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Poppins, sans-serif">Colombia 🇨🇴</text>
+                    <text x="252" y="111" fill="#cbd5e1" font-size="10" text-anchor="middle" font-family="Poppins, sans-serif">María</text>
+                </svg>
+            `;
+        }
+
+        window.d28GoBench = function() {
+            d28ClearTimers();
+            d28State.scene = 2;
+            d28State.listened = false;
+            renderDia28UI();
+        };
+
+        window.d28ListenAitana = function() {
+            if (d28State.listened) return;
+            d28State.listened = true;
+            d28ClearTimers();
+            d28LowerMusicSoftly();
+
+            const btn = document.getElementById('d28-listen-btn');
+            if (btn) btn.style.display = 'none';
+
+            const w1 = document.getElementById('d28-word-1');
+            const w2 = document.getElementById('d28-word-2');
+            if (w1) w1.classList.add('show');
+
+            // Pausa dramática de 1.5 segundos antes de "Ma... má..."
+            d28Timers.push(setTimeout(() => {
+                if (w2) w2.classList.add('show');
+                if (typeof spawnScreenHearts === 'function') spawnScreenHearts(6);
+
+                // Justo cuando se lee "Ma... má...", se desvanece el paseo (blur + fade)
+                d28Timers.push(setTimeout(() => {
+                    d28StartAwakening();
+                }, 1700));
+            }, 1500));
+        };
+
+        function d28StartAwakening() {
+            d28State.scene = 3;
+            const sunset = document.getElementById('d28-sunset-layer');
+            const night = document.getElementById('d28-night-layer');
+            const walkContent = document.getElementById('d28-walk-content');
+            const wakeContent = document.getElementById('d28-wake-content');
+
+            if (sunset) sunset.classList.add('blurring');
+            if (night) night.classList.add('visible');
+            if (walkContent) {
+                walkContent.style.transition = 'opacity 1.6s ease, filter 1.6s ease';
+                walkContent.style.opacity = '0';
+                walkContent.style.filter = 'blur(8px)';
+            }
+
+            d28Timers.push(setTimeout(() => {
+                if (walkContent) walkContent.style.display = 'none';
+                if (wakeContent) {
+                    wakeContent.style.display = 'flex';
+                    d28Timers.push(setTimeout(() => {
+                        const t1 = document.getElementById('d28-wake-t1');
+                        const t2 = document.getElementById('d28-wake-t2');
+                        const wBtn = document.getElementById('d28-open-eyes-btn');
+                        if (t1) t1.classList.add('show');
+                        d28Timers.push(setTimeout(() => {
+                            if (t2) t2.classList.add('show');
+                            d28Timers.push(setTimeout(() => {
+                                if (wBtn) wBtn.classList.add('show');
+                            }, 900));
+                        }, 1100));
+                    }, 120));
+                }
+            }, 1600));
+        }
+
+        window.d28OpenEyes = function() {
+            d28ClearTimers();
+            d28RestoreMusic();
+            d28State.scene = 4;
+            renderDia28UI();
+            if (typeof spawnScreenHearts === 'function') spawnScreenHearts(10);
+        };
+
+        window.d28Replay = function() {
+            d28ClearTimers();
+            d28RestoreMusic();
+            d28State.scene = 1;
+            d28State.listened = false;
+            renderDia28UI();
+        };
+
+        function renderDia28UI() {
+            d28ClearTimers();
+            const modalBody = document.getElementById('modal-body');
+            if (!modalBody) return;
+
+            const starsHTML = d28BuildStarsHTML();
+
+            if (d28State.scene === 1) {
+                modalBody.innerHTML = `
+                    <div class="d28-wrap">
+                        <div class="d28-stage">
+                            <div class="d28-sunset-layer">
+                                <div class="d28-sun"></div>
+                                <div class="d28-cloud c1"></div>
+                                <div class="d28-cloud c2"></div>
+                            </div>
+                            <div class="d28-night-layer">${starsHTML}</div>
+                            <div class="d28-content">
+                                <div class="d28-text-card">
+                                    Seguimos caminando despacito... el aire está rico, Aitana va tranquila mirando todo.
+                                </div>
+                                ${d28WalkSVG()}
+                                <button class="d28-btn" onclick="d28GoBench()">Sentarnos en una banquita</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (d28State.scene === 2) {
+                modalBody.innerHTML = `
+                    <div class="d28-wrap">
+                        <div class="d28-stage">
+                            <div id="d28-sunset-layer" class="d28-sunset-layer">
+                                <div class="d28-sun"></div>
+                                <div class="d28-cloud c1"></div>
+                                <div class="d28-cloud c2"></div>
+                            </div>
+                            <div id="d28-night-layer" class="d28-night-layer">${starsHTML}</div>
+
+                            <div id="d28-walk-content" class="d28-content">
+                                <div class="d28-text-card">
+                                    Nos sentamos a descansar un segundo del paseo. Aitana nos mira fijamente, sonríe y mueve sus manitas hacia ti, mi amor...
+                                </div>
+                                ${d28BenchSVG()}
+                                <div class="d28-first-word">
+                                    <span id="d28-word-1" class="d28-word-part">"Ma...</span>
+                                    <span id="d28-word-2" class="d28-word-part">Ma... má..."</span>
+                                </div>
+                                <button id="d28-listen-btn" class="d28-btn soft" onclick="d28ListenAitana()">Escucharla</button>
+                            </div>
+
+                            <div id="d28-wake-content" class="d28-content" style="display:none; justify-content:center; gap:18px; min-height:360px;">
+                                <div style="display:flex; gap:38px; align-items:center; justify-content:center; margin-bottom:6px;">
+                                    <div style="text-align:center;">
+                                        <div style="width:12px; height:12px; border-radius:50%; background:#ffd166; box-shadow:0 0 18px #ffd166; margin:0 auto 4px;"></div>
+                                        <small style="color:#cbd5e1; font-size:0.72rem;">Ecuador</small>
+                                    </div>
+                                    <div style="text-align:center;">
+                                        <div style="width:12px; height:12px; border-radius:50%; background:#ff758f; box-shadow:0 0 18px #ff758f; margin:0 auto 4px;"></div>
+                                        <small style="color:#cbd5e1; font-size:0.72rem;">Colombia</small>
+                                    </div>
+                                </div>
+                                <p id="d28-wake-t1" class="d28-fade-in" style="font-size:1.15rem; font-weight:600; color:#fff3b0;">
+                                    Fue todo un sueño, mi amor...
+                                </p>
+                                <p id="d28-wake-t2" class="d28-fade-in" style="font-size:1rem; color:#e2e8f0;">
+                                    Ven de nuevo al presente.
+                                </p>
+                                <button id="d28-open-eyes-btn" class="d28-btn night-btn d28-fade-in" onclick="d28OpenEyes()">Abrir los ojos</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                modalBody.innerHTML = `
+                    <div class="d28-wrap">
+                        <div class="d28-stage">
+                            <div class="d28-night-layer visible">${starsHTML}</div>
+                            <div class="d28-content" style="justify-content:center;">
+                                ${d28NightMapSVG()}
+                                <div class="d28-quote">
+                                    “Tranquila, que nuestra historia ya está escrita... y solo debemos vivirla.”
+                                </div>
+                                <div class="d28-note-small">
+                                    Mi amor, cada una de estas escenas que vivimos juntos en estos 27 días —la casita que imaginamos, las risas en la cocina, el arbolito, nuestra Navidad y ese paseo con nuestra pequeña Aitana— no son solo un cuento bonito... son un adelanto de todo lo que ya viene en camino para nosotros.<br><br>
+                                    Hoy seguimos bajo el mismo cielo, unidos por una línea invisible pero irrompible entre Ecuador y Colombia. Te amo demasiado, mi futura esposa ❤️
+                                </div>
+                                <button class="d28-replay-btn" onclick="d28Replay()">🔄 Volver al paseo</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
     </script>
 </body>
 </html>
