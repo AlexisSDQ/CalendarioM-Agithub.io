@@ -3060,6 +3060,180 @@
             animation: popIn 0.25s ease;
         }
 
+
+        /* =========================================
+           ESTILOS DÍA 27: PASEO JUNTOS
+           ========================================= */
+        .d27-wrap {
+            margin-top: 14px;
+            background: var(--crema);
+            border: 2px dashed var(--rojo-principal);
+            border-radius: 20px;
+            padding: 16px 14px;
+        }
+        .d27-intro {
+            background: #fff5f8;
+            border: 2px solid #ffccd5;
+            border-radius: 16px;
+            padding: 12px 14px;
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--texto);
+            margin-bottom: 12px;
+        }
+        .d27-stage {
+            position: relative;
+            background: #ffffff;
+            border: 3px solid var(--rojo-suave);
+            border-radius: 20px;
+            padding: 14px 10px;
+            margin: 10px auto;
+            max-width: 340px;
+            box-shadow: 0 8px 20px rgba(214, 40, 40, 0.12);
+            overflow: hidden;
+            user-select: none;
+            touch-action: none;
+        }
+        .d27-photo-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 3px solid #ff8fa3;
+            background: #fff8f0;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.2s ease;
+        }
+        .d27-photo-wrap:active {
+            transform: scale(0.97);
+        }
+        .d27-photo-wrap img {
+            width: 100%;
+            display: block;
+            margin: 0 !important;
+            border: none !important;
+            border-radius: 0 !important;
+            pointer-events: none;
+        }
+        .d27-tap-badge {
+            display: inline-block;
+            margin-top: 10px;
+            background: var(--rojo-suave);
+            color: var(--rojo-oscuro);
+            border: 2px solid var(--rojo-principal);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .d27-prog-wrap {
+            width: 100%;
+            max-width: 260px;
+            height: 11px;
+            background: #ffe8e8;
+            border: 2px solid var(--rojo-principal);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 10px auto 4px;
+        }
+        .d27-prog-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff758f, var(--rojo-principal));
+            transition: width 0.25s ease;
+        }
+        .d27-wardrobe {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .d27-item-slot {
+            background: #fff5f8;
+            border: 2px dashed #ff8fa3;
+            border-radius: 16px;
+            padding: 8px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: grab;
+            touch-action: none;
+            transition: transform 0.2s, opacity 0.25s, border-color 0.2s;
+            min-height: 92px;
+        }
+        .d27-item-slot:active {
+            cursor: grabbing;
+        }
+        .d27-item-slot.placed {
+            opacity: 0.4;
+            border-style: solid;
+            border-color: #2b9348;
+            background: #f0fff4;
+            cursor: default;
+        }
+        .d27-item-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--rojo-oscuro);
+        }
+        .d27-drag-ghost {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(1.18);
+            filter: drop-shadow(0 8px 14px rgba(0,0,0,0.28));
+        }
+        .d27-drop-zone-active {
+            box-shadow: 0 0 0 4px #ff4d6d, 0 0 22px rgba(255, 77, 109, 0.55) !important;
+            border-color: #d62828 !important;
+        }
+        .d27-park-card {
+            background: linear-gradient(180deg, #f0f9ff 0%, #fffdf7 100%);
+            border: 2.5px solid #90e0ef;
+            border-radius: 18px;
+            padding: 12px;
+            margin-top: 12px;
+            animation: popIn 0.35s ease;
+        }
+        .d27-spot-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .d27-spot-btn {
+            background: var(--blanco);
+            border: 2px solid var(--rojo-suave);
+            border-radius: 14px;
+            padding: 8px 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--rojo-oscuro);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .d27-spot-btn.active {
+            background: var(--rojo-principal);
+            border-color: var(--rojo-oscuro);
+            color: var(--blanco);
+            transform: translateY(-2px);
+        }
+        .d27-final-note {
+            background: linear-gradient(180deg, #fffdf5 0%, #fff0f3 100%);
+            border: 2.5px solid var(--rojo-principal);
+            border-radius: 18px;
+            padding: 14px 12px;
+            margin-top: 12px;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--texto);
+            animation: popIn 0.35s ease;
+        }
     </style>
 </head>
 <body>
@@ -3312,7 +3486,7 @@
                 esDiaNavidad: true
             },
             { dia: 26, sticker: "🍳", titulo: "Día 26: Desayuno posterior a la navidad", mensaje: "", esDiaDesayuno: true },
-            { dia: 27, sticker: "✈️", titulo: "Día 27: Nuestros viajes", mensaje: "Pronto tachemos un destino más de nuestra lista de lugares por conocer juntos." },
+            { dia: 27, sticker: "👶", titulo: "Día 27: Paseo juntos", mensaje: "Hoy saldremos a dar una vuelta con nuestra pequeña Aitana mi reina hermosa, levantala y alistala para salir<br><b>Te amo demasiado mi princesa hermosa ❤️</b>", esDiaPaseo: true },
             { dia: 28, sticker: "😂", titulo: "Día 28: Día de los Inocentes", mensaje: "¡Inocente palomita! Hoy no hay broma, solo recordarte lo mucho que me encantas." },
             { dia: 29, sticker: "📝", titulo: "Día 29: Lo mejor del año", mensaje: "Si hago un resumen de todo mi año, mis momentos favoritos tienen tu nombre y tu sonrisa." },
             { dia: 30, sticker: "✨", titulo: "Día 30: Casi se acaba el año", mensaje: "Gracias por estar a mi lado en las buenas y en las difíciles durante todo este año." },
@@ -8577,6 +8751,382 @@ Salud por nuestra familia`;
             `;
         }
 
+
+        // ========================================================
+        // DÍA 27: PASEO JUNTOS (DESPERTAR + VESTIR + LISTA + PASEO)
+        // ========================================================
+        const D27_IMG_DORMIDA = 'Gemini_Generated_Image_748aef85cfe8f0af.jpeg';
+        const D27_IMG_DESPIERTA = 'WhatsApp Image 2026-12-27 at 8.22.47 PM.jpeg';
+        const D27_IMG_LISTA = 'WhatsApp Image 2026-12-27 at 8.23.16 PM.jpeg';
+
+        let d27State = JSON.parse(localStorage.getItem('d27PaseoState_v1')) || {
+            step: 'sleeping', // 'sleeping' | 'dress' | 'ready' | 'walk'
+            taps: 0,
+            dressed: { trajecito: false, zapatitos: false, lazo: false },
+            spot: 'parque',
+            kisses: 0
+        };
+
+        function d27Save() {
+            localStorage.setItem('d27PaseoState_v1', JSON.stringify(d27State));
+        }
+
+        function d27SvgTrajecito(w = 64) {
+            return `
+                <svg viewBox="0 0 120 110" width="${w}" height="${Math.round(w * 0.92)}" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="d27Shirt" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#f1f5f9"/>
+                        </linearGradient>
+                        <linearGradient id="d27Romper" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#222222"/>
+                            <stop offset="100%" stop-color="#0b0b0b"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M26 24 C10 26, 6 42, 16 52 C22 46, 26 42, 32 42 Z" fill="url(#d27Shirt)" stroke="#cbd5e1" stroke-width="1.8"/>
+                    <path d="M94 24 C110 26, 114 42, 104 52 C98 46, 94 42, 88 42 Z" fill="url(#d27Shirt)" stroke="#cbd5e1" stroke-width="1.8"/>
+                    <path d="M32 22 C44 30, 76 30, 88 22 L90 56 L30 56 Z" fill="url(#d27Shirt)" stroke="#cbd5e1" stroke-width="1.8"/>
+                    <circle cx="51" cy="36" r="4.5" fill="#1a1a1a"/>
+                    <circle cx="69" cy="36" r="4.5" fill="#1a1a1a"/>
+                    <ellipse cx="60" cy="43" rx="12" ry="9.5" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+                    <ellipse cx="55.5" cy="42" rx="2.7" ry="3.4" fill="#1a1a1a" transform="rotate(-12 55.5 42)"/>
+                    <ellipse cx="64.5" cy="42" rx="2.7" ry="3.4" fill="#1a1a1a" transform="rotate(12 64.5 42)"/>
+                    <circle cx="55.8" cy="41.2" r="0.9" fill="#fff"/>
+                    <circle cx="64.2" cy="41.2" r="0.9" fill="#fff"/>
+                    <ellipse cx="60" cy="45.2" rx="2" ry="1.3" fill="#1a1a1a"/>
+                    <path d="M28 54 L92 54 C98 66, 96 86, 86 92 C78 96, 66 94, 62 84 C58 84, 58 84, 58 84 C54 94, 42 96, 34 92 C24 86, 22 66, 28 54 Z" fill="url(#d27Romper)"/>
+                    <path d="M36 22 L44 22 L46 58 L38 58 Z" fill="#1a1a1a"/>
+                    <path d="M76 22 L84 22 L82 58 L74 58 Z" fill="#1a1a1a"/>
+                    <circle cx="42" cy="56" r="4.2" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
+                    <circle cx="78" cy="56" r="4.2" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
+                    <circle cx="42" cy="56" r="0.9" fill="#4b5563"/>
+                    <circle cx="78" cy="56" r="0.9" fill="#4b5563"/>
+                </svg>
+            `;
+        }
+
+        function d27SvgZapatitos(w = 64) {
+            return `
+                <svg viewBox="0 0 120 72" width="${w}" height="${Math.round(w * 0.6)}" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="translate(8,10) rotate(-6 26 26)">
+                        <path d="M8 34 C8 16, 22 10, 38 14 C48 16, 52 28, 48 40 C38 46, 16 46, 8 34 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M8 34 C16 44, 38 44, 48 38 C46 44, 36 48, 22 48 C12 46, 8 40, 8 34 Z" fill="#18181b"/>
+                        <path d="M26 22 C18 14, 14 22, 24 25 Z" fill="#18181b"/>
+                        <path d="M26 22 C34 14, 38 22, 28 25 Z" fill="#18181b"/>
+                        <circle cx="26" cy="23" r="3" fill="#09090b"/>
+                    </g>
+                    <g transform="translate(60,10) rotate(6 26 26)">
+                        <path d="M8 38 C4 26, 8 16, 18 14 C34 10, 48 16, 48 34 C40 46, 18 46, 8 38 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M8 38 C18 44, 40 44, 48 34 C48 40, 44 46, 34 48 C20 48, 10 44, 8 38 Z" fill="#18181b"/>
+                        <path d="M30 22 C22 14, 18 22, 28 25 Z" fill="#18181b"/>
+                        <path d="M30 22 C38 14, 42 22, 32 25 Z" fill="#18181b"/>
+                        <circle cx="30" cy="23" r="3" fill="#09090b"/>
+                    </g>
+                </svg>
+            `;
+        }
+
+        function d27SvgLazo(w = 64) {
+            return `
+                <svg viewBox="0 0 120 76" width="${w}" height="${Math.round(w * 0.63)}" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="d27BowGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#2c2c2c"/>
+                            <stop offset="100%" stop-color="#0d0d0d"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M14 54 C30 68, 90 68, 106 54" stroke="#18181b" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M58 34 C40 8, 10 12, 14 38 C16 54, 42 52, 58 38 Z" fill="url(#d27BowGrad)"/>
+                    <path d="M62 34 C80 8, 110 12, 106 38 C104 54, 78 52, 62 38 Z" fill="url(#d27BowGrad)"/>
+                    <path d="M24 32 C34 30, 44 33, 52 36" stroke="#404040" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M96 32 C86 30, 76 33, 68 36" stroke="#404040" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <rect x="52" y="25" width="16" height="20" rx="7" fill="#141414" stroke="#333" stroke-width="1.2"/>
+                </svg>
+            `;
+        }
+
+        function d27SvgPaseoScene(spot) {
+            const configs = {
+                parque: {
+                    skyTop: '#90e0ef', skyBot: '#caf0f8', ground: '#80ed99',
+                    title: '🌳 Paseo por el Parque',
+                    desc: 'Bajo el solecito rico, nosotros tres caminando juntitos con Aitana sonriendo en su cochecito.'
+                },
+                helado: {
+                    skyTop: '#ffccd5', skyBot: '#fff0f3', ground: '#ffe5ec',
+                    title: '🍦 Vuelta por un Helado',
+                    desc: 'Un heladito dulce para mi reina hermosa mientras Aitana nos mira con esos ojitos brillantes.'
+                },
+                centro: {
+                    skyTop: '#ffe5b4', skyBot: '#fff8e7', ground: '#e6ccb2',
+                    title: '🌆 Tarde de Paseo',
+                    desc: 'Tomados de la mano, disfrutando la tarde y agradeciendo por nuestra hermosa familia.'
+                }
+            };
+            const c = configs[spot] || configs.parque;
+            return `
+                <svg viewBox="0 0 300 130" width="100%" style="max-width:300px; display:block; margin:8px auto; border-radius:16px; border:2px solid #cbd5e1;" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="d27Sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="${c.skyTop}"/>
+                            <stop offset="100%" stop-color="${c.skyBot}"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="300" height="92" fill="url(#d27Sky)"/>
+                    <circle cx="255" cy="28" r="16" fill="#ffd166" opacity="0.95"/>
+                    <path d="M0 92 Q75 74 150 88 T300 84 L300 130 L0 130 Z" fill="${c.ground}"/>
+                    <path d="M36 32 C36 24, 48 22, 54 28 C60 20, 74 22, 74 32 Z" fill="#ffffff" opacity="0.9"/>
+                    <path d="M168 26 C168 18, 180 16, 186 22 C192 14, 206 16, 206 26 Z" fill="#ffffff" opacity="0.85"/>
+                    <g transform="translate(116,58)">
+                        <path d="M8 22 C10 2, 34 0, 42 18 L52 22 C52 34, 42 40, 26 40 C12 40, 6 32, 8 22 Z" fill="#ff758f" stroke="#c9184a" stroke-width="2"/>
+                        <path d="M52 22 L62 12" stroke="#495057" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="18" cy="44" r="6" fill="#212529"/>
+                        <circle cx="42" cy="44" r="6" fill="#212529"/>
+                        <circle cx="18" cy="44" r="2" fill="#e9ecef"/>
+                        <circle cx="42" cy="44" r="2" fill="#e9ecef"/>
+                    </g>
+                    <text x="150" y="120" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#2b2b2b" text-anchor="middle">${c.title}</text>
+                </svg>
+                <p style="font-size:0.82rem; color:#495057; line-height:1.45; margin-top:4px;">${c.desc}</p>
+            `;
+        }
+
+        window.d27TapSleep = function() {
+            if (d27State.step !== 'sleeping') return;
+            d27State.taps = Math.min(5, (d27State.taps || 0) + 1);
+            spawnScreenHearts(6);
+            if (d27State.taps >= 5) {
+                d27State.step = 'dress';
+                spawnScreenHearts(14);
+            }
+            d27Save();
+            renderDia27UI();
+        };
+
+        window.d27DressItem = function(key) {
+            if (d27State.step !== 'dress') return;
+            d27State.dressed[key] = true;
+            spawnScreenHearts(5);
+            if (d27State.dressed.trajecito && d27State.dressed.zapatitos && d27State.dressed.lazo) {
+                d27State.step = 'ready';
+                spawnScreenHearts(16);
+            }
+            d27Save();
+            renderDia27UI();
+        };
+
+        window.d27GoStep = function(step) {
+            d27State.step = step;
+            d27Save();
+            renderDia27UI();
+        };
+
+        window.d27PickSpot = function(spot) {
+            d27State.spot = spot;
+            d27Save();
+            renderDia27UI();
+        };
+
+        window.d27SendKiss = function() {
+            d27State.kisses = (d27State.kisses || 0) + 1;
+            spawnScreenHearts(10);
+            d27Save();
+            renderDia27UI();
+        };
+
+        window.d27Reset = function() {
+            d27State = {
+                step: 'sleeping',
+                taps: 0,
+                dressed: { trajecito: false, zapatitos: false, lazo: false },
+                spot: 'parque',
+                kisses: 0
+            };
+            d27Save();
+            renderDia27UI();
+        };
+
+        function attachD27DragEvents() {
+            const dropZone = document.getElementById('d27-drop-zone');
+            if (!dropZone) return;
+
+            document.querySelectorAll('.d27-item-slot[data-item]').forEach(slot => {
+                const key = slot.getAttribute('data-item');
+                if (d27State.dressed[key]) return;
+
+                let ghost = null;
+                let moved = false;
+
+                const onDown = (e) => {
+                    e.preventDefault();
+                    moved = false;
+                    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+                    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+
+                    ghost = document.createElement('div');
+                    ghost.className = 'd27-drag-ghost';
+                    ghost.innerHTML = key === 'trajecito' ? d27SvgTrajecito(78) : (key === 'zapatitos' ? d27SvgZapatitos(78) : d27SvgLazo(78));
+                    ghost.style.left = cx + 'px';
+                    ghost.style.top = cy + 'px';
+                    document.body.appendChild(ghost);
+                    dropZone.classList.add('d27-drop-zone-active');
+                };
+
+                const onMove = (e) => {
+                    if (!ghost) return;
+                    e.preventDefault();
+                    moved = true;
+                    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+                    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+                    ghost.style.left = cx + 'px';
+                    ghost.style.top = cy + 'px';
+                };
+
+                const onUp = (e) => {
+                    if (!ghost) return;
+                    const cx = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
+                    const cy = e.changedTouches ? e.changedTouches[0].clientY : e.clientY;
+                    const r = dropZone.getBoundingClientRect();
+                    const inside = cx >= r.left - 25 && cx <= r.right + 25 && cy >= r.top - 25 && cy <= r.bottom + 25;
+
+                    ghost.remove();
+                    ghost = null;
+                    dropZone.classList.remove('d27-drop-zone-active');
+
+                    if (inside || !moved) {
+                        window.d27DressItem(key);
+                    }
+                };
+
+                slot.addEventListener('pointerdown', onDown);
+                window.addEventListener('pointermove', onMove, { passive: false });
+                window.addEventListener('pointerup', onUp);
+                slot.addEventListener('touchstart', onDown, { passive: false });
+                window.addEventListener('touchmove', onMove, { passive: false });
+                window.addEventListener('touchend', onUp);
+            });
+        }
+
+        function renderDia27UI() {
+            const modalBody = document.getElementById('modal-body');
+            if (!modalBody) return;
+
+            const introHTML = `
+                <div class="d27-intro">
+                    Hoy saldremos a dar una vuelta con nuestra pequeña Aitana mi reina hermosa, levantala y alistala para salir<br>
+                    <strong>Te amo demasiado mi princesa hermosa ❤️</strong>
+                </div>
+            `;
+
+            let contentHTML = '';
+
+            if (d27State.step === 'sleeping') {
+                const pct = (d27State.taps / 5) * 100;
+                contentHTML = `
+                    <div class="d27-stage">
+                        <p style="font-size:0.84rem; font-weight:700; color:var(--rojo-oscuro); margin-bottom:8px;">
+                            😴 Aitana está dormidita — dale 5 toquetitos para despertarla
+                        </p>
+                        <div class="d27-photo-wrap" onclick="d27TapSleep()">
+                            <img src="${D27_IMG_DORMIDA}" alt="Aitana dormida">
+                        </div>
+                        <div class="d27-prog-wrap">
+                            <div class="d27-prog-fill" style="width:${pct}%;"></div>
+                        </div>
+                        <span class="d27-tap-badge">❤️ Toquetitos: ${d27State.taps} / 5</span>
+                    </div>
+                `;
+            } else if (d27State.step === 'dress') {
+                const count = Object.values(d27State.dressed).filter(Boolean).length;
+                contentHTML = `
+                    <div class="d27-stage">
+                        <p style="font-size:0.84rem; font-weight:700; color:var(--rojo-oscuro); margin-bottom:8px;">
+                            🥰 ¡Ya despertó! Desliza su ropita hacia Aitana (${count}/3)
+                        </p>
+                        <div id="d27-drop-zone" class="d27-photo-wrap">
+                            <img src="${D27_IMG_DESPIERTA}" alt="Aitana despierta">
+                        </div>
+                        <div class="d27-wardrobe">
+                            <div class="d27-item-slot ${d27State.dressed.trajecito ? 'placed' : ''}" data-item="trajecito">
+                                ${d27SvgTrajecito(58)}
+                                <span class="d27-item-label">${d27State.dressed.trajecito ? '✓ Trajecito' : 'Trajecito'}</span>
+                            </div>
+                            <div class="d27-item-slot ${d27State.dressed.zapatitos ? 'placed' : ''}" data-item="zapatitos">
+                                ${d27SvgZapatitos(58)}
+                                <span class="d27-item-label">${d27State.dressed.zapatitos ? '✓ Zapatitos' : 'Zapatitos'}</span>
+                            </div>
+                            <div class="d27-item-slot ${d27State.dressed.lazo ? 'placed' : ''}" data-item="lazo">
+                                ${d27SvgLazo(58)}
+                                <span class="d27-item-label">${d27State.dressed.lazo ? '✓ Lazo' : 'Lazo'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (d27State.step === 'ready') {
+                contentHTML = `
+                    <div class="d27-stage">
+                        <p style="font-size:0.9rem; font-weight:700; color:var(--rojo-principal); margin-bottom:8px;">
+                            ✨ ¡Aitana lista ya para salir! 🎀🐼
+                        </p>
+                        <div class="d27-photo-wrap" onclick="d27SendKiss()">
+                            <img src="${D27_IMG_LISTA}" alt="Aitana lista para salir">
+                        </div>
+                        <p style="font-size:0.84rem; color:#495057; margin-top:10px; line-height:1.5;">
+                            Mira qué hermosa quedó nuestra princesita con su trajecito, zapatitos y lazo ❤️
+                        </p>
+                        <button class="wish-btn" style="margin-top:10px;" onclick="d27GoStep('walk')">
+                            🚶‍♀️🚶‍♂️ Ir a dar el paseo juntos
+                        </button>
+                    </div>
+                `;
+            } else {
+                contentHTML = `
+                    <div class="d27-stage">
+                        <div class="d27-photo-wrap" style="max-width:210px;" onclick="d27SendKiss()">
+                            <img src="${D27_IMG_LISTA}" alt="Aitana lista para salir">
+                        </div>
+                        <div class="d27-park-card">
+                            <p style="font-size:0.82rem; font-weight:700; color:var(--rojo-oscuro);">
+                                ¿A dónde vamos de paseo hoy?
+                            </p>
+                            <div class="d27-spot-row">
+                                <button class="d27-spot-btn ${d27State.spot === 'parque' ? 'active' : ''}" onclick="d27PickSpot('parque')">🌳 Parque</button>
+                                <button class="d27-spot-btn ${d27State.spot === 'helado' ? 'active' : ''}" onclick="d27PickSpot('helado')">🍦 Helado</button>
+                                <button class="d27-spot-btn ${d27State.spot === 'centro' ? 'active' : ''}" onclick="d27PickSpot('centro')">🌆 Tarde</button>
+                            </div>
+                            ${d27SvgPaseoScene(d27State.spot)}
+                        </div>
+                        <div class="d27-final-note">
+                            <p style="font-weight:700; color:var(--rojo-principal); margin-bottom:4px;">
+                                ❤️ Recuerdo de nuestro paseo
+                            </p>
+                            <p>
+                                Gracias por caminar conmigo y por ser la mejor mamá del mundo para nuestra pequeña Aitana. Cada paseo contigo es mi momento favorito.
+                            </p>
+                            <button class="wish-btn" style="margin-top:10px;" onclick="d27SendKiss()">
+                                💋 Mandar besito (${d27State.kisses})
+                            </button>
+                        </div>
+                        <button class="cookie-tool-btn" style="margin-top:10px;" onclick="d27Reset()">
+                            🔄 Repetir Día 27
+                        </button>
+                    </div>
+                `;
+            }
+
+            modalBody.innerHTML = `
+                ${introHTML}
+                <div class="d27-wrap">
+                    ${contentHTML}
+                </div>
+            `;
+
+            if (d27State.step === 'dress') {
+                attachD27DragEvents();
+            }
+        }
+
         function openDay(item, card) {
             document.getElementById('modal-sticker').textContent = item.sticker;
             document.getElementById('modal-title').textContent = item.titulo;
@@ -8611,6 +9161,8 @@ Salud por nuestra familia`;
                 renderNavidadUI(item.mensaje);
             } else if (item.esDiaDesayuno) {
                 renderDia26DesayunoUI();
+            } else if (item.esDiaPaseo) {
+                renderDia27UI();
             } else {
                 document.getElementById('modal-body').innerHTML = `<p>${item.mensaje}</p>`;
             }
