@@ -9512,106 +9512,312 @@ Salud por nuestra familia`;
 
         function d28WalkSVG() {
             return `
-                <svg class="d28-walk-svg" viewBox="0 0 340 165" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Camino cálido -->
-                    <ellipse cx="170" cy="148" rx="165" ry="22" fill="#e6ccb2" opacity="0.72"/>
-                    <path d="M0 138 Q170 124 340 138 L340 165 L0 165 Z" fill="#ddb892"/>
-                    <!-- Árboles suaves al fondo -->
-                    <circle cx="38" cy="96" r="24" fill="#40916c" opacity="0.85"/>
-                    <rect x="35" y="112" width="6" height="22" rx="2" fill="#6f4e37"/>
-                    <circle cx="304" cy="92" r="28" fill="#2d6a4f" opacity="0.82"/>
-                    <rect x="301" y="112" width="6" height="24" rx="2" fill="#6f4e37"/>
+                <svg class="d28-walk-svg" viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="d28WalkSky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ff8c61"/>
+                            <stop offset="52%" stop-color="#ffc371"/>
+                            <stop offset="100%" stop-color="#ffe8c2"/>
+                        </linearGradient>
+                        <radialGradient id="d28WalkSun" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fffdf0"/>
+                            <stop offset="45%" stop-color="#ffd166"/>
+                            <stop offset="100%" stop-color="#ff9a62" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="d28WalkHill1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#74c69d"/>
+                            <stop offset="100%" stop-color="#40916c"/>
+                        </linearGradient>
+                        <linearGradient id="d28WalkHill2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#52b788"/>
+                            <stop offset="100%" stop-color="#2d6a4f"/>
+                        </linearGradient>
+                        <linearGradient id="d28PathGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f3dcc2"/>
+                            <stop offset="100%" stop-color="#cfa67a"/>
+                        </linearGradient>
+                        <linearGradient id="d28MariaSkin" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fff1eb"/>
+                            <stop offset="100%" stop-color="#ffe0d2"/>
+                        </linearGradient>
+                        <linearGradient id="d28AlexisSkin" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f8d5b8"/>
+                            <stop offset="100%" stop-color="#e9bd98"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Cielo y sol -->
+                    <rect x="0" y="0" width="360" height="185" rx="14" fill="url(#d28WalkSky)"/>
+                    <circle cx="290" cy="46" r="46" fill="url(#d28WalkSun)"/>
+                    <circle cx="290" cy="46" r="20" fill="#fff7d6" opacity="0.92"/>
+
+                    <!-- Nubes suaves -->
+                    <g fill="#fff5eb" opacity="0.65">
+                        <ellipse cx="78" cy="36" rx="28" ry="8"/>
+                        <ellipse cx="64" cy="32" rx="16" ry="7"/>
+                        <ellipse cx="92" cy="33" rx="18" ry="6"/>
+                        <ellipse cx="205" cy="26" rx="24" ry="7"/>
+                        <ellipse cx="220" cy="24" rx="14" ry="6"/>
+                    </g>
+
+                    <!-- Colinas lejanas -->
+                    <path d="M0 116 Q75 82 155 110 T360 102 L360 185 L0 185 Z" fill="url(#d28WalkHill1)" opacity="0.88"/>
+                    <path d="M0 128 Q110 98 220 122 T360 118 L360 185 L0 185 Z" fill="url(#d28WalkHill2)"/>
+
+                    <!-- Farolito de parque -->
+                    <g transform="translate(86,62)">
+                        <rect x="2" y="18" width="4" height="58" rx="2" fill="#343a40"/>
+                        <rect x="-1" y="72" width="10" height="5" rx="2" fill="#495057"/>
+                        <circle cx="4" cy="14" r="7" fill="#fff3b0" opacity="0.95"/>
+                        <circle cx="4" cy="14" r="14" fill="#ffd166" opacity="0.32"/>
+                        <path d="M-4 9 L4 2 L12 9 Z" fill="#2b2d42"/>
+                    </g>
+
+                    <!-- Árboles detallados -->
+                    <g transform="translate(14,50)">
+                        <rect x="24" y="64" width="10" height="34" rx="3" fill="#6f4e37"/>
+                        <circle cx="29" cy="48" r="24" fill="#2d6a4f"/>
+                        <circle cx="16" cy="56" r="16" fill="#40916c"/>
+                        <circle cx="42" cy="54" r="17" fill="#40916c"/>
+                        <circle cx="29" cy="36" r="16" fill="#52b788"/>
+                    </g>
+                    <g transform="translate(292,56)">
+                        <rect x="22" y="58" width="9" height="34" rx="3" fill="#6f4e37"/>
+                        <circle cx="26" cy="42" r="22" fill="#2d6a4f"/>
+                        <circle cx="14" cy="50" r="15" fill="#40916c"/>
+                        <circle cx="38" cy="48" r="15" fill="#40916c"/>
+                        <circle cx="26" cy="32" r="14" fill="#74c69d"/>
+                    </g>
+
+                    <!-- Camino y pastito -->
+                    <path d="M0 148 Q180 128 360 148 L360 185 L0 185 Z" fill="url(#d28PathGrad)"/>
+                    <path d="M0 148 Q180 128 360 148" fill="none" stroke="#fff3e0" stroke-width="2" opacity="0.55"/>
+
+                    <!-- Arbustos y florecitas -->
+                    <g fill="#40916c">
+                        <circle cx="52" cy="144" r="9"/><circle cx="62" cy="146" r="7"/>
+                        <circle cx="312" cy="142" r="10"/><circle cx="300" cy="146" r="7"/>
+                    </g>
+                    <g>
+                        <circle cx="46" cy="156" r="2.2" fill="#ff758f"/>
+                        <circle cx="58" cy="160" r="2" fill="#ffd166"/>
+                        <circle cx="316" cy="156" r="2.2" fill="#ffffff"/>
+                        <circle cx="328" cy="162" r="2" fill="#ff758f"/>
+                    </g>
+
+                    <!-- Sombras suaves bajo los personajes -->
+                    <ellipse cx="142" cy="156" rx="18" ry="4.5" fill="rgba(0,0,0,0.16)"/>
+                    <ellipse cx="186" cy="156" rx="17" ry="4.5" fill="rgba(0,0,0,0.16)"/>
+                    <ellipse cx="242" cy="156" rx="22" ry="4.5" fill="rgba(0,0,0,0.16)"/>
+
                     <!-- Alexis -->
-                    <g transform="translate(115,48)">
-                        <circle cx="20" cy="14" r="12" fill="#f1c27d"/>
-                        <path d="M9 12 C9 2, 31 2, 31 12 C27 8, 13 8, 9 12 Z" fill="#2b2b2b"/>
-                        <rect x="9" y="27" width="22" height="38" rx="9" fill="#9b111e"/>
-                        <line x1="15" y1="65" x2="12" y2="88" stroke="#1d3557" stroke-width="6" stroke-linecap="round"/>
-                        <line x1="25" y1="65" x2="29" y2="88" stroke="#1d3557" stroke-width="6" stroke-linecap="round"/>
-                        <!-- Brazo hacia la mano de María -->
-                        <line x1="30" y1="36" x2="46" y2="46" stroke="#9b111e" stroke-width="5.5" stroke-linecap="round"/>
+                    <g transform="translate(122,52)">
+                        <!-- Piernas y zapatos -->
+                        <path d="M13 68 L9 98" stroke="#1d3557" stroke-width="7.5" stroke-linecap="round"/>
+                        <path d="M25 68 L30 98" stroke="#1d3557" stroke-width="7.5" stroke-linecap="round"/>
+                        <ellipse cx="9" cy="100" rx="6" ry="3.2" fill="#2b2d42"/>
+                        <ellipse cx="31" cy="100" rx="6" ry="3.2" fill="#2b2d42"/>
+                        <!-- Torso y chaqueta -->
+                        <rect x="8" y="34" width="24" height="37" rx="10" fill="#9b111e"/>
+                        <path d="M15 34 L25 34 L22 48 L18 48 Z" fill="#fff5f5" opacity="0.85"/>
+                        <!-- Brazo tomado de la mano de María -->
+                        <path d="M30 42 Q40 50 47 52" fill="none" stroke="#9b111e" stroke-width="6.5" stroke-linecap="round"/>
+                        <circle cx="48" cy="52" r="3.4" fill="url(#d28AlexisSkin)"/>
+                        <!-- Cuello y cabecita -->
+                        <rect x="16.5" y="27" width="7" height="9" rx="3" fill="url(#d28AlexisSkin)"/>
+                        <circle cx="20" cy="17" r="12.5" fill="url(#d28AlexisSkin)"/>
+                        <!-- Cabello -->
+                        <path d="M7.5 16 C7 3, 33 3, 32.5 16 C28 10, 12 10, 7.5 16 Z" fill="#242020"/>
+                        <!-- Carita -->
+                        <circle cx="16.5" cy="17.5" r="1.4" fill="#2b2b2b"/>
+                        <circle cx="24" cy="17.5" r="1.4" fill="#2b2b2b"/>
+                        <path d="M17 22.5 Q20 25.5 23.5 22.5" fill="none" stroke="#7f4f24" stroke-width="1.4" stroke-linecap="round"/>
                     </g>
-                    <!-- María -->
-                    <g transform="translate(160,52)">
-                        <circle cx="18" cy="13" r="11.5" fill="#f1c27d"/>
-                        <path d="M6 12 C6 0, 30 0, 30 14 L31 32 L5 32 Z" fill="#3a2318"/>
-                        <path d="M8 26 L28 26 L34 62 L2 62 Z" fill="#ff758f"/>
-                        <line x1="13" y1="62" x2="11" y2="84" stroke="#4a2c2a" stroke-width="5.5" stroke-linecap="round"/>
-                        <line x1="23" y1="62" x2="26" y2="84" stroke="#4a2c2a" stroke-width="5.5" stroke-linecap="round"/>
-                        <!-- Brazo empujando cochecito -->
-                        <line x1="28" y1="36" x2="48" y2="46" stroke="#ff758f" stroke-width="5" stroke-linecap="round"/>
+
+                    <!-- María (piel blanca) -->
+                    <g transform="translate(168,56)">
+                        <!-- Cabello largo atrás -->
+                        <path d="M5 18 C4 2, 32 2, 31 18 L34 46 C28 50, 8 50, 2 46 Z" fill="#3a2318"/>
+                        <!-- Piernas y zapatos -->
+                        <path d="M13 68 L11 94" stroke="#f3d5c8" stroke-width="6.5" stroke-linecap="round"/>
+                        <path d="M23 68 L27 94" stroke="#f3d5c8" stroke-width="6.5" stroke-linecap="round"/>
+                        <ellipse cx="11" cy="96" rx="5.5" ry="2.8" fill="#c9184a"/>
+                        <ellipse cx="27" cy="96" rx="5.5" ry="2.8" fill="#c9184a"/>
+                        <!-- Vestido -->
+                        <path d="M9 32 L27 32 L36 72 L1 72 Z" fill="#ff758f"/>
+                        <path d="M9 48 Q18 52 27 48" fill="none" stroke="#ffccd5" stroke-width="2"/>
+                        <!-- Brazo hacia Alexis -->
+                        <path d="M9 40 L2 48" fill="none" stroke="#ff758f" stroke-width="5.5" stroke-linecap="round"/>
+                        <!-- Brazo empujando el cochecito -->
+                        <path d="M27 40 Q39 46 47 48" fill="none" stroke="#ff758f" stroke-width="5.5" stroke-linecap="round"/>
+                        <circle cx="48" cy="48" r="3.2" fill="url(#d28MariaSkin)"/>
+                        <!-- Cuello y cabecita (piel blanca) -->
+                        <rect x="15" y="25" width="6" height="8" rx="3" fill="url(#d28MariaSkin)"/>
+                        <circle cx="18" cy="15.5" r="11.8" fill="url(#d28MariaSkin)"/>
+                        <!-- Flequillo -->
+                        <path d="M6.5 14 C7 3, 29 3, 29.5 14 C25 9, 13 9, 6.5 14 Z" fill="#3a2318"/>
+                        <!-- Mejillas y carita -->
+                        <ellipse cx="12.5" cy="18.5" rx="2.3" ry="1.3" fill="#ff8fa3" opacity="0.5"/>
+                        <ellipse cx="23.5" cy="18.5" rx="2.3" ry="1.3" fill="#ff8fa3" opacity="0.5"/>
+                        <circle cx="14.5" cy="16" r="1.4" fill="#2b2b2b"/>
+                        <circle cx="21.5" cy="16" r="1.4" fill="#2b2b2b"/>
+                        <path d="M15 20.8 Q18 23.8 21 20.8" fill="none" stroke="#c9184a" stroke-width="1.3" stroke-linecap="round"/>
                     </g>
+
                     <!-- Cochecito con Aitana -->
-                    <g transform="translate(206,74)">
-                        <path d="M0 18 L12 18 L18 42 L48 42 L54 22 L16 22" fill="none" stroke="#495057" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M18 22 C18 8, 46 8, 48 22 Z" fill="#ffd6e0" stroke="#c9184a" stroke-width="1.8"/>
+                    <g transform="translate(212,86)">
+                        <path d="M2 16 L13 16 L20 44 L52 44 L59 24 L17 24" fill="none" stroke="#495057" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20 24 C20 6, 52 6, 54 24 Z" fill="#ffe5ec" stroke="#c9184a" stroke-width="2"/>
+                        <path d="M20 24 L54 24 L50 42 L24 42 Z" fill="#ffb3c1" stroke="#c9184a" stroke-width="1.6"/>
                         <!-- Carita de Aitana -->
-                        <circle cx="34" cy="21" r="7.5" fill="#ffdfd0"/>
-                        <circle cx="31.5" cy="20" r="1.2" fill="#2b2b2b"/>
-                        <circle cx="36.5" cy="20" r="1.2" fill="#2b2b2b"/>
-                        <path d="M31.5 23.5 Q34 26 36.5 23.5" fill="none" stroke="#c9184a" stroke-width="1.2" stroke-linecap="round"/>
+                        <circle cx="38" cy="21" r="8" fill="#fff0e8"/>
+                        <circle cx="35.3" cy="20.2" r="1.3" fill="#2b2b2b"/>
+                        <circle cx="40.7" cy="20.2" r="1.3" fill="#2b2b2b"/>
+                        <ellipse cx="33.5" cy="22.8" rx="1.6" ry="0.9" fill="#ff8fa3" opacity="0.55"/>
+                        <ellipse cx="42.5" cy="22.8" rx="1.6" ry="0.9" fill="#ff8fa3" opacity="0.55"/>
+                        <path d="M35.5 24 Q38 26.5 40.5 24" fill="none" stroke="#c9184a" stroke-width="1.2" stroke-linecap="round"/>
+                        <!-- Moñito -->
+                        <circle cx="38" cy="12.5" r="2.1" fill="#d62828"/>
                         <!-- Rueditas -->
-                        <circle cx="22" cy="48" r="7" fill="#2b2b2b"/>
-                        <circle cx="22" cy="48" r="3" fill="#e9ecef"/>
-                        <circle cx="46" cy="48" r="7" fill="#2b2b2b"/>
-                        <circle cx="46" cy="48" r="3" fill="#e9ecef"/>
+                        <circle cx="24" cy="54" r="8" fill="#2b2b2b"/>
+                        <circle cx="24" cy="54" r="3.4" fill="#e9ecef"/>
+                        <circle cx="50" cy="54" r="8" fill="#2b2b2b"/>
+                        <circle cx="50" cy="54" r="3.4" fill="#e9ecef"/>
                     </g>
-                    <!-- Corazoncito sutil flotando -->
-                    <text x="166" y="42" font-size="14" text-anchor="middle">❤️</text>
+
+                    <!-- Corazoncito -->
+                    <text x="168" y="45" font-size="14" text-anchor="middle">❤️</text>
                 </svg>
             `;
         }
 
         function d28BenchSVG() {
             return `
-                <svg class="d28-walk-svg" viewBox="0 0 340 165" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Respaldo y asiento de la banquita -->
-                    <rect x="64" y="86" width="212" height="14" rx="5" fill="#9c6644" stroke="#6f4e37" stroke-width="2"/>
-                    <rect x="64" y="106" width="212" height="12" rx="5" fill="#b08968" stroke="#6f4e37" stroke-width="2"/>
-                    <rect x="82" y="118" width="10" height="34" rx="3" fill="#495057"/>
-                    <rect x="248" y="118" width="10" height="34" rx="3" fill="#495057"/>
+                <svg class="d28-walk-svg" viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="d28BenchSky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ff9a62"/>
+                            <stop offset="55%" stop-color="#ffd08a"/>
+                            <stop offset="100%" stop-color="#ffedd5"/>
+                        </linearGradient>
+                        <linearGradient id="d28MariaSkinB" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fff1eb"/>
+                            <stop offset="100%" stop-color="#ffe0d2"/>
+                        </linearGradient>
+                        <linearGradient id="d28AlexisSkinB" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f8d5b8"/>
+                            <stop offset="100%" stop-color="#e9bd98"/>
+                        </linearGradient>
+                        <linearGradient id="d28Wood" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#b07d56"/>
+                            <stop offset="100%" stop-color="#7f4f24"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Paisaje cálido de fondo -->
+                    <rect x="0" y="0" width="360" height="185" rx="14" fill="url(#d28BenchSky)"/>
+                    <circle cx="62" cy="42" r="22" fill="#fff8d6" opacity="0.9"/>
+                    <path d="M0 120 Q95 88 180 112 T360 106 L360 185 L0 185 Z" fill="#74c69d"/>
+                    <path d="M0 136 Q120 114 240 132 T360 128 L360 185 L0 185 Z" fill="#40916c"/>
+                    <path d="M0 154 L360 154 L360 185 L0 185 Z" fill="#52b788"/>
+
+                    <!-- Árboles suaves a los lados -->
+                    <g opacity="0.9">
+                        <rect x="26" y="76" width="8" height="46" rx="2" fill="#6f4e37"/>
+                        <circle cx="30" cy="64" r="22" fill="#2d6a4f"/>
+                        <circle cx="42" cy="70" r="14" fill="#52b788"/>
+                        <rect x="326" y="72" width="8" height="50" rx="2" fill="#6f4e37"/>
+                        <circle cx="330" cy="60" r="24" fill="#2d6a4f"/>
+                        <circle cx="318" cy="68" r="15" fill="#40916c"/>
+                    </g>
+
+                    <!-- Sombra de la banquita -->
+                    <ellipse cx="180" cy="166" rx="126" ry="9" fill="rgba(0,0,0,0.16)"/>
+
+                    <!-- Banquita de madera detallada -->
+                    <rect x="64" y="88" width="232" height="15" rx="5" fill="url(#d28Wood)" stroke="#582f0e" stroke-width="1.8"/>
+                    <rect x="64" y="106" width="232" height="12" rx="4" fill="url(#d28Wood)" stroke="#582f0e" stroke-width="1.6"/>
+                    <rect x="60" y="122" width="240" height="14" rx="5" fill="#c38e65" stroke="#582f0e" stroke-width="1.8"/>
+                    <!-- Patas de hierro -->
+                    <rect x="82" y="136" width="10" height="30" rx="3" fill="#343a40"/>
+                    <rect x="268" y="136" width="10" height="30" rx="3" fill="#343a40"/>
+                    <rect x="62" y="104" width="8" height="32" rx="3" fill="#495057"/>
+                    <rect x="290" y="104" width="8" height="32" rx="3" fill="#495057"/>
+
                     <!-- Alexis sentado -->
-                    <g transform="translate(106,50)">
-                        <circle cx="22" cy="14" r="12.5" fill="#f1c27d"/>
-                        <path d="M10 12 C10 1, 34 1, 34 12 C29 7, 15 7, 10 12 Z" fill="#2b2b2b"/>
-                        <circle cx="18" cy="14" r="1.4" fill="#2b2b2b"/>
-                        <circle cx="26" cy="14" r="1.4" fill="#2b2b2b"/>
-                        <path d="M18 19 Q22 22.5 26 19" fill="none" stroke="#6f3b11" stroke-width="1.5" stroke-linecap="round"/>
-                        <rect x="9" y="28" width="26" height="36" rx="10" fill="#9b111e"/>
+                    <g transform="translate(104,48)">
+                        <!-- Cuerpo -->
+                        <rect x="8" y="34" width="32" height="44" rx="12" fill="#9b111e"/>
+                        <path d="M18 34 L30 34 L26 48 L22 48 Z" fill="#fff5f5" opacity="0.88"/>
+                        <!-- Piernas -->
+                        <rect x="12" y="76" width="11" height="16" rx="5" fill="#1d3557"/>
+                        <rect x="25" y="76" width="11" height="16" rx="5" fill="#1d3557"/>
+                        <!-- Cuello y cabecita -->
+                        <rect x="20" y="27" width="8" height="9" rx="3" fill="url(#d28AlexisSkinB)"/>
+                        <circle cx="24" cy="16" r="14" fill="url(#d28AlexisSkinB)"/>
+                        <path d="M10 15 C10 1, 38 1, 38 15 C33 9, 15 9, 10 15 Z" fill="#242020"/>
+                        <!-- Carita -->
+                        <circle cx="19.5" cy="16" r="1.6" fill="#2b2b2b"/>
+                        <circle cx="28.5" cy="16" r="1.6" fill="#2b2b2b"/>
+                        <circle cx="20.1" cy="15.3" r="0.6" fill="#ffffff"/>
+                        <circle cx="29.1" cy="15.3" r="0.6" fill="#ffffff"/>
+                        <path d="M19.5 21.5 Q24 25 28.5 21.5" fill="none" stroke="#7f4f24" stroke-width="1.6" stroke-linecap="round"/>
                     </g>
-                    <!-- María sentada -->
-                    <g transform="translate(192,52)">
-                        <circle cx="20" cy="13.5" r="12" fill="#f1c27d"/>
-                        <path d="M7 12 C7 -1, 33 -1, 33 14 L34 34 L6 34 Z" fill="#3a2318"/>
-                        <circle cx="16" cy="14" r="1.4" fill="#2b2b2b"/>
-                        <circle cx="24" cy="14" r="1.4" fill="#2b2b2b"/>
-                        <path d="M16 19 Q20 22.5 24 19" fill="none" stroke="#c9184a" stroke-width="1.5" stroke-linecap="round"/>
-                        <rect x="7" y="27" width="26" height="35" rx="10" fill="#ff758f"/>
+
+                    <!-- María sentada (piel blanca) -->
+                    <g transform="translate(208,50)">
+                        <!-- Cabello largo atrás -->
+                        <path d="M6 16 C5 0, 39 0, 38 16 L41 52 C32 56, 12 56, 3 52 Z" fill="#3a2318"/>
+                        <!-- Blusa/vestido -->
+                        <rect x="6" y="32" width="32" height="44" rx="12" fill="#ff758f"/>
+                        <path d="M12 46 Q22 50 32 46" fill="none" stroke="#ffe5ec" stroke-width="2"/>
+                        <!-- Piernas -->
+                        <rect x="10" y="74" width="10" height="16" rx="5" fill="#f3d5c8"/>
+                        <rect x="24" y="74" width="10" height="16" rx="5" fill="#f3d5c8"/>
+                        <!-- Cuello y cabecita (piel blanca) -->
+                        <rect x="18.5" y="25" width="7" height="8" rx="3" fill="url(#d28MariaSkinB)"/>
+                        <circle cx="22" cy="15" r="13.5" fill="url(#d28MariaSkinB)"/>
+                        <!-- Flequillo -->
+                        <path d="M8.5 13.5 C9 1.5, 35 1.5, 35.5 13.5 C30 8, 14 8, 8.5 13.5 Z" fill="#3a2318"/>
+                        <!-- Mejillas y carita -->
+                        <ellipse cx="15" cy="18.5" rx="2.6" ry="1.5" fill="#ff8fa3" opacity="0.5"/>
+                        <ellipse cx="29" cy="18.5" rx="2.6" ry="1.5" fill="#ff8fa3" opacity="0.5"/>
+                        <circle cx="17.5" cy="15.5" r="1.6" fill="#2b2b2b"/>
+                        <circle cx="26.5" cy="15.5" r="1.6" fill="#2b2b2b"/>
+                        <circle cx="18.1" cy="14.8" r="0.6" fill="#ffffff"/>
+                        <circle cx="27.1" cy="14.8" r="0.6" fill="#ffffff"/>
+                        <path d="M17.5 21 Q22 24.5 26.5 21" fill="none" stroke="#c9184a" stroke-width="1.5" stroke-linecap="round"/>
                     </g>
+
                     <!-- Aitana en medio mirando y moviendo sus manitas -->
-                    <g transform="translate(150,70)">
-                        <!-- Manitas animadas -->
+                    <g transform="translate(158,72)">
                         <g class="d28-hand-wave">
-                            <circle cx="2" cy="30" r="5" fill="#ffdfd0" stroke="#f0beaa" stroke-width="1"/>
+                            <circle cx="2" cy="30" r="5.5" fill="#fff0e8" stroke="#f0beaa" stroke-width="1.1"/>
                         </g>
                         <g class="d28-hand-wave" style="animation-delay:0.4s;">
-                            <circle cx="38" cy="30" r="5" fill="#ffdfd0" stroke="#f0beaa" stroke-width="1"/>
+                            <circle cx="42" cy="30" r="5.5" fill="#fff0e8" stroke="#f0beaa" stroke-width="1.1"/>
                         </g>
-                        <rect x="7" y="26" width="26" height="28" rx="11" fill="#18181b"/>
-                        <circle cx="20" cy="16" r="13.5" fill="#ffdfd0" stroke="#f0beaa" stroke-width="1.2"/>
+                        <rect x="8" y="28" width="28" height="30" rx="12" fill="#18181b"/>
+                        <circle cx="22" cy="17" r="14.5" fill="#fff0e8" stroke="#f0beaa" stroke-width="1.2"/>
                         <!-- Moñito -->
-                        <path d="M14 4 C10 0, 8 6, 15 6 Z" fill="#ff758f"/>
-                        <path d="M26 4 C30 0, 32 6, 25 6 Z" fill="#ff758f"/>
-                        <circle cx="20" cy="5" r="2.4" fill="#d62828"/>
+                        <path d="M15 4 C10 -1, 8 6.5, 16 6.5 Z" fill="#ff758f"/>
+                        <path d="M29 4 C34 -1, 36 6.5, 28 6.5 Z" fill="#ff758f"/>
+                        <circle cx="22" cy="5.5" r="2.6" fill="#d62828"/>
                         <!-- Ojitos brillantes y sonrisa -->
-                        <circle cx="15.5" cy="15.5" r="2" fill="#2b2b2b"/>
-                        <circle cx="24.5" cy="15.5" r="2" fill="#2b2b2b"/>
-                        <circle cx="16.2" cy="14.8" r="0.7" fill="#ffffff"/>
-                        <circle cx="25.2" cy="14.8" r="0.7" fill="#ffffff"/>
-                        <ellipse cx="11.5" cy="19.5" rx="3" ry="1.8" fill="rgba(255,92,138,0.45)"/>
-                        <ellipse cx="28.5" cy="19.5" rx="3" ry="1.8" fill="rgba(255,92,138,0.45)"/>
-                        <path d="M16 21.5 Q20 26.5 24 21.5" fill="#ff8fa3" stroke="#c9184a" stroke-width="1.3"/>
+                        <circle cx="17" cy="16.5" r="2.2" fill="#2b2b2b"/>
+                        <circle cx="27" cy="16.5" r="2.2" fill="#2b2b2b"/>
+                        <circle cx="17.8" cy="15.7" r="0.8" fill="#ffffff"/>
+                        <circle cx="27.8" cy="15.7" r="0.8" fill="#ffffff"/>
+                        <ellipse cx="12.5" cy="20.8" rx="3.2" ry="1.9" fill="rgba(255,92,138,0.48)"/>
+                        <ellipse cx="31.5" cy="20.8" rx="3.2" ry="1.9" fill="rgba(255,92,138,0.48)"/>
+                        <path d="M17.5 23 Q22 28.5 26.5 23" fill="#ff8fa3" stroke="#c9184a" stroke-width="1.4"/>
                     </g>
+
+                    <!-- Florecitas en el pasto -->
+                    <circle cx="48" cy="168" r="2.4" fill="#ff758f"/>
+                    <circle cx="58" cy="172" r="2.2" fill="#ffd166"/>
+                    <circle cx="308" cy="168" r="2.4" fill="#ffffff"/>
+                    <circle cx="320" cy="173" r="2.2" fill="#ff758f"/>
                 </svg>
             `;
         }
