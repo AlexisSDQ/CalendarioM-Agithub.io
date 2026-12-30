@@ -3794,6 +3794,235 @@
             color: #d4a373;
         }
 
+
+        /* =========================================
+           ESTILOS DÍA 30: LIBRITO DE RECUERDOS 2026
+           ========================================= */
+        .d30-wrap {
+            margin-top: 10px;
+            border-radius: 22px;
+            background: linear-gradient(160deg, #fff5f5 0%, #ffe8e8 50%, #fff0f3 100%);
+            border: 3px solid var(--rojo-principal);
+            padding: 16px 12px 18px;
+            box-shadow: 0 12px 28px rgba(155, 17, 30, 0.16);
+            text-align: center;
+            position: relative;
+        }
+        .d30-intro {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--rojo-oscuro);
+            background: var(--blanco);
+            border: 2px dashed #ff8fa3;
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+        .d30-book-stage {
+            perspective: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 4px auto 12px;
+            max-width: 390px;
+            width: 100%;
+        }
+        .d30-page-card {
+            width: 100%;
+            min-height: 410px;
+            background: linear-gradient(135deg, #fffdf9 0%, #fff6ec 100%);
+            border-radius: 8px 18px 18px 8px;
+            border: 2px solid #e6ccb2;
+            border-left: 10px solid #9b111e;
+            box-shadow:
+                0 12px 28px rgba(74, 28, 28, 0.2),
+                inset 12px 0 22px rgba(155, 17, 30, 0.06);
+            padding: 20px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            animation: d30PageFlip 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            text-align: center;
+        }
+        .d30-page-card.cover {
+            background: linear-gradient(145deg, #9b111e 0%, #c1121f 48%, #780000 100%);
+            border: 3px solid #ffd166;
+            border-left: 12px solid #590004;
+            color: #fff8f0;
+            justify-content: center;
+            gap: 14px;
+            box-shadow:
+                0 16px 32px rgba(120, 0, 0, 0.38),
+                inset 0 0 0 6px rgba(255, 209, 102, 0.22);
+        }
+        @keyframes d30PageFlip {
+            0% { opacity: 0; transform: rotateY(-14deg) scale(0.96); }
+            100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+        }
+        .d30-cover-badge {
+            display: inline-block;
+            background: rgba(255, 209, 102, 0.2);
+            border: 1.5px solid #ffd166;
+            color: #ffd166;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+        .d30-cover-title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2.3rem;
+            line-height: 1.1;
+            color: #fff3b0;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+        }
+        .d30-cover-sub {
+            font-size: 0.88rem;
+            color: #ffe5ec;
+            line-height: 1.5;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+        .d30-polaroid {
+            background: #ffffff;
+            padding: 8px 8px 18px;
+            border-radius: 6px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+            border: 1px solid #f0e6d8;
+            transform: rotate(-1.5deg);
+            margin: 4px auto 12px;
+            max-width: 230px;
+            width: 100%;
+            position: relative;
+        }
+        .d30-polaroid.tilt-r {
+            transform: rotate(1.5deg);
+        }
+        .d30-polaroid::before {
+            content: '';
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 64px;
+            height: 18px;
+            background: rgba(255, 209, 102, 0.65);
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .d30-polaroid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 3px !important;
+            border: none !important;
+            margin: 0 !important;
+            display: block;
+        }
+        .d30-polaroid-cap {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #9b111e;
+            margin-top: 6px;
+            font-style: italic;
+        }
+        .d30-page-heading {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.55rem;
+            color: var(--rojo-principal);
+            margin-bottom: 6px;
+            line-height: 1.15;
+        }
+        .d30-page-text {
+            font-size: 0.85rem;
+            line-height: 1.62;
+            color: #3d2c2e;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.72);
+            border-left: 3.5px solid #ff758f;
+            padding: 10px 12px;
+            border-radius: 0 12px 12px 0;
+        }
+        .d30-page-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #9b111e;
+            opacity: 0.8;
+        }
+        .d30-nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+            width: 100%;
+            max-width: 390px;
+        }
+        .d30-nav-btn {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            border: 2px solid var(--blanco);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(214, 40, 40, 0.25);
+            transition: transform 0.15s, opacity 0.2s, background 0.2s;
+        }
+        .d30-nav-btn:hover:not(:disabled) {
+            background: var(--rojo-oscuro);
+            transform: translateY(-2px);
+        }
+        .d30-nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .d30-dots {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            justify-content: center;
+        }
+        .d30-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #f4a4b8;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .d30-dot.active {
+            background: var(--rojo-principal);
+            transform: scale(1.3);
+        }
+        .d30-open-btn {
+            background: linear-gradient(135deg, #ffd166, #f4a261);
+            color: #4a1c1c;
+            border: 2px solid #fff8f0;
+            border-radius: 999px;
+            padding: 10px 24px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+            margin-top: 6px;
+            transition: transform 0.2s;
+        }
+        .d30-open-btn:hover {
+            transform: scale(1.05);
+        }
+
     </style>
 </head>
 <body>
@@ -4049,7 +4278,7 @@
             { dia: 27, sticker: "👶", titulo: "Día 27: Paseo juntos", mensaje: "Hoy saldremos a dar una vuelta con nuestra pequeña Aitana mi reina hermosa, levantala y alistala para salir<br><b>Te amo demasiado mi princesa hermosa ❤️</b>", esDiaPaseo: true },
             { dia: 28, sticker: "🌅✨", titulo: "Día 28: Del sueño al presente", mensaje: "Ven conmigo, sigamos caminando un ratito más...", esDia28: true },
             { dia: 29, sticker: "📻", titulo: "Día 29: Nuestra canción", mensaje: "Al despertar del sueño lo primero sería escuchar dos canciones, mi amor, dos canciones que nos representan. Tienes que encontrar la frecuencia de ambas... Sé que lo lograrás jejeje ❤️", esDia29: true },
-            { dia: 30, sticker: "✨", titulo: "Día 30: Casi se acaba el año", mensaje: "Gracias por estar a mi lado en las buenas y en las difíciles durante todo este año." },
+            { dia: 30, sticker: "📖", titulo: "Día 30: Nuestro 2026 ❤️", mensaje: "Ya casi se acaba el año 2026 y te agradezco de corazón que hayas estado a mi lado todo este tiempo..... Ten un librito de recuerdos de nuestro 2026", esDia30: true },
             { dia: 31, sticker: "🎆", titulo: "Día 31: ¡Feliz Año Nuevo!", mensaje: "¡Feliz Año Nuevo, mi amor! Que este nuevo año nos regale miles de momentos juntos y cero distancia. ¡Te amo infinito!" }
         ];
 
@@ -9728,6 +9957,8 @@ Salud por nuestra familia`;
                 renderDia28UI();
             } else if (item.esDia29) {
                 renderDia29UI();
+            } else if (item.esDia30) {
+                renderDia30UI();
             } else {
                 document.getElementById('modal-body').innerHTML = `<p>${item.mensaje}</p>`;
             }
@@ -10742,6 +10973,129 @@ Salud por nuestra familia`;
 
                     <div style="margin-top:10px;">
                         <button class="d28-replay-btn" onclick="d29Reset()">🔄 Reiniciar radio</button>
+                    </div>
+                </div>
+            `;
+        }
+
+
+        // ========================================================
+        // DÍA 30: LIBRITO DE RECUERDOS DE NUESTRO 2026
+        // ========================================================
+        let d30Page = 0; // 0 = portada, 1..5 = hojas, 6 = contraportada
+
+        const D30_HOJAS = [
+            {
+                titulo: "Hoja 1: Desde el principio",
+                img: "foto1.jpeg",
+                caption: "El amor de tu vida jeje ❤️",
+                tilt: false,
+                texto: "Mi amor, si miro atrás todo este 2026 me doy cuenta de que lo mejor que me pasó fue seguir caminando a tu lado. Tú sabes que desde aquel 24 de noviembre que nos conocimos algo cambió para siempre en mí, y aunque a veces la vida se ponga difícil o la distancia nos juegue en contra, aquí sigo firme queriéndote cada día más. Nadie te va a demostrar un amor tan puro, sincero y leal como el mío, mi coshita hermosha."
+            },
+            {
+                titulo: "Hoja 2: Lo que más amo de ti",
+                img: "foto2.jpeg",
+                caption: "La niña más hermosa del mundo 😍",
+                tilt: true,
+                texto: "Si te soy sincero, mi parte favorita de todo este año fue ver tu carita linda y escuchar tu risa hermosa todos los días. Ante mis ojos eres y serás siempre la mujer más bella del mundo, me encanta cada detalle de ti, tu acento, tu forma de ser y esa creatividad tan bonita que tienes para todo. Gracias por regalarme paz incluso cuando estamos a kilómetros de distancia."
+            },
+            {
+                titulo: "Hoja 3: Nosotros contra todo",
+                img: "foto3.jpeg",
+                caption: "Vale la pena cada segundo de espera 💕",
+                tilt: false,
+                texto: "No fue un año cualquiera, hubo momentos buenos, risas, sueños y también días difíciles, pero lo más bonito de todo es que nunca nos soltamos. A pesar de los problemas siempre salimos adelante, nos escogimos y nos amamos cada día con más fuerza. Si a distancia cada momento contigo vale oro, ya me imagino cuando por fin pueda abrazarte fuerte y decirte al oído: valió la pena la espera."
+            },
+            {
+                titulo: "Hoja 4: Nuestro mayor sueño",
+                img: "aitana.jpeg",
+                caption: "Nuestra familia soñada 👨‍👩‍👧",
+                tilt: true,
+                texto: "Este 2026 también nos hizo soñar en grande y darle forma a ese futuro que tanto queremos juntos. Me llenó el corazón imaginar nuestra casita, nuestra Navidad, nuestras noches de película y a nuestra pequeña Aitana corriendo por ahí. Todo lo que estoy construyendo desde hoy es para llegar a ese momento mágico contigo, porque sé que serás la mejor mamá y esposa del mundo."
+            },
+            {
+                titulo: "Hoja 5: Gracias por este 2026",
+                img: "foto4.jpeg",
+                caption: "Por muchos años más juntos ✨",
+                tilt: false,
+                texto: "Ya casi se acaba el año y solo me queda agradecerte de corazón por haber estado a mi lado todo este tiempo, por tu paciencia, por tu cariño y por hacerme tan feliz. Eres mi bendición hoy y siempre, María Fernanda. Prometo seguir esforzándome, cuidando de nuestro amor y caminando de tu mano hacia el 2027 y el resto de nuestras vidas. Te amo demasiado, att: Alexis, tu futuro esposo ❤️"
+            }
+        ];
+
+        window.d30GoPage = function(idx) {
+            if (idx < 0 || idx > D30_HOJAS.length + 1) return;
+            d30Page = idx;
+            renderDia30UI();
+        };
+
+        function renderDia30UI() {
+            const modalBody = document.getElementById('modal-body');
+            let cardHTML = '';
+
+            if (d30Page === 0) {
+                cardHTML = `
+                    <div class="d30-page-card cover">
+                        <span class="d30-cover-badge">Edición Especial • M + A</span>
+                        <div class="d30-cover-title">Nuestro Librito de Recuerdos 2026</div>
+                        <div style="font-size:2.4rem;">📖❤️✨</div>
+                        <p class="d30-cover-sub">
+                            Hecho con todo mi corazón para mi reina hermosa María Fernanda, para que nunca olvides lo bonito que ha sido este año contigo.
+                        </p>
+                        <button class="d30-open-btn" onclick="d30GoPage(1)">Abrir librito ✨</button>
+                    </div>
+                `;
+            } else if (d30Page >= 1 && d30Page <= D30_HOJAS.length) {
+                const hoja = D30_HOJAS[d30Page - 1];
+                cardHTML = `
+                    <div class="d30-page-card">
+                        <div>
+                            <div class="d30-page-heading">${hoja.titulo}</div>
+                            <div class="d30-polaroid ${hoja.tilt ? 'tilt-r' : ''}">
+                                <img src="${hoja.img}" alt="${hoja.titulo}">
+                                <div class="d30-polaroid-cap">${hoja.caption}</div>
+                            </div>
+                            <div class="d30-page-text">${hoja.texto}</div>
+                        </div>
+                        <div class="d30-page-footer">
+                            <span>M + A • 2026</span>
+                            <span>Hoja ${d30Page} de ${D30_HOJAS.length}</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                cardHTML = `
+                    <div class="d30-page-card cover">
+                        <span class="d30-cover-badge">Fin del Capítulo 2026</span>
+                        <div style="font-size:2.6rem;">🥂❤️🎆</div>
+                        <div class="d30-cover-title" style="font-size:1.95rem;">¡Por un 2027 Juntos!</div>
+                        <p class="d30-cover-sub">
+                            Gracias por cada sonrisa, cada llamada y cada recuerdo de este año. Lo mejor de nuestra historia apenas está empezando, mi amor.
+                        </p>
+                        <button class="d30-open-btn" onclick="d30GoPage(0)">Volver a leer 📖</button>
+                    </div>
+                `;
+            }
+
+            const totalDots = D30_HOJAS.length + 2;
+            let dotsHTML = '';
+            for (let i = 0; i < totalDots; i++) {
+                dotsHTML += `<span class="d30-dot ${d30Page === i ? 'active' : ''}" onclick="d30GoPage(${i})" title="Página ${i}"></span>`;
+            }
+
+            modalBody.innerHTML = `
+                <div class="d30-wrap">
+                    <div class="d30-intro">
+                        Ya casi se acaba el año 2026 y te agradezco de corazón que hayas estado a mi lado todo este tiempo.....<br>
+                        <strong>Ten un librito de recuerdos de nuestro 2026 ❤️</strong>
+                    </div>
+
+                    <div class="d30-book-stage">
+                        ${cardHTML}
+                        <div class="d30-nav-row">
+                            <button class="d30-nav-btn" onclick="d30GoPage(${d30Page - 1})" ${d30Page === 0 ? 'disabled' : ''}>← Anterior</button>
+                            <div class="d30-dots">${dotsHTML}</div>
+                            <button class="d30-nav-btn" onclick="d30GoPage(${d30Page + 1})" ${d30Page === D30_HOJAS.length + 1 ? 'disabled' : ''}>Siguiente →</button>
+                        </div>
                     </div>
                 </div>
             `;
