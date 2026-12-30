@@ -3481,6 +3481,319 @@
             background: rgba(255, 209, 102, 0.14);
         }
 
+
+        /* =========================================
+           ESTILOS DÍA 29: RADIO VINTAGE FM (NUESTRA CANCIÓN)
+           ========================================= */
+        .d29-wrap {
+            margin-top: 10px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: linear-gradient(160deg, #1b1113 0%, #2c1618 48%, #160c0e 100%);
+            border: 3px solid #d4a373;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 226, 179, 0.25);
+            padding: 16px 14px 18px;
+            color: #fff8f0;
+            text-align: center;
+            position: relative;
+        }
+        .d29-intro {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #fde8d7;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 209, 102, 0.3);
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+        .d29-radio-body {
+            background: linear-gradient(180deg, #5c301c 0%, #3d1e10 55%, #2a1309 100%);
+            border: 3px solid #a47148;
+            border-radius: 20px;
+            padding: 14px 12px 16px;
+            box-shadow:
+                inset 0 2px 6px rgba(255, 214, 165, 0.2),
+                inset 0 -6px 14px rgba(0, 0, 0, 0.5),
+                0 10px 24px rgba(0, 0, 0, 0.45);
+            position: relative;
+        }
+        .d29-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 0 4px;
+        }
+        .d29-brand {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.25rem;
+            color: #ffd166;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+        }
+        .d29-led-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #e6ccb2;
+        }
+        .d29-led {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #4a2c2a;
+            border: 1.5px solid #1a0f0c;
+            transition: all 0.25s ease;
+        }
+        .d29-led.on {
+            background: #4ade80;
+            box-shadow: 0 0 10px #4ade80, 0 0 18px rgba(74, 222, 128, 0.65);
+        }
+        .d29-led.secret {
+            background: #ff758f;
+            box-shadow: 0 0 12px #ff758f, 0 0 22px rgba(255, 117, 143, 0.85);
+            animation: d29Pulse 1s infinite alternate;
+        }
+        @keyframes d29Pulse {
+            from { transform: scale(0.92); opacity: 0.8; }
+            to { transform: scale(1.2); opacity: 1; }
+        }
+        .d29-display {
+            background: linear-gradient(180deg, #0b1914 0%, #0f2920 100%);
+            border: 3px solid #8a6542;
+            border-radius: 14px;
+            padding: 12px 10px 10px;
+            box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.85);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .d29-display.locked {
+            border-color: #ffd166;
+            box-shadow: inset 0 0 18px rgba(255, 209, 102, 0.2), 0 0 14px rgba(255, 209, 102, 0.28);
+        }
+        .d29-display.secret-mode {
+            background: linear-gradient(180deg, #2a0d1f 0%, #451232 100%);
+            border-color: #ff8fa3;
+            box-shadow: inset 0 0 20px rgba(255, 143, 163, 0.3), 0 0 18px rgba(255, 117, 143, 0.45);
+        }
+        .d29-freq-readout {
+            font-family: 'Courier New', monospace;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #ffd166;
+            text-shadow: 0 0 12px rgba(255, 209, 102, 0.7);
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+        .d29-freq-readout small {
+            font-size: 0.95rem;
+            color: #a3d9c5;
+            margin-left: 4px;
+        }
+        .d29-station-name {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #cdece0;
+            margin-top: 4px;
+            min-height: 18px;
+        }
+        .d29-dial-scale {
+            position: relative;
+            height: 28px;
+            margin: 10px 6px 2px;
+            border-top: 1px solid rgba(255, 209, 102, 0.35);
+            border-bottom: 1px solid rgba(255, 209, 102, 0.35);
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(255,209,102,0.5) 0px,
+                rgba(255,209,102,0.5) 1px,
+                transparent 1px,
+                transparent 10px
+            );
+        }
+        .d29-needle {
+            position: absolute;
+            top: -3px;
+            bottom: -3px;
+            width: 3px;
+            background: #ff4d4d;
+            box-shadow: 0 0 8px #ff4d4d;
+            border-radius: 2px;
+            transform: translateX(-50%);
+            transition: left 0.08s linear;
+        }
+        .d29-marker {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.28);
+            border: 1px solid rgba(255, 209, 102, 0.7);
+            pointer-events: none;
+        }
+        .d29-marker.found {
+            background: #4ade80;
+            box-shadow: 0 0 8px #4ade80;
+        }
+        .d29-marker.secret {
+            background: #ff758f;
+            box-shadow: 0 0 10px #ff758f;
+        }
+        .d29-slider-wrap {
+            margin: 8px 4px 12px;
+        }
+        .d29-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #1b1113, #7f4f24, #1b1113);
+            border: 2px solid #d4a373;
+            outline: none;
+            cursor: pointer;
+        }
+        .d29-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff3b0, #d4a373 55%, #7f4f24 100%);
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+            cursor: grab;
+        }
+        .d29-slider::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff3b0, #d4a373 55%, #7f4f24 100%);
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+            cursor: grab;
+        }
+        .d29-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .d29-speaker {
+            flex: 1;
+            height: 54px;
+            border-radius: 12px;
+            background:
+                radial-gradient(circle, #1a0d08 1.6px, transparent 1.8px) 0 0 / 7px 7px,
+                linear-gradient(180deg, #2b1810, #1c0f0a);
+            border: 2px solid #6f4528;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 0 10px;
+        }
+        .d29-bar {
+            width: 4px;
+            height: 10px;
+            border-radius: 3px;
+            background: #ffd166;
+            opacity: 0.35;
+            transition: height 0.12s ease, opacity 0.2s ease;
+        }
+        .d29-speaker.playing .d29-bar {
+            opacity: 0.95;
+            animation: d29Eq 0.55s ease-in-out infinite alternate;
+        }
+        .d29-bar:nth-child(2) { animation-delay: 0.1s; }
+        .d29-bar:nth-child(3) { animation-delay: 0.22s; }
+        .d29-bar:nth-child(4) { animation-delay: 0.05s; }
+        .d29-bar:nth-child(5) { animation-delay: 0.18s; }
+        .d29-bar:nth-child(6) { animation-delay: 0.3s; }
+        .d29-bar:nth-child(7) { animation-delay: 0.12s; }
+        @keyframes d29Eq {
+            from { height: 8px; }
+            to { height: 34px; }
+        }
+        .d29-knob-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #e6ccb2, #9c6644 65%, #582f0e 100%);
+            border: 2.5px solid #ffd166;
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+            transition: transform 0.15s ease;
+        }
+        .d29-knob-btn:active {
+            transform: scale(0.92);
+        }
+        .d29-found-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .d29-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(212, 163, 115, 0.45);
+            border-radius: 12px;
+            padding: 8px 6px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #e6ccb2;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .d29-chip.found {
+            background: rgba(74, 222, 128, 0.16);
+            border-color: #4ade80;
+            color: #dcfce7;
+        }
+        .d29-chip.secret-chip {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(255, 117, 143, 0.28), rgba(157, 78, 221, 0.28));
+            border: 2px solid #ff8fa3;
+            color: #fff0f3;
+            font-size: 0.84rem;
+            animation: popIn 0.4s ease;
+        }
+        .d29-msg-card {
+            margin-top: 12px;
+            background: linear-gradient(180deg, rgba(255, 248, 240, 0.96), rgba(255, 232, 232, 0.96));
+            color: #4a1c1c;
+            border: 2.5px solid #ffd166;
+            border-radius: 16px;
+            padding: 13px 14px;
+            font-size: 0.86rem;
+            line-height: 1.55;
+            text-align: left;
+            animation: popIn 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        .d29-msg-card.secret-card {
+            background: linear-gradient(180deg, #fff0f3 0%, #ffe5ec 100%);
+            border-color: #ff4d6d;
+            color: #800f2f;
+            text-align: center;
+        }
+        .d29-hint-row {
+            margin-top: 8px;
+            font-size: 0.72rem;
+            color: #d4a373;
+        }
+
     </style>
 </head>
 <body>
@@ -3735,7 +4048,7 @@
             { dia: 26, sticker: "🍳", titulo: "Día 26: Desayuno posterior a la navidad", mensaje: "", esDiaDesayuno: true },
             { dia: 27, sticker: "👶", titulo: "Día 27: Paseo juntos", mensaje: "Hoy saldremos a dar una vuelta con nuestra pequeña Aitana mi reina hermosa, levantala y alistala para salir<br><b>Te amo demasiado mi princesa hermosa ❤️</b>", esDiaPaseo: true },
             { dia: 28, sticker: "🌅✨", titulo: "Día 28: Del sueño al presente", mensaje: "Ven conmigo, sigamos caminando un ratito más...", esDia28: true },
-            { dia: 29, sticker: "📝", titulo: "Día 29: Lo mejor del año", mensaje: "Si hago un resumen de todo mi año, mis momentos favoritos tienen tu nombre y tu sonrisa." },
+            { dia: 29, sticker: "📻", titulo: "Día 29: Nuestra canción", mensaje: "Al despertar del sueño lo primero sería escuchar dos canciones, mi amor, dos canciones que nos representan. Tienes que encontrar la frecuencia de ambas... Sé que lo lograrás jejeje ❤️", esDia29: true },
             { dia: 30, sticker: "✨", titulo: "Día 30: Casi se acaba el año", mensaje: "Gracias por estar a mi lado en las buenas y en las difíciles durante todo este año." },
             { dia: 31, sticker: "🎆", titulo: "Día 31: ¡Feliz Año Nuevo!", mensaje: "¡Feliz Año Nuevo, mi amor! Que este nuevo año nos regale miles de momentos juntos y cero distancia. ¡Te amo infinito!" }
         ];
@@ -7756,6 +8069,7 @@ Salud por nuestra familia`;
         };
         window.d22ResetNight = function() {
             if (d22RockTimer) { clearInterval(d22RockTimer); d22RockTimer = null; }
+            if (typeof d29StopAllAudio === 'function') d29StopAllAudio();
             if (typeof d26CookTimer !== "undefined" && d26CookTimer) { clearInterval(d26CookTimer); d26CookTimer = null; }
             d22State.luzApagada = false;
             d22State.velasSopladas = false;
@@ -9412,6 +9726,8 @@ Salud por nuestra familia`;
                 renderDia27UI();
             } else if (item.esDia28) {
                 renderDia28UI();
+            } else if (item.esDia29) {
+                renderDia29UI();
             } else {
                 document.getElementById('modal-body').innerHTML = `<p>${item.mensaje}</p>`;
             }
@@ -10033,6 +10349,402 @@ Salud por nuestra familia`;
                     </div>
                 `;
             }
+        }
+
+
+        // ========================================================
+        // DÍA 29: NUESTRA CANCIÓN — RADIO VINTAGE FM (4 FRECUENCIAS + ???)
+        // ========================================================
+        // 👉 AQUÍ PUEDES CAMBIAR LOS NOMBRES DE LOS ARCHIVOS DE AUDIO POR TUS CANCIONES:
+        const D29_STATIONS = [
+            {
+                id: 'f1',
+                freq: 2.02,
+                display: '02.02',
+                label: 'Nuestra Canción #1',
+                audioSrc: 'cancion_0202.mp3', // Cambia este archivo por tu canción 1
+                isSpecial: true,
+                mensaje: '¡La encontraste! 02.02 FM siempre será nuestra primera sintonía. Cada vez que escucho esta canción siento que vuelves a acercarte a mí, sin importar los kilómetros ❤️'
+            },
+            {
+                id: 'f2',
+                freq: 20.02,
+                display: '20.02',
+                label: 'Nuestra Canción #2',
+                audioSrc: 'cancion_2002.mp3', // Cambia este archivo por tu canción 2
+                isSpecial: true,
+                mensaje: '¡Sí, mi amor! 20.02 FM es la segunda frecuencia de nuestra historia. Entre tantas canciones del mundo, estas dos siempre nos devuelven al mismo lugar: tú y yo 🎶💕'
+            },
+            {
+                id: 'r1',
+                freq: 8.75,
+                display: '08.75',
+                label: 'Estación Aleatoria 1',
+                audioSrc: 'radio_azar1.mp3', // Canción aleatoria 1 (opcional)
+                isSpecial: false,
+                mensaje: 'Esta suena bonita, pero todavía no es una de nuestras dos frecuencias especiales... ¡sigue moviendo el dial, mi vida! 😉'
+            },
+            {
+                id: 'r2',
+                freq: 14.30,
+                display: '14.30',
+                label: 'Estación Aleatoria 2',
+                audioSrc: 'radio_azar2.mp3', // Canción aleatoria 2 (opcional)
+                isSpecial: false,
+                mensaje: 'Casi, casi, pero esta tampoco es nuestra frecuencia. Pista: piensa en dos fechas muy bonitas con el 02 y el 20 jejeje ✨'
+            }
+        ];
+
+        const D29_SECRET_STATION = {
+            id: 'secret',
+            freq: 11.11,
+            display: '???',
+            label: 'Frecuencia Especial: ???',
+            audioSrc: 'risa.mp3', // Audio de bebé (usa el risa.mp3 que ya tienes en el proyecto)
+            mensaje: 'Mi amor falta la fecha en que tendremos a nuestra Aitana pero ambos ya estamos sintonizados en la misma vida, tenemos que darle vida a ella'
+        };
+
+        let d29Freq = 5.50;
+        let d29FoundSpecial = JSON.parse(localStorage.getItem('d29FoundSpecial_v1')) || { f1: false, f2: false };
+        let d29SecretUnlocked = Boolean(d29FoundSpecial.f1 && d29FoundSpecial.f2);
+        let d29SecretFound = JSON.parse(localStorage.getItem('d29SecretFound_v1')) || false;
+        let d29CurrentAudio = null;
+        let d29ActiveStationId = null;
+        let d29StaticCtx = null;
+        let d29StaticGain = null;
+
+        function d29Save() {
+            localStorage.setItem('d29FoundSpecial_v1', JSON.stringify(d29FoundSpecial));
+            localStorage.setItem('d29SecretFound_v1', JSON.stringify(d29SecretFound));
+        }
+
+        function d29FormatFreq(val) {
+            return val.toFixed(2).padStart(5, '0');
+        }
+
+        function d29StopStatic() {
+            if (d29StaticGain && d29StaticCtx) {
+                try { d29StaticGain.gain.setTargetAtTime(0.0001, d29StaticCtx.currentTime, 0.08); } catch (e) {}
+            }
+        }
+
+        function d29PlayStaticBurst() {
+            try {
+                if (!d29StaticCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    d29StaticCtx = new AC();
+                    const bufferSize = d29StaticCtx.sampleRate * 1.5;
+                    const buffer = d29StaticCtx.createBuffer(1, bufferSize, d29StaticCtx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = Math.random() * 2 - 1;
+                    }
+                    const noise = d29StaticCtx.createBufferSource();
+                    noise.buffer = buffer;
+                    noise.loop = true;
+
+                    const filter = d29StaticCtx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 1400;
+                    filter.Q.value = 1.1;
+
+                    d29StaticGain = d29StaticCtx.createGain();
+                    d29StaticGain.gain.value = 0.0001;
+
+                    noise.connect(filter);
+                    filter.connect(d29StaticGain);
+                    d29StaticGain.connect(d29StaticCtx.destination);
+                    noise.start();
+                }
+                if (d29StaticCtx.state === 'suspended') d29StaticCtx.resume();
+                d29StaticGain.gain.setTargetAtTime(0.03, d29StaticCtx.currentTime, 0.04);
+            } catch (e) {}
+        }
+
+        function d29PlayFallbackMelody(stationId) {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AC();
+                const seqs = {
+                    f1: [523.25, 659.25, 783.99, 659.25, 880.00],
+                    f2: [392.00, 493.88, 587.33, 783.99, 659.25],
+                    r1: [329.63, 392.00, 440.00],
+                    r2: [440.00, 493.88, 523.25],
+                    secret: [587.33, 783.99, 659.25, 880.00, 987.77, 1046.5]
+                };
+                const notes = seqs[stationId] || [440];
+                notes.forEach((f, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = stationId === 'secret' ? 'triangle' : 'sine';
+                    osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.16);
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.16);
+                    gain.gain.exponentialRampToValueAtTime(0.09, ctx.currentTime + idx * 0.16 + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.15);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.16);
+                    osc.stop(ctx.currentTime + idx * 0.16 + 0.16);
+                });
+            } catch (e) {}
+        }
+
+        function d29StopAllAudio() {
+            d29StopStatic();
+            if (d29CurrentAudio) {
+                try {
+                    d29CurrentAudio.pause();
+                    d29CurrentAudio.currentTime = 0;
+                } catch (e) {}
+                d29CurrentAudio = null;
+            }
+            d29ActiveStationId = null;
+        }
+
+        function d29PlayStationAudio(station) {
+            if (d29ActiveStationId === station.id) return;
+            d29StopAllAudio();
+            d29ActiveStationId = station.id;
+
+            const audio = new Audio(station.audioSrc);
+            audio.volume = 0.85;
+            if (station.id !== 'secret') audio.loop = true;
+            d29CurrentAudio = audio;
+            audio.play().catch(() => {
+                // Si el archivo mp3 aún no existe en la carpeta, suena una melodía suave de respaldo
+                if (station.id === 'secret' && typeof playBabyLaughSound === 'function') {
+                    playBabyLaughSound();
+                } else {
+                    d29PlayFallbackMelody(station.id);
+                }
+            });
+        }
+
+        function d29FindMatchingStation(freq) {
+            if (d29SecretUnlocked && Math.abs(freq - D29_SECRET_STATION.freq) <= 0.25) {
+                return D29_SECRET_STATION;
+            }
+            for (const st of D29_STATIONS) {
+                if (Math.abs(freq - st.freq) <= 0.25) {
+                    return st;
+                }
+            }
+            return null;
+        }
+
+        window.d29OnDialInput = function(valStr) {
+            const val = parseFloat(valStr);
+            if (isNaN(val)) return;
+            d29Freq = Math.max(0.0, Math.min(24.0, Math.round(val * 100) / 100));
+
+            const needle = document.getElementById('d29-needle');
+            if (needle) needle.style.left = ((d29Freq / 24) * 100) + '%';
+
+            const readout = document.getElementById('d29-freq-readout');
+            const nameEl = document.getElementById('d29-station-name');
+            const dispEl = document.getElementById('d29-display');
+            const ledEl = document.getElementById('d29-led');
+            const spkEl = document.getElementById('d29-speaker');
+            const msgBox = document.getElementById('d29-msg-container');
+
+            const match = d29FindMatchingStation(d29Freq);
+
+            if (match) {
+                d29StopStatic();
+                if (readout) {
+                    readout.innerHTML = match.id === 'secret'
+                        ? `???<small>FM</small>`
+                        : `${match.display}<small>FM</small>`;
+                }
+                if (nameEl) nameEl.textContent = `📡 ${match.label} — ¡Sintonizada!`;
+                if (dispEl) {
+                    dispEl.classList.add('locked');
+                    dispEl.classList.toggle('secret-mode', match.id === 'secret');
+                }
+                if (ledEl) {
+                    ledEl.classList.toggle('on', match.id !== 'secret');
+                    ledEl.classList.toggle('secret', match.id === 'secret');
+                }
+                if (spkEl) spkEl.classList.add('playing');
+
+                d29PlayStationAudio(match);
+
+                if (match.id === 'f1' && !d29FoundSpecial.f1) {
+                    d29FoundSpecial.f1 = true;
+                    d29SecretUnlocked = Boolean(d29FoundSpecial.f1 && d29FoundSpecial.f2);
+                    d29Save();
+                    if (typeof spawnScreenHearts === 'function') spawnScreenHearts(10);
+                    renderDia29UI();
+                    return;
+                }
+                if (match.id === 'f2' && !d29FoundSpecial.f2) {
+                    d29FoundSpecial.f2 = true;
+                    d29SecretUnlocked = Boolean(d29FoundSpecial.f1 && d29FoundSpecial.f2);
+                    d29Save();
+                    if (typeof spawnScreenHearts === 'function') spawnScreenHearts(10);
+                    renderDia29UI();
+                    return;
+                }
+                if (match.id === 'secret' && !d29SecretFound) {
+                    d29SecretFound = true;
+                    d29Save();
+                    if (typeof spawnScreenHearts === 'function') spawnScreenHearts(22);
+                    renderDia29UI();
+                    return;
+                }
+
+                if (msgBox) {
+                    msgBox.innerHTML = match.id === 'secret'
+                        ? `<div class="d29-msg-card secret-card">
+                               <div style="font-size:1.5rem; margin-bottom:4px;">👶💖✨</div>
+                               <strong>${match.mensaje}</strong>
+                           </div>`
+                        : `<div class="d29-msg-card">${match.mensaje}</div>`;
+                }
+            } else {
+                if (d29ActiveStationId !== null) {
+                    d29StopAllAudio();
+                }
+                d29PlayStaticBurst();
+                if (readout) readout.innerHTML = `${d29FormatFreq(d29Freq)}<small>FM</small>`;
+                if (nameEl) nameEl.textContent = '〰️ Estática... sigue moviendo el dial';
+                if (dispEl) {
+                    dispEl.classList.remove('locked', 'secret-mode');
+                }
+                if (ledEl) {
+                    ledEl.classList.remove('on', 'secret');
+                }
+                if (spkEl) spkEl.classList.remove('playing');
+                if (msgBox) msgBox.innerHTML = '';
+            }
+        };
+
+        window.d29Nudge = function(delta) {
+            const next = Math.max(0, Math.min(24, Math.round((d29Freq + delta) * 100) / 100));
+            const slider = document.getElementById('d29-slider');
+            if (slider) slider.value = next;
+            window.d29OnDialInput(next);
+        };
+
+        window.d29JumpTo = function(freq) {
+            const slider = document.getElementById('d29-slider');
+            if (slider) slider.value = freq;
+            window.d29OnDialInput(freq);
+        };
+
+        window.d29Reset = function() {
+            d29StopAllAudio();
+            d29Freq = 5.50;
+            d29FoundSpecial = { f1: false, f2: false };
+            d29SecretUnlocked = false;
+            d29SecretFound = false;
+            d29Save();
+            renderDia29UI();
+        };
+
+        function renderDia29UI() {
+            const modalBody = document.getElementById('modal-body');
+            const match = d29FindMatchingStation(d29Freq);
+            const pct = (d29Freq / 24) * 100;
+
+            const markersHTML = D29_STATIONS.map(st => {
+                const mPct = (st.freq / 24) * 100;
+                const found = (st.id === 'f1' && d29FoundSpecial.f1) || (st.id === 'f2' && d29FoundSpecial.f2);
+                return `<span class="d29-marker ${found ? 'found' : ''}" style="left:${mPct}%;"></span>`;
+            }).join('') + (d29SecretUnlocked
+                ? `<span class="d29-marker secret" style="left:${(D29_SECRET_STATION.freq / 24) * 100}%;"></span>`
+                : '');
+
+            const msgHTML = match
+                ? (match.id === 'secret'
+                    ? `<div class="d29-msg-card secret-card">
+                           <div style="font-size:1.5rem; margin-bottom:4px;">👶💖✨</div>
+                           <strong>${match.mensaje}</strong>
+                       </div>`
+                    : `<div class="d29-msg-card">${match.mensaje}</div>`)
+                : '';
+
+            modalBody.innerHTML = `
+                <div class="d29-wrap">
+                    <div class="d29-intro">
+                        Al despertar del sueño lo primero sería escuchar dos canciones, mi amor, dos canciones que nos representan. Tienes que encontrar la frecuencia de ambas… <b>sé que lo lograrás jejeje ❤️</b>
+                    </div>
+
+                    <div class="d29-radio-body">
+                        <div class="d29-top-bar">
+                            <span class="d29-brand">📻 Radio M + A</span>
+                            <div class="d29-led-row">
+                                <span>SINTONÍA</span>
+                                <span id="d29-led" class="d29-led ${match ? (match.id === 'secret' ? 'secret' : 'on') : ''}"></span>
+                            </div>
+                        </div>
+
+                        <div id="d29-display" class="d29-display ${match ? 'locked' : ''} ${match && match.id === 'secret' ? 'secret-mode' : ''}">
+                            <div id="d29-freq-readout" class="d29-freq-readout">
+                                ${match && match.id === 'secret' ? '???' : d29FormatFreq(d29Freq)}<small>FM</small>
+                            </div>
+                            <div id="d29-station-name" class="d29-station-name">
+                                ${match ? `📡 ${match.label} — ¡Sintonizada!` : '〰️ Mueve el dial para buscar las frecuencias'}
+                            </div>
+                            <div class="d29-dial-scale">
+                                ${markersHTML}
+                                <span id="d29-needle" class="d29-needle" style="left:${pct}%;"></span>
+                            </div>
+                        </div>
+
+                        <div class="d29-slider-wrap">
+                            <input
+                                id="d29-slider"
+                                class="d29-slider"
+                                type="range"
+                                min="0"
+                                max="24"
+                                step="0.01"
+                                value="${d29Freq}"
+                                oninput="d29OnDialInput(this.value)"
+                            >
+                        </div>
+
+                        <div class="d29-controls-row">
+                            <button class="d29-knob-btn" onclick="d29Nudge(-0.25)" title="Bajar frecuencia">−</button>
+                            <div id="d29-speaker" class="d29-speaker ${match ? 'playing' : ''}">
+                                <span class="d29-bar"></span>
+                                <span class="d29-bar"></span>
+                                <span class="d29-bar"></span>
+                                <span class="d29-bar"></span>
+                                <span class="d29-bar"></span>
+                                <span class="d29-bar"></span>
+                                <span class="d29-bar"></span>
+                            </div>
+                            <button class="d29-knob-btn" onclick="d29Nudge(0.25)" title="Subir frecuencia">+</button>
+                        </div>
+
+                        <div class="d29-found-grid">
+                            <button class="d29-chip ${d29FoundSpecial.f1 ? 'found' : ''}" onclick="${d29FoundSpecial.f1 ? 'd29JumpTo(2.02)' : ''}">
+                                ${d29FoundSpecial.f1 ? '✅ 02.02 FM' : '🔒 Canción #1'}
+                            </button>
+                            <button class="d29-chip ${d29FoundSpecial.f2 ? 'found' : ''}" onclick="${d29FoundSpecial.f2 ? 'd29JumpTo(20.02)' : ''}">
+                                ${d29FoundSpecial.f2 ? '✅ 20.02 FM' : '🔒 Canción #2'}
+                            </button>
+                            ${d29SecretUnlocked ? `
+                                <button class="d29-chip secret-chip" onclick="d29JumpTo(${D29_SECRET_STATION.freq})">
+                                    ✨ ¡Se desbloqueó una tercera frecuencia especial: <b>???</b> (tócala o búscala en el dial)! 👶
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <div class="d29-hint-row">
+                            Hay 4 estaciones en el dial (de 00.00 a 24.00 FM). Dos son aleatorias y dos son nuestras 🎶
+                        </div>
+                    </div>
+
+                    <div id="d29-msg-container">${msgHTML}</div>
+
+                    <div style="margin-top:10px;">
+                        <button class="d28-replay-btn" onclick="d29Reset()">🔄 Reiniciar radio</button>
+                    </div>
+                </div>
+            `;
         }
 
     </script>
